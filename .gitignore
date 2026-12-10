@@ -9,6 +9,7 @@ Desktop.ini
 *.tmp
 *.bak
 *.log
+*.lnk
 
 # Secrets / Environment Files (never upload passwords or API keys)
 .env
