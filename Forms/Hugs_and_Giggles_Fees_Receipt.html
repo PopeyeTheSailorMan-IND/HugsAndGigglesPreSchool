@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hugs and Giggles® — Fees Receipt (2-Up A4 Carbon-Paper Format)</title>
+<style>
+  :root {
+    --navy: #0D2B6B;
+    --navy-soft: #EEF4FF;
+    --orange: #F97316;
+    --orange-soft: #FFF7ED;
+    --yellow: #FACC15;
+    --yellow-soft: #FEFCE8;
+    --green: #16A34A;
+    --text: #0F172A;
+    --muted: #475569;
+    --line: #94A3B8;
+    --border: #CBD5E1;
+  }
+
+  @page {
+    size: 210mm 297mm;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: #E2E8F0;
+  }
+
+  /* A4 Portrait sheet with 2 receipts stacked Upper (1) & Lower (2) for carbon paper books */
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    background: #FFFFFF;
+    display: grid;
+    grid-template-rows: 148.5mm 148.5mm;
+    position: relative;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+
+  .cut-line {
+    position: absolute;
+    top: 148.5mm;
+    left: 2mm;
+    right: 2mm;
+    height: 0;
+    border-top: 0.4mm dashed #94A3B8;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .cut-icon-left,
+  .cut-icon-right {
+    position: absolute;
+    top: 146.3mm;
+    font-size: 9pt;
+    color: #64748B;
+    background: #FFFFFF;
+    padding: 0 0.8mm;
+    line-height: 1;
+    z-index: 11;
+  }
+  .cut-icon-left { left: 2.5mm; }
+  .cut-icon-right { right: 2.5mm; }
+
+  .receipt-card {
+    width: 210mm;
+    height: 148.5mm;
+    padding: 5.5mm 9mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .color-strip {
+    height: 2mm;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-radius: 1mm;
+    overflow: hidden;
+    margin-bottom: 1.8mm;
+  }
+  .c-navy { background: var(--navy); }
+  .c-orange { background: var(--orange); }
+  .c-yellow { background: var(--yellow); }
+  .c-green { background: var(--green); }
+
+  /* Header */
+  .header-box {
+    border: 0.4mm solid var(--navy);
+    border-radius: 2.2mm;
+    padding: 1.8mm 2.8mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    background: #FFFFFF;
+    margin-bottom: 2mm;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 2.5mm;
+  }
+  .brand-left img {
+    height: 13mm;
+    width: auto;
+    display: block;
+  }
+  .school-info {
+    line-height: 1.3;
+  }
+  .school-info strong {
+    font-size: 8.8pt;
+    color: var(--navy);
+    display: block;
+  }
+  .school-info .addr {
+    font-size: 6.35pt;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .school-info .phone {
+    font-size: 7.2pt;
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  .receipt-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .receipt-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 9.8pt;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 1.1mm 3.6mm;
+    border-radius: 1.6mm;
+    border-bottom: 0.7mm solid var(--orange);
+    margin-bottom: 1.4mm;
+  }
+  .meta-rows {
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.55;
+  }
+
+  .inline-blank {
+    display: inline-block;
+    border-bottom: 0.35mm solid var(--navy);
+    min-width: 16mm;
+    height: 3.1mm;
+    vertical-align: bottom;
+  }
+  .inline-blank.xs { min-width: 5.5mm; }
+  .inline-blank.sm { min-width: 7.5mm; }
+  .inline-blank.lg { min-width: 24mm; }
+
+  /* Student Strip */
+  .student-strip {
+    border: 0.35mm solid var(--border);
+    border-radius: 1.8mm;
+    background: #FAFCFF;
+    padding: 1.8mm 2.8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8mm;
+    margin-bottom: 2mm;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1.65fr 0.65fr;
+    gap: 4mm;
+    align-items: end;
+  }
+  .row-prog {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4mm;
+    align-items: center;
+  }
+
+  .field-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 2mm;
+    min-height: 5.8mm;
+  }
+  .f-lbl {
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .f-line {
+    flex: 1;
+    border-bottom: 0.35mm solid var(--line);
+    height: 4.8mm;
+  }
+
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5mm;
+    align-items: center;
+  }
+  .chk-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1mm;
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .chk-box {
+    width: 3mm;
+    height: 3mm;
+    border: 0.38mm solid var(--navy);
+    border-radius: 0.55mm;
+    background: #FFFFFF;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* Fee Table */
+  .fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0.45mm solid var(--navy);
+    margin-bottom: 1.8mm;
+  }
+  .fee-table th {
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 7.6pt;
+    font-weight: 800;
+    padding: 1.4mm 2.4mm;
+    border: 0.35mm solid var(--navy);
+    text-align: left;
+  }
+  .fee-table td {
+    border: 0.35mm solid var(--border);
+    padding: 1.5mm 2.4mm;
+    font-size: 7.9pt;
+    height: 7.4mm;
+    vertical-align: middle;
+    background: #FFFFFF;
+  }
+  .fee-table td.center { text-align: center; }
+  .fee-table td.amt-col {
+    text-align: left;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .sub-note {
+    font-size: 6.9pt;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .total-row td {
+    background: var(--yellow-soft);
+    border-top: 0.45mm solid var(--navy);
+    font-weight: 800;
+    color: var(--navy);
+    height: 7.8mm;
+  }
+
+  /* Amount in Words + Payment Mode */
+  .words-row {
+    margin-bottom: 1.8mm;
+  }
+
+  .pay-box {
+    border: 0.35mm solid var(--navy);
+    border-radius: 1.8mm;
+    background: var(--navy-soft);
+    padding: 1.6mm 2.8mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3.5mm;
+    margin-bottom: 1.8mm;
+  }
+  .pay-modes {
+    display: flex;
+    align-items: center;
+    gap: 2.8mm;
+    white-space: nowrap;
+  }
+  .pay-refs {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 3mm;
+  }
+
+  /* Footer & Sign */
+  .bottom-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4mm;
+    padding-top: 1mm;
+  }
+  .terms-col {
+    font-size: 6.7pt;
+    color: var(--muted);
+    line-height: 1.38;
+  }
+  .terms-col strong { color: var(--navy); }
+  .sign-col {
+    text-align: center;
+    min-width: 52mm;
+    padding-top: 5.5mm;
+    border-top: 0.35mm solid var(--navy);
+    font-size: 7.4pt;
+    font-weight: 800;
+    color: var(--navy);
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet" id="receiptSheet">
+  <div class="cut-line"></div>
+  <div class="cut-icon-left">✂</div>
+  <div class="cut-icon-right">✂</div>
+
+  <div class="receipt-card" id="receiptTemplate">
+    <div>
+      <div class="color-strip">
+        <div class="c-navy"></div><div class="c-orange"></div><div class="c-yellow"></div><div class="c-green"></div>
+      </div>
+
+      <div class="header-box">
+        <div class="brand-left">
+          <img src="../Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png" alt="Hugs and Giggles">
+          <div class="school-info">
+            <strong>Hugs and Giggles® — Pre-Primary School &amp; Day Care</strong>
+            <div class="addr">Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210</div>
+            <div class="phone">📞 +91 85117 41151 &nbsp;|&nbsp; ✉ hugsandgigglesahmd@gmail.com</div>
+          </div>
+        </div>
+        <div class="receipt-meta">
+          <div class="receipt-badge">FEES RECEIPT</div>
+          <div class="meta-rows">
+            Receipt No.: <span class="inline-blank lg"></span><br>
+            Date: <span class="inline-blank sm"></span>/<span class="inline-blank sm"></span>/20<span class="inline-blank xs"></span> &nbsp;|&nbsp; Academic Year: <strong>2027–28</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-strip">
+        <div class="row-2">
+          <div class="field-row">
+            <span class="f-lbl">Received with thanks from (Child's Name):</span>
+            <div class="f-line"></div>
+          </div>
+          <div class="field-row">
+            <span class="f-lbl">Adm. No.:</span>
+            <div class="f-line"></div>
+          </div>
+        </div>
+        <div class="row-prog">
+          <div class="field-row">
+            <span class="f-lbl">Parent's Name:</span>
+            <div class="f-line"></div>
+          </div>
+          <div class="check-group">
+            <span class="f-lbl">Class:</span>
+            <span class="chk-item"><span class="chk-box"></span> Play Group</span>
+            <span class="chk-item"><span class="chk-box"></span> Nursery</span>
+            <span class="chk-item"><span class="chk-box"></span> Jr. KG</span>
+            <span class="chk-item"><span class="chk-box"></span> Sr. KG</span>
+            <span class="chk-item"><span class="chk-box"></span> Day Care</span>
+          </div>
+        </div>
+      </div>
+
+      <table class="fee-table">
+        <thead>
+          <tr>
+            <th style="width: 12mm; text-align:center;">Tick</th>
+            <th>Fee / Instalment Particulars</th>
+            <th style="width: 36mm;">Amount (₹)</th>
+            <th style="width: 34mm;">Remarks / Period</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="center"><span class="chk-box"></span></td>
+            <td><strong>1st Instalment</strong> <span class="sub-note">(Includes Admission Kit, Uniform, Bag, Stationery &amp; Field Trips)</span></td>
+            <td class="amt-col">₹</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="center"><span class="chk-box"></span></td>
+            <td><strong>2nd Instalment</strong></td>
+            <td class="amt-col">₹</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="center"><span class="chk-box"></span></td>
+            <td><strong>3rd Instalment</strong></td>
+            <td class="amt-col">₹</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="center"><span class="chk-box"></span></td>
+            <td><strong>Day Care Charges</strong> <span class="sub-note">(Applicable separately, if opted)</span></td>
+            <td class="amt-col">₹</td>
+            <td></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2" style="text-align:right; padding-right:3mm;">TOTAL AMOUNT RECEIVED</td>
+            <td class="amt-col">₹</td>
+            <td style="font-weight:600; font-size:7pt; color:#475569;">Bal. (if any): ₹</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="words-row">
+        <div class="field-row">
+          <span class="f-lbl">Amount in Words: Rupees</span>
+          <div class="f-line"></div>
+          <span class="f-lbl">Only.</span>
+        </div>
+      </div>
+
+      <div class="pay-box">
+        <div class="pay-modes">
+          <span class="f-lbl">Payment Mode:</span>
+          <span class="chk-item"><span class="chk-box"></span> Cash</span>
+          <span class="chk-item"><span class="chk-box"></span> UPI</span>
+          <span class="chk-item"><span class="chk-box"></span> Cheque</span>
+        </div>
+        <div class="pay-refs">
+          <div class="field-row" style="min-height:4.8mm;">
+            <span class="f-lbl" style="font-size:7.3pt;">Cheque / UPI Ref. No.:</span>
+            <div class="f-line" style="height:4.2mm;"></div>
+          </div>
+          <div class="field-row" style="min-height:4.8mm;">
+            <span class="f-lbl" style="font-size:7.3pt;">Bank / Date:</span>
+            <div class="f-line" style="height:4.2mm;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <div class="terms-col">
+        <strong>Note:</strong> Fees once paid are non-refundable and non-transferable. Cheques are subject to realization.<br>
+        <em>Play • Learn • Explore • Grow</em>
+      </div>
+      <div class="sign-col">Receiver's Signature (For Hugs and Giggles®)</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Duplicate identically for Receipt #2 (Lower half of A4 sheet)
+  const sheet = document.getElementById('receiptSheet');
+  const card = document.getElementById('receiptTemplate');
+  sheet.appendChild(card.cloneNode(true));
+</script>
+</body>
+</html>

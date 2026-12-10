@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugs and Giggles® — Project Progress Dashboard</title>
+<style>
+  :root {
+    --navy: #0D2B6B;
+    --navy-light: #1E40AF;
+    --orange: #F97316;
+    --yellow: #FACC15;
+    --green: #16A34A;
+    --sky: #0EA5E9;
+    --cream: #FEFCE8;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .topbar {
+    background: linear-gradient(100deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 16px 24px;
+    border-bottom: 5px solid var(--orange);
+    box-shadow: 0 4px 14px rgba(13,43,107,0.18);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-box {
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-box img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+  .topbar h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .topbar h1 span { color: var(--yellow); }
+  .topbar-sub {
+    font-size: 13px;
+    color: #DBEAFE;
+    margin-top: 2px;
+  }
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .badge-date {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FEF08A;
+  }
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-yellow { background: var(--yellow); color: var(--navy); }
+  .btn-light { background: #E2E8F0; color: var(--text); }
+
+  .container {
+    max-width: 1280px;
+    margin: 22px auto 48px;
+    padding: 0 18px;
+  }
+
+  .alert-banner {
+    background: #FFF7ED;
+    border: 1.5px solid #FB923C;
+    border-left: 6px solid var(--orange);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .alert-banner strong { color: #9A3412; }
+  .alert-banner p { font-size: 13.5px; color: #7C2D12; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 4px 0 6px;
+  }
+  .kpi-sub { font-size: 12.5px; color: var(--muted); }
+  .progress-track {
+    height: 9px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--green), #22C55E);
+    transition: width 0.3s ease;
+  }
+  .progress-fill.orange { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+    margin-bottom: 18px;
+  }
+  .panel-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .phase-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 720px) { .phase-bars { grid-template-columns: 1fr; } }
+  .phase-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .phase-box h4 { font-size: 13px; color: var(--navy); font-weight: 800; }
+  .phase-box .p-meta { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .search-input {
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    font-size: 13px;
+    min-width: 210px;
+    font-family: inherit;
+  }
+
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .task-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    background: #fff;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .task-item:hover { border-color: #94A3B8; }
+  .task-item.is-done { background: #F8FAFC; opacity: 0.88; }
+  .task-item.is-action { border-left: 5px solid var(--orange); background: #FFFBEB; }
+
+  .task-check {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .task-body { flex: 1; min-width: 0; }
+  .task-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .task-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .task-item.is-done .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .tag-done { background: #DCFCE7; color: #166534; }
+  .tag-progress { background: #DBEAFE; color: #1E40AF; }
+  .tag-you { background: #FFEDD5; color: #9A3412; }
+  .tag-pending { background: #F1F5F9; color: #475569; }
+  .tag-phase { background: #FEF9C3; color: #854D0E; }
+
+  .task-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #64748B;
+    align-items: center;
+  }
+  .file-link {
+    color: var(--navy-light);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .file-link:hover { text-decoration: underline; }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .info-val { text-align: right; color: var(--text); font-weight: 600; word-break: break-word; }
+
+  .log-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .log-item:last-child { border-bottom: none; }
+  .log-date {
+    display: inline-block;
+    font-weight: 800;
+    color: var(--navy);
+    margin-right: 6px;
+  }
+
+  .quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .q-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .q-link:hover { background: #EFF6FF; border-color: #93C5FD; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--navy);
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <div class="logo-box">
+        <img src="Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png"
+             alt="Hugs and Giggles"
+             onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=&quot;color:#0D2B6B;font-size:15px;&quot;>H&amp;G</strong>';">
+      </div>
+      <div>
+        <h1>Hugs and Giggles® — <span>Project Progress Dashboard</span></h1>
+        <div class="topbar-sub">Play • Learn • Explore • Grow &nbsp;|&nbsp; Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Ahmedabad – 382210</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge-date">Last Synced: 10 Dec 2026</span>
+      <button class="btn btn-yellow" onclick="copySummary()">📋 Copy WhatsApp Status</button>
+      <a class="btn btn-orange" href="Poster_Maker.html" target="_blank">🎨 Open Poster Maker</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="alert-banner">
+    <div>
+      <strong>⚠ Important Before Printing Posters:</strong>
+      <p>Your existing PNG posters &amp; PDFs in <code>Designing/Launch_Poster_Pack_Antigravity/</code> still show <em>First Floor</em>. We will regenerate them with <strong>Hall 2, 2nd Floor</strong> (and your new Admission Form QR code) before sending anything to print.</p>
+    </div>
+    <span class="tag tag-you">Priority 2</span>
+  </div>
+
+  <!-- KPI Cards -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Overall Progress</div>
+      <div class="kpi-val" id="kpiOverall">0%</div>
+      <div class="kpi-sub" id="kpiOverallSub">0 of 0 milestones complete</div>
+      <div class="progress-track"><div class="progress-fill" id="barOverall" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Phase 1: Launch Sprint</div>
+      <div class="kpi-val" id="kpiPhase1">0%</div>
+      <div class="kpi-sub">Target: Ready by 15 Dec 2026</div>
+      <div class="progress-track"><div class="progress-fill orange" id="barPhase1" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Waiting On You</div>
+      <div class="kpi-val" id="kpiYou" style="color:#C2410C;">0</div>
+      <div class="kpi-sub">Quick decisions / confirmations needed</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active Focus Right Now</div>
+      <div class="kpi-val" style="font-size:18px; line-height:1.25; margin-top:6px;">All 3 Print Forms Done!</div>
+      <div class="kpi-sub">Inquiry, Admission &amp; Fees Receipt Ready • Next: Posters / Web Form</div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <!-- Left Column: Phase Breakdown + Task Tracker -->
+    <div>
+      <div class="panel">
+        <div class="panel-title">
+          <span>📊 3-Phase Roadmap Progress</span>
+          <span style="font-size:12px; color:#64748B; font-weight:600;">Dec 2026 → Mar 2027</span>
+        </div>
+        <div class="phase-bars">
+          <div class="phase-box">
+            <h4>Phase 1: Launch Sprint</h4>
+            <div class="p-meta" id="p1Meta">9 – 15 Dec 2026</div>
+            <div class="progress-track"><div class="progress-fill orange" id="p1Bar" style="width:0%"></div></div>
+          </div>
+          <div class="phase-box">
+            <h4>Phase 2: Lead Growth</h4>
+            <div class="p-meta" id="p2Meta">16 Dec – Jan 2027</div>
+            <div class="progress-track"><div class="progress-fill" id="p2Bar" style="width:0%"></div></div>
+          </div>
+          <div class="phase-box">
+            <h4>Phase 3: App &amp; Ops</h4>
+            <div class="p-meta" id="p3Meta">Jan – Feb 2027</div>
+            <div class="progress-track"><div class="progress-fill" id="p3Bar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="filter-pills" id="filterPills">
+            <button class="pill active" data-filter="all">All</button>
+            <button class="pill" data-filter="you">Waiting on You</button>
+            <button class="pill" data-filter="active">In Progress / Next</button>
+            <button class="pill" data-filter="done">Done</button>
+            <button class="pill" data-filter="Phase 1">Phase 1</button>
+            <button class="pill" data-filter="Phase 2">Phase 2</button>
+            <button class="pill" data-filter="Phase 3">Phase 3</button>
+          </div>
+          <input type="text" class="search-input" id="searchBox" placeholder="Search tasks (e.g. QR, Day Care)...">
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+
+        <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; color:#64748B;">
+          <span>💡 Tip: Checkboxes save locally in this browser for your personal reminder; official status lives in <code>PROJECT_TRACKER.md</code>.</span>
+          <button class="btn btn-light" style="padding:5px 10px; font-size:11.5px;" onclick="resetLocal()">Reset Local Ticks</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Identity, Quick Links, Change Log -->
+    <div>
+      <div class="panel">
+        <div class="panel-title">🏫 Locked School Details</div>
+        <div class="info-row"><span class="info-key">School</span><span class="info-val">Hugs and Giggles® (H&amp;G)</span></div>
+        <div class="info-row"><span class="info-key">Address</span><span class="info-val">Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210</span></div>
+        <div class="info-row"><span class="info-key">WhatsApp</span><span class="info-val">+91 85117 41151</span></div>
+        <div class="info-row"><span class="info-key">School Email</span><span class="info-val">hugsandgigglesahmd@gmail.com</span></div>
+        <div class="info-row"><span class="info-key">School Time</span><span class="info-val">8:30 AM – 12:30 PM</span></div>
+        <div class="info-row"><span class="info-key">Day Care</span><span class="info-val">8:30 AM – 6:30 PM</span></div>
+        <div class="info-row"><span class="info-key">Form Setup</span><span class="info-val">Option A (Web Form → Sheet)</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">📂 Quick Project Files</div>
+        <div class="quick-links">
+          <a class="q-link" href="PROJECT_TRACKER.md" target="_blank"><span>📝 Master Tracker (PROJECT_TRACKER.md)</span><span>↗</span></a>
+          <a class="q-link" href="BRAND_GUIDE.md" target="_blank"><span>🎨 Brand &amp; Color Guide</span><span>↗</span></a>
+          <a class="q-link" href="Hugs_and_Giggles_Scope_of_Work.pdf" target="_blank"><span>📘 Scope of Work PDF</span><span>↗</span></a>
+          <a class="q-link" href="Forms/Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf" target="_blank"><span>📄 Parent Inquiry Form PDF (2-Up A4)</span><span>↗</span></a>
+          <a class="q-link" href="Forms/Hugs_and_Giggles_Parent_Admission_Form_A4.pdf" target="_blank"><span>📋 Parent Admission Form PDF (A4)</span><span>↗</span></a>
+          <a class="q-link" href="Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf" target="_blank"><span>🧾 Fees Receipt PDF (2-Up Carbon)</span><span>↗</span></a>
+          <a class="q-link" href="Poster_Maker.html" target="_blank"><span>🖼 DIY 1-Click Poster Maker</span><span>↗</span></a>
+          <a class="q-link" href="Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png" target="_blank"><span>✨ Transparent Logo PNG</span><span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">🕒 Recent Decisions &amp; Log</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Created <code>PROJECT_TRACKER.md</code> &amp; this visual <code>Project_Dashboard.html</code>.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Locked School Gmail: <code>hugsandgigglesahmd@gmail.com</code>.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Updated address to <strong>2nd Floor, Parthiv Prime</strong> in Brand Guide, Rules &amp; Poster Maker.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Selected <strong>Option A</strong> (Branded Web Form → Google Apps Script → Google Sheet + <code>Launch_Checklist</code> tab).</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Started <strong>Physical Printable Forms</strong>: Inquiry Form (2-up A4 Landscape, front &amp; back), Admission Form (A4 both sides), and Fees Receipt.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Completed printable <strong>Parent Inquiry Form PDF</strong> (2-up Upper &amp; Lower Landscape on A4) &amp; <strong>Parent Admission Form PDF</strong> in <code>Forms/</code>. Fees Receipt will be created when specs are shared.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Updated address to <strong>Hall 2, 2nd Floor</strong> everywhere, recorded Annual Fee Structure (₹25k–₹30k in 3 instalments), and created <strong>Fees Receipt PDF</strong> (2-up A4 carbon-paper format).</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Updated <strong>Parent Inquiry Form PDF</strong>: printed <code>Academic Year: 2027–28</code>, separate Father's &amp; Mother's Name lines, and cleaner back layout.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Updated <strong>Parent Admission Form PDF</strong> to print <code>Academic Year: 2027–28</code>.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Updated <strong>Fees Receipt PDF</strong> to print <code>Academic Year: 2027–28</code> and removed the bottom carbon-paper note line.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied summary to clipboard!</div>
+
+<script>
+const STORAGE_KEY = 'hg_dashboard_local_ticks_v1';
+
+// Synced with PROJECT_TRACKER.md (Updated 10 Dec 2026)
+const TASKS = [
+  // Done
+  { id: 't1', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Brand Guide & Workspace Rules', desc: 'Official colors, motto, timings, logo rules, and auto-tracker rule configured.', file: 'BRAND_GUIDE.md' },
+  { id: 't2', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Complete 3-Phase Scope of Work PDF', desc: 'Launch roadmap from Dec 2026 to March 2027 documented.', file: 'Hugs_and_Giggles_Scope_of_Work.pdf' },
+  { id: 't3', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Transparent Logo & WhatsApp DP', desc: 'Clean PNG cutout logo and 1024×1024 WhatsApp DP ready for all designs.', file: 'Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png' },
+  { id: 't4', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'DIY Browser Poster Maker (Updated to Hall 2, 2nd Floor)', desc: 'Create & download custom posters in Chrome/Edge with 1 click.', file: 'Poster_Maker.html' },
+  { id: 't5', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Lock School Gmail & Master Tracker', desc: 'Confirmed hugsandgigglesahmd@gmail.com and created PROJECT_TRACKER.md + Dashboard.', file: 'PROJECT_TRACKER.md' },
+
+  // Waiting on You
+  { id: 't6', phase: 'Phase 1', status: 'you', owner: 'Waiting on You', title: 'Confirm Admission Form Fields & Age Cut-offs', desc: 'Confirm NEP age criteria (2+/3+/4+/5+), Early-Bird offer, and whether to include Transport & Day Care meal fields.', file: '' },
+
+  // Active / Phase 1 Remaining
+  { id: 't19', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Printable Parent Inquiry Form (2-Up Upper & Lower Landscape)', desc: 'Two A5 Landscape forms stacked Upper & Lower on A4 (AY 2027–28, separate Father & Mother lines): Back = Official Use (3 follow-ups + date + answer + final outcome).', file: 'Forms/Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf' },
+  { id: 't20', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Printable Parent Admission Form (A4 Both Sides)', desc: 'Full A4 duplex: Child + Father + Mother photos, Occupation/Education/Income, Safety/Emergency/Pick-up, Likes/Dislikes/Abnormality/Allergies, gentle Rules, Checklist & Approvals.', file: 'Forms/Hugs_and_Giggles_Parent_Admission_Form_A4.pdf' },
+  { id: 't21', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Printable Branded Fees Receipt (2-Up A4 Carbon Format)', desc: 'Two receipts stacked Upper & Lower on A4 for carbon paper use: manual receipt no., 3 instalments + Day Care + Total, Cash/UPI/Cheque mode, Hall 2, 2nd Floor address.', file: 'Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf' },
+
+  // Active / Phase 1 Remaining
+  { id: 't7', phase: 'Phase 1', status: 'progress', owner: 'Antigravity + You', title: 'Set Up Google Sheet (3 Tabs + Apps Script)', desc: 'Create H&G Admissions 2027-28 Sheet under hugsandgigglesahmd@gmail.com with Admissions_Data, Summary_Dashboard, and Launch_Checklist tabs.', file: '' },
+  { id: 't8', phase: 'Phase 1', status: 'progress', owner: 'Antigravity', title: 'Build Mobile-First Branded H&G Admission Form', desc: 'Option A form in H&G colors with Hall 2, 2nd Floor address, consent checkboxes, instant email alert & WhatsApp confirmation button.', file: '' },
+  { id: 't9', phase: 'Phase 1', status: 'pending', owner: 'Antigravity + You', title: 'Test Form & Generate Admission QR Code', desc: 'Submit test entries, verify Google Sheet rows, and generate printable QR code for flyers, standees, and desk.', file: '' },
+  { id: 't10', phase: 'Phase 1', status: 'pending', owner: 'Antigravity', title: 'Regenerate Launch Posters & Print PDFs with "Hall 2, 2nd Floor"', desc: 'Update Admissions Open, Day Care Poster/Status, A5 Print Flyer, and 2×5ft Gate Standee before printing.', file: 'Designing/Launch_Poster_Pack_Antigravity/Hugs_and_Giggles_Print_Flyer_A5.pdf' },
+  { id: 't11', phase: 'Phase 1', status: 'pending', owner: 'Antigravity', title: 'Build School Website v1 (Mobile-First)', desc: 'Programs, Day Care trust section, Kasindra Map, WhatsApp CTA, and embedded Admission Form.', file: '' },
+  { id: 't12', phase: 'Phase 1', status: 'pending', owner: 'You (With Guide)', title: 'Google Business Profile & WhatsApp Business Setup', desc: 'Pin Hall 2, 2nd Floor, Parthiv Prime on Google Maps & set Quick Replies on +91 85117 41151.', file: '' },
+
+  // Phase 2
+  { id: 't13', phase: 'Phase 2', status: 'pending', owner: 'Antigravity', title: '30-Day Social Media Calendar & Reels Scripts', desc: 'Instagram, Facebook & WhatsApp Status posts + 6 easy phone-shot Reels scripts.', file: '' },
+  { id: 't14', phase: 'Phase 2', status: 'pending', owner: 'Antigravity', title: 'Festival & Offer Posters (New Year, Uttarayan, Republic Day)', desc: 'Keep WhatsApp Status & Instagram active in Dec–Jan.', file: '' },
+  { id: 't15', phase: 'Phase 2', status: 'pending', owner: 'Antigravity + You', title: 'Local Meta Ads Playbook & Website v2 Photos', desc: '3–5 km Kasindra Gate ad targeting + swap real classroom photos onto website.', file: '' },
+
+  // Phase 3
+  { id: 't16', phase: 'Phase 3', status: 'pending', owner: 'Antigravity', title: 'Branded H&G School App (PWA Parent + Admin Panel)', desc: 'Daily feed, 30-sec attendance, batch photos, fee summary synced to Google Sheets.', file: '' },
+  { id: 't17', phase: 'Phase 3', status: 'pending', owner: 'Optional / Later', title: 'Google Play Store Release & Teacher Dry Run', desc: 'Optional Android Play Store wrapper & staff training before March 2027 classes.', file: '' }
+];
+
+let activeFilter = 'all';
+let localTicks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+function isEffectiveDone(task) {
+  if (localTicks[task.id] !== undefined) return localTicks[task.id];
+  return task.status === 'done';
+}
+
+function toggleTask(id, checked) {
+  localTicks[id] = checked;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(localTicks));
+  render();
+}
+
+function resetLocal() {
+  localTicks = {};
+  localStorage.removeItem(STORAGE_KEY);
+  render();
+  showToast('Reset to official PROJECT_TRACKER.md status');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+function copySummary() {
+  const doneCount = TASKS.filter(isEffectiveDone).length;
+  const pct = Math.round((doneCount / TASKS.length) * 100);
+  const waiting = TASKS.filter(t => !isEffectiveDone(t) && t.status === 'you').map(t => '• ' + t.title).join('\n');
+  const nextUp = TASKS.filter(t => !isEffectiveDone(t) && t.status === 'progress').map(t => '• ' + t.title).join('\n');
+  const txt = `*Hugs and Giggles® Project Update (10 Dec 2026)*\nOverall Progress: ${pct}% (${doneCount}/${TASKS.length})\nAddress: Hall 2, 2nd Floor, Parthiv Prime, Kasindra\n\n*Active Right Now:*\n${nextUp || '• None'}\n\n*Needs My Decision:*\n${waiting || '• None'}`;
+  navigator.clipboard.writeText(txt).then(() => showToast('WhatsApp status copied!')).catch(() => showToast('Could not copy automatically'));
+}
+
+function updateStats() {
+  const total = TASKS.length;
+  const done = TASKS.filter(isEffectiveDone).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('kpiOverall').textContent = pct + '%';
+  document.getElementById('kpiOverallSub').textContent = `${done} of ${total} milestones complete`;
+  document.getElementById('barOverall').style.width = pct + '%';
+
+  const youCount = TASKS.filter(t => !isEffectiveDone(t) && t.status === 'you').length;
+  document.getElementById('kpiYou').textContent = youCount;
+
+  ['Phase 1', 'Phase 2', 'Phase 3'].forEach((ph, idx) => {
+    const list = TASKS.filter(t => t.phase === ph);
+    const d = list.filter(isEffectiveDone).length;
+    const p = list.length ? Math.round((d / list.length) * 100) : 0;
+    document.getElementById(`p${idx+1}Bar`).style.width = p + '%';
+    const baseText = idx === 0 ? '9 – 15 Dec 2026' : idx === 1 ? '16 Dec – Jan 2027' : 'Jan – Feb 2027';
+    document.getElementById(`p${idx+1}Meta`).textContent = `${baseText} • ${d}/${list.length} (${p}%)`;
+    if (idx === 0) {
+      document.getElementById('kpiPhase1').textContent = p + '%';
+      document.getElementById('barPhase1').style.width = p + '%';
+    }
+  });
+}
+
+function render() {
+  updateStats();
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const listEl = document.getElementById('taskList');
+
+  const filtered = TASKS.filter(t => {
+    const done = isEffectiveDone(t);
+    if (activeFilter === 'done' && !done) return false;
+    if (activeFilter === 'you' && (done || t.status !== 'you')) return false;
+    if (activeFilter === 'active' && done) return false;
+    if (activeFilter.startsWith('Phase') && t.phase !== activeFilter) return false;
+    if (q && !(t.title + ' ' + t.desc + ' ' + t.phase).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    listEl.innerHTML = '<div style="padding:24px; text-align:center; color:#64748B;">No tasks match this filter.</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(t => {
+    const done = isEffectiveDone(t);
+    let badge = '<span class="tag tag-pending">Next / Pending</span>';
+    if (done) badge = '<span class="tag tag-done">Done</span>';
+    else if (t.status === 'you') badge = '<span class="tag tag-you">Waiting on You</span>';
+    else if (t.status === 'progress') badge = '<span class="tag tag-progress">In Progress</span>';
+
+    const fileHtml = t.file ? `<a class="file-link" href="${t.file}" target="_blank">Open: ${t.file.split('/').pop()} ↗</a>` : '';
+    const itemCls = done ? 'is-done' : (t.status === 'you' ? 'is-action' : '');
+
+    return `
+      <div class="task-item ${itemCls}">
+        <input class="task-check" type="checkbox" ${done ? 'checked' : ''} onchange="toggleTask('${t.id}', this.checked)">
+        <div class="task-body">
+          <div class="task-top">
+            <span class="task-title">${t.title}</span>
+            ${badge}
+            <span class="tag tag-phase">${t.phase}</span>
+          </div>
+          <div class="task-desc">${t.desc}</div>
+          <div class="task-meta">
+            <span>Owner: <strong>${t.owner}</strong></span>
+            ${fileHtml}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+document.getElementById('filterPills').addEventListener('click', e => {
+  if (!e.target.classList.contains('pill')) return;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  activeFilter = e.target.dataset.filter;
+  render();
+});
+
+document.getElementById('searchBox').addEventListener('input', render);
+render();
+</script>
+</body>
+</html>

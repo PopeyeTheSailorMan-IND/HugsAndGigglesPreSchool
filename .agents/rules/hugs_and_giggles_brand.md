@@ -1,0 +1,32 @@
+---
+trigger: always_on
+description: Official brand identity, contact details, assets, and zero-code workflow rules for Hugs and Giggles Pre-Primary School & Day Care Facility (Kasindra, Ahmedabad).
+---
+
+# Hugs and Giggles® Workspace Rules
+
+Always apply these verified school details and preferences when creating any poster, flyer, website, app, or marketing copy in this workspace:
+
+## Official School Identity
+- **School Name:** Hugs and Giggles® (H&G) — Pre-Primary School & Day Care Facility
+- **Programs:** Playgroup, Nursery, Junior KG, Senior KG, Day Care
+- **Motto:** `Play • Learn • Explore • Grow`
+- **School Timings:** `8:30 AM – 12:30 PM`
+- **Day Care Timings:** `8:30 AM – 6:30 PM`
+- **Address:** `Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210`
+- **Phone / WhatsApp:** `+91 85117 41151` (`8511741151`)
+- **Official School Email:** `hugsandgigglesahmd@gmail.com`
+- **WhatsApp Enquiry URL:** `https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions.`
+- **Academic Launch:** Admissions active after 15 Dec 2026; classes start ~March 2027 (Academic Year 2027–28).
+
+## Brand Colors & Assets
+- **Colors:** Royal Navy `#0D2B6B`, Bright Orange `#F97316`, Sunny Yellow `#FACC15`, Grass Green `#16A34A`, Warm Cream `#FEFCE8`, Sky `#0EA5E9`.
+- **Transparent Logo:** `Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png` (always place on clean white/light card or clean contrast background so navy & orange lettering stays sharp).
+- **WhatsApp DP:** `Designing/Launch_Poster_Pack_Antigravity/Logo_WhatsApp_DP_1024x1024.png`.
+- **Full Reference:** See `BRAND_GUIDE.md`, `Hugs_and_Giggles_Scope_of_Work.pdf`, and `PROJECT_TRACKER.md`.
+
+## Execution Guidelines
+- The user manages operations with **zero coding knowledge**. Any web, app, or creative tool built must be visual, simple, and backed by **Google Sheets / WhatsApp** where data collection is needed.
+- Every new poster or flyer must include the school logo, `+91 85117 41151`, Kasindra address (`Hall 2, 2nd Floor, Parthiv Prime...`), and (for flyers/posters) a scannable WhatsApp QR code unless the user asks for a minimal wish card.
+- Visually inspect generated PNGs and PDFs before delivering them.
+- **Project Memory (`PROJECT_TRACKER.md` & `Project_Dashboard.html`):** Treat `PROJECT_TRACKER.md` as the single source of truth for decisions, completed deliverables, and next actions. Read it when checking status or resuming work, and keep both `PROJECT_TRACKER.md` and `Project_Dashboard.html` updated whenever decisions change or deliverables are completed.
