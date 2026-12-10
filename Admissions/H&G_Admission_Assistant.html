@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugs and Giggles® — 24/7 AI Admission Assistant &amp; Inquiry Form (AY 2027–28)</title>
+<style>
+  :root {
+    --navy: #0D2B6B;
+    --navy-light: #1E40AF;
+    --orange: #F97316;
+    --yellow: #FACC15;
+    --green: #16A34A;
+    --sky: #0EA5E9;
+    --cream: #FEFCE8;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, 'Noto Sans Gujarati', Arial, sans-serif;
+    background: linear-gradient(180deg, #EFF6FF 0%, #FEFCE8 45%, #F8FAFC 100%);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .hero {
+    background: linear-gradient(110deg, var(--navy) 0%, #163E96 100%);
+    color: #fff;
+    padding: 18px 16px 22px;
+    border-bottom: 5px solid var(--orange);
+    box-shadow: 0 4px 18px rgba(13,43,107,0.18);
+  }
+  .hero-inner {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .logo-pill {
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  }
+  .logo-pill img { height: 42px; width: auto; display: block; }
+  .hero h1 { font-size: 20px; font-weight: 900; letter-spacing: -0.2px; }
+  .hero h1 span { color: var(--yellow); }
+  .motto { font-size: 12.5px; color: #DBEAFE; font-weight: 600; }
+  .lang-btn {
+    background: rgba(255,255,255,0.16);
+    border: 1.5px solid var(--yellow);
+    color: #FEF08A;
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.24); }
+
+  .offer-strip {
+    background: linear-gradient(90deg, var(--orange) 0%, #EA580C 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 11px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(249,115,22,0.28);
+  }
+  .offer-strip strong { font-size: 14px; }
+  .offer-badge {
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .wrap {
+    max-width: 820px;
+    margin: 18px auto 40px;
+    padding: 0 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.05);
+    margin-bottom: 18px;
+  }
+  .card-title {
+    font-size: 16.5px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+  .age-box {
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .age-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .age-input-row label { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .input-box, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #CBD5E1;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  .input-box:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--navy-light);
+  }
+
+  .age-result {
+    margin-top: 12px;
+    background: #fff;
+    border: 1.5px solid var(--green);
+    border-left: 6px solid var(--green);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: none;
+  }
+  .age-result.warn { border-color: var(--orange); border-left-color: var(--orange); }
+  .age-result h4 { font-size: 15.5px; color: var(--navy); font-weight: 900; margin-bottom: 4px; }
+  .age-result p { font-size: 13px; color: var(--muted); }
+  .fee-pill {
+    display: inline-block;
+    margin-top: 7px;
+    background: #DCFCE7;
+    color: #166534;
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* AI Chat Box */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    background: #EFF6FF;
+    color: var(--navy);
+    border: 1px solid #BFDBFE;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip:hover { background: #DBEAFE; }
+
+  .chat-log {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    max-height: 290px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .msg {
+    max-width: 88%;
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    white-space: pre-line;
+  }
+  .msg-bot {
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-left: 4px solid var(--navy);
+    color: var(--text);
+  }
+  .msg-user {
+    align-self: flex-end;
+    background: var(--navy);
+    color: #fff;
+  }
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .chat-input-row input { flex: 1; }
+
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-light { background: #E2E8F0; color: var(--text); }
+  .btn-full { width: 100%; padding: 13px 18px; font-size: 15px; }
+
+  /* Form Grid */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+  .field-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .req { color: #DC2626; }
+  .consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: #14532D;
+  }
+  .consent-row input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--green); }
+
+  .success-card {
+    display: none;
+    background: #F0FDF4;
+    border: 2px solid var(--green);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+  }
+  .success-card h3 { color: #166534; font-size: 18px; margin-bottom: 6px; }
+  .success-card p { font-size: 13.5px; color: #14532D; margin-bottom: 12px; }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 600px) { .trust-grid { grid-template-columns: 1fr; } }
+  .trust-item {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .trust-item strong { color: var(--navy); display: block; margin-bottom: 2px; }
+
+  .footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+
+  /* Owner Setup Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand-row">
+        <div class="logo-pill">
+          <img src="../Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png"
+               alt="Hugs and Giggles"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=&quot;color:#0D2B6B;font-size:15px;&quot;>H&amp;G</strong>';">
+        </div>
+        <div>
+          <h1>Hugs and Giggles® <span>2027–28</span></h1>
+          <div class="motto" id="tMotto">Pre-Primary School &amp; Day Care Facility • Play • Learn • Explore • Grow</div>
+        </div>
+      </div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">ગુજરાતીમાં જુઓ</button>
+    </div>
+
+    <div class="offer-strip">
+      <div>
+        <strong id="tOfferTitle">🎉 Admissions Open! Early-Bird Benefit: FLAT ₹2,000/- OFF</strong>
+        <div style="font-size:12px; opacity:0.95;" id="tOfferSub">On Pre-Primary Programs (Playgroup to Sr. KG) • Classes Start ~March 2027</div>
+      </div>
+      <span class="offer-badge" id="tOfferBadge">Valid Till 28 Feb 2027</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Interactive NEP 2020 Age & Fee Checker -->
+  <section class="card">
+    <div class="card-title" id="tAgeTitle">🎂 Step 1: Check Your Child's Class &amp; Fees (10 Seconds)</div>
+    <div class="card-sub" id="tAgeSub">As per NEP 2020 / Gujarat cut-off (1st June, 2027), select your child's Date of Birth below:</div>
+
+    <div class="age-box">
+      <div class="age-input-row">
+        <label for="dobCheck" id="tDobLabel">Child's Date of Birth:</label>
+        <input type="date" id="dobCheck" class="input-box" style="max-width:220px;" onchange="checkAgeAndSync()">
+        <button class="btn btn-navy" onclick="checkAgeAndSync()" id="tCheckBtn">Check Eligibility</button>
+      </div>
+      <div class="age-result" id="ageResult"></div>
+    </div>
+  </section>
+
+  <!-- 2. 24/7 AI School Receptionist -->
+  <section class="card">
+    <div class="card-title" id="tChatTitle">🤖 Step 2: Ask Our 24/7 AI Receptionist Anything</div>
+    <div class="card-sub" id="tChatSub">Tap a quick question or type your own question in English or ગુજરાતી:</div>
+
+    <div class="chips" id="quickChips"></div>
+
+    <div class="chat-log" id="chatLog"></div>
+
+    <div class="chat-input-row">
+      <input type="text" class="input-box" id="chatInput" placeholder="Ask about fees, Day Care, 2nd floor safety, timings...">
+      <button class="btn btn-navy" id="sendChatBtn" onclick="sendChat()">Ask</button>
+    </div>
+  </section>
+
+  <!-- 3. 30-Second Mobile Admission Inquiry Form -->
+  <section class="card" id="formSection">
+    <div class="card-title" id="tFormTitle">📝 Step 3: Book a Campus Visit or Request Admission Callback</div>
+    <div class="card-sub" id="tFormSub">Fill in 30 seconds — your Early-Bird ₹2,000/- OFF priority inquiry is saved immediately!</div>
+
+    <form id="inquiryForm" onsubmit="submitInquiry(event)">
+      <div class="form-grid">
+        <div>
+          <label class="field-label" id="lChildName">Child's Full Name <span class="req">*</span></label>
+          <input type="text" class="input-box" id="fChildName" required placeholder="e.g., Aarav Patel">
+        </div>
+        <div>
+          <label class="field-label" id="lChildDob">Child's Date of Birth <span class="req">*</span></label>
+          <input type="date" class="input-box" id="fChildDob" required onchange="syncDobFromForm()">
+        </div>
+        <div>
+          <label class="field-label" id="lProgram">Program Applying For <span class="req">*</span></label>
+          <select id="fProgram" required>
+            <option value="Playgroup (2–3 yrs)">Playgroup (2–3 yrs) — ₹25,000/yr</option>
+            <option value="Nursery (3–4 yrs)">Nursery (3–4 yrs) — ₹27,000/yr</option>
+            <option value="Junior KG (4–5 yrs)">Junior KG (4–5 yrs) — ₹28,000/yr</option>
+            <option value="Senior KG (5–6 yrs)">Senior KG (5–6 yrs) — ₹30,000/yr</option>
+            <option value="Day Care Only (2+ yrs)">Day Care Only (2+ yrs, 8:30 AM – 6:30 PM)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" id="lDayCare">Also Need Day Care (8:30 AM – 6:30 PM)?</label>
+          <select id="fDayCare">
+            <option value="No (Morning School 8:30–12:30)">No — Morning School Only (8:30–12:30)</option>
+            <option value="Yes (Need Full Day Care till 6:30 PM)">Yes — Need Full Day Care (till 6:30 PM)</option>
+            <option value="Maybe / Want Day Care Info">Maybe — Share Day Care Details</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" id="lFather">Father's Name <span class="req">*</span></label>
+          <input type="text" class="input-box" id="fFather" required placeholder="Father's full name">
+        </div>
+        <div>
+          <label class="field-label" id="lMother">Mother's Name <span class="req">*</span></label>
+          <input type="text" class="input-box" id="fMother" required placeholder="Mother's full name">
+        </div>
+        <div>
+          <label class="field-label" id="lMobile">Mobile / WhatsApp Number <span class="req">*</span></label>
+          <input type="tel" class="input-box" id="fMobile" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp number">
+        </div>
+        <div>
+          <label class="field-label" id="lArea">Society / Area <span class="req">*</span></label>
+          <input type="text" class="input-box" id="fArea" required placeholder="e.g., Kasindra, Dholka Rd, Sarkhej">
+        </div>
+        <div>
+          <label class="field-label" id="lTransport">School Van / Transport Info Needed?</label>
+          <select id="fTransport">
+            <option value="No">No (Self Drop &amp; Pick-up)</option>
+            <option value="Yes — Share Van Routes">Yes — Please share van/transport info</option>
+            <option value="Maybe Later">Maybe later</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" id="lVisit">Preferred Campus Visit / Callback</label>
+          <select id="fVisit">
+            <option value="Saturday Morning (10:00 AM – 12:00 PM)">Saturday Morning (10:00 AM – 12:00 PM)</option>
+            <option value="Weekday Morning (9:30 AM – 12:30 PM)">Weekday Morning (9:30 AM – 12:30 PM)</option>
+            <option value="Please Call / WhatsApp Me First">Please Call / WhatsApp Me First</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label class="field-label" id="lNotes">Any Question / Day Care Meal or Nap Note (Optional)</label>
+        <textarea id="fNotes" rows="2" placeholder="Optional notes or questions for our counselor..."></textarea>
+      </div>
+
+      <label class="consent-row">
+        <input type="checkbox" id="fConsent" required checked>
+        <span id="lConsent">I agree to receive admission updates, fee details &amp; campus visit confirmation from Hugs and Giggles® on WhatsApp/Call (+91 85117 41151).</span>
+      </label>
+
+      <div style="margin-top:14px;">
+        <button type="submit" class="btn btn-orange btn-full" id="submitBtn">✨ Submit Inquiry &amp; Lock ₹2,000 Early-Bird Benefit</button>
+      </div>
+    </form>
+
+    <div class="success-card" id="successCard">
+      <h3 id="sTitle">🎉 Thank You! Inquiry Received</h3>
+      <p id="sDesc"></p>
+      <div style="display:flex; flex-direction:column; gap:10px; max-width:420px; margin:0 auto;">
+        <a class="btn btn-green btn-full" id="waConfirmBtn" href="#" target="_blank">💬 Tap Here to Confirm on WhatsApp (+91 85117 41151)</a>
+        <button class="btn btn-light" onclick="resetForm()" id="sAnotherBtn">Submit Another Child's Inquiry</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Campus Safety & Trust Card -->
+  <section class="card">
+    <div class="card-title" id="tTrustTitle">🛡 Why Parents Trust Hugs and Giggles® (Parthiv Prime, Kasindra)</div>
+    <div class="card-sub" id="tTrustSub">Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210</div>
+
+    <div class="trust-grid">
+      <div class="trust-item"><strong id="tr1">📹 2nd-Floor Safety &amp; CCTV</strong><span id="tr1d">Full CCTV coverage, supervised entry/exit, child-safe mats &amp; authorized pick-up verification.</span></div>
+      <div class="trust-item"><strong id="tr2">🎒 All-Inclusive Transparent Fee</strong><span id="tr2d">Pre-Primary annual fee covers Admission, Kit, Uniform, Bag, Stationery &amp; Field Trips — in 3 easy instalments.</span></div>
+      <div class="trust-item"><strong id="tr3">⏰ School + Full Day Care</strong><span id="tr3d">Morning School: 8:30 AM – 12:30 PM • Safe Screen-Free Day Care (2+ yrs): 8:30 AM – 6:30 PM.</span></div>
+      <div class="trust-item"><strong id="tr4">📞 Direct Founder Support</strong><span id="tr4d">Call/WhatsApp +91 85117 41151 or email hugsandgigglesahmd@gmail.com anytime.</span></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© 2026–27 <strong>Hugs and Giggles®</strong> • Opp. Kasindra Gate, Ahmedabad – 382210 • <a href="https://wa.me/918511741151" target="_blank">+91 85117 41151</a></div>
+    <div style="margin-top:6px;"><a href="#setup" onclick="openSetupModal(); return false;" style="color:#64748B; font-weight:600;">⚙ Owner Setup &amp; Printable QR Code</a></div>
+  </footer>
+
+</main>
+
+<!-- Owner Setup & Printable QR Code Modal -->
+<div class="modal-backdrop" id="setupModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+      <h3 style="color:var(--navy); font-size:16px;">⚙ Owner Setup &amp; Printable QR Code</h3>
+      <button class="btn btn-light" style="padding:5px 10px; font-size:12px;" onclick="closeSetupModal()">✕ Close</button>
+    </div>
+
+    <label class="field-label">1. Google Apps Script Web App URL (H&amp;G Admissions 2027-28):</label>
+    <input type="url" class="input-box" id="adminScriptInput" placeholder="https://script.google.com/macros/s/.../exec">
+    <div style="display:flex; gap:8px; margin-top:8px; margin-bottom:16px;">
+      <button class="btn btn-navy" style="padding:8px 14px; font-size:13px;" onclick="saveAdminScriptUrl()">Save Connection</button>
+      <span id="adminConnLabel" style="font-size:12.5px; color:var(--muted); align-self:center;"></span>
+    </div>
+
+    <label class="field-label">2. Printable Admission QR Code (For Flyers, Standee &amp; Desk):</label>
+    <input type="url" class="input-box" id="qrTargetUrl" placeholder="Paste your live public form URL (or leave default WhatsApp link)">
+    <div style="text-align:center; margin-top:12px; padding:14px; background:#F8FAFC; border:1px solid var(--border); border-radius:12px;">
+      <img id="qrPreviewImg" src="" alt="Admission QR Code" style="width:190px; height:190px; border-radius:10px; border:2px solid #0D2B6B; background:#fff; padding:6px;">
+      <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-orange" style="padding:7px 13px; font-size:12.5px;" onclick="refreshQr()">Generate QR</button>
+        <a class="btn btn-green" id="qrDownloadLink" href="#" target="_blank" download="Hugs_and_Giggles_Admission_QR.png" style="padding:7px 13px; font-size:12.5px;">⬇ Open / Save QR PNG</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Optional: Paste your deployed Apps Script Web App URL directly here once ready so every hosted visitor connects automatically!
+const DEFAULT_SCRIPT_URL = '';
+const SCRIPT_STORAGE_KEY = 'hg_admissions_script_url_v1';
+let scriptUrl = localStorage.getItem(SCRIPT_STORAGE_KEY) || DEFAULT_SCRIPT_URL;
+let lang = 'en';
+
+const COPY = {
+  en: {
+    langBtn: 'ગુજરાતીમાં જુઓ',
+    motto: 'Pre-Primary School & Day Care Facility • Play • Learn • Explore • Grow',
+    offerTitle: '🎉 Admissions Open! Early-Bird Benefit: FLAT ₹2,000/- OFF',
+    offerSub: 'On Pre-Primary Programs (Playgroup to Sr. KG) • Classes Start ~March 2027',
+    offerBadge: 'Valid Till 28 Feb 2027',
+    ageTitle: '🎂 Step 1: Check Your Child\'s Class & Fees (10 Seconds)',
+    ageSub: 'As per NEP 2020 / Gujarat cut-off (1st June, 2027), select your child\'s Date of Birth below:',
+    dobLabel: 'Child\'s Date of Birth:',
+    checkBtn: 'Check Eligibility',
+    chatTitle: '🤖 Step 2: Ask Our 24/7 AI Receptionist Anything',
+    chatSub: 'Tap a quick question or type your own question in English or ગુજરાતી:',
+    chatPlaceholder: 'Ask about fees, Day Care, 2nd floor safety, timings...',
+    askBtn: 'Ask',
+    formTitle: '📝 Step 3: Book a Campus Visit or Request Admission Callback',
+    formSub: 'Fill in 30 seconds — your Early-Bird ₹2,000/- OFF priority inquiry is saved immediately!',
+    submitBtn: '✨ Submit Inquiry & Lock ₹2,000 Early-Bird Benefit',
+    trustTitle: '🛡 Why Parents Trust Hugs and Giggles® (Parthiv Prime, Kasindra)',
+    welcomeBot: 'Namaste! 🙏 Welcome to Hugs and Giggles® (Kasindra). Ask me anything about 2027–28 Admissions, Fees, NEP 2020 Age Criteria, Day Care (8:30 AM – 6:30 PM), or Campus Safety!',
+    chips: [
+      { label: '💰 Fees & Instalments?', q: 'What is the fee structure and instalments?' },
+      { label: '🛡 Is 2nd Floor Safe?', q: 'Is the 2nd floor safe for small children?' },
+      { label: '🏡 Day Care Timings & Age?', q: 'Tell me about Day Care timings and minimum age.' },
+      { label: '📄 Documents Needed?', q: 'What documents are needed for admission?' },
+      { label: '📍 Address & Visit Time?', q: 'Where is the school located and when can we visit?' }
+    ]
+  },
+  gu: {
+    langBtn: 'View in English',
+    motto: 'પ્રી-પ્રાયમરી સ્કૂલ અને ડે કેર ફેસિલિટી • Play • Learn • Explore • Grow',
+    offerTitle: '🎉 એડમિશન શરૂ ૨૦૨૭–૨૮! Early-Bird ઓફર: સીધા ₹૨,૦૦૦/- OFF',
+    offerSub: 'Playgroup થી Sr. KG સુધીના પ્રી-પ્રાયમરી એડમિશન પર • માર્ચ ૨૦૨૭ થી વર્ગો શરૂ',
+    offerBadge: '૨૮ ફેબ્રુ. ૨૦૨૭ સુધી માન્ય',
+    ageTitle: '🎂 સ્ટેપ ૧: તમારા બાળકનો વર્ગ અને ફી જાણો (૧૦ સેકન્ડમાં)',
+    ageSub: 'NEP 2020 / ગુજરાત નિયમ (૧ જૂન, ૨૦૨૭ કટ-ઓફ) મુજબ બાળકની જન્મતારીખ પસંદ કરો:',
+    dobLabel: 'બાળકની જન્મતારીખ:',
+    checkBtn: 'વર્ગ ચેક કરો',
+    chatTitle: '🤖 સ્ટેપ ૨: અમારા ૨૪/૭ AI રિસેપ્શનિસ્ટને કંઈ પણ પૂછો',
+    chatSub: 'નીચેના સવાલ પર ક્લિક કરો અથવા ગુજરાતી / English માં તમારો સવાલ લખો:',
+    chatPlaceholder: 'ફી, ડે કેર, ૨જા માળની સુરક્ષા કે સમય વિશે પૂછો...',
+    askBtn: 'પૂછો',
+    formTitle: '📝 સ્ટેપ ૩: કેમ્પસ વિઝિટ બુક કરો / કોલબેક મેળવો',
+    formSub: '૩૦ સેકન્ડમાં માહિતી ભરો — તમારી Early-Bird ₹૨,૦૦૦/- OFF ઇન્ક્વાયરી તરત જ સેવ થશે!',
+    submitBtn: '✨ ઇન્ક્વાયરી મોકલો અને ₹૨,૦૦૦ Early-Bird લાભ મેળવો',
+    trustTitle: '🛡 પેરેન્ટ્સ Hugs and Giggles® પર કેમ વિશ્વાસ રાખે છે?',
+    welcomeBot: 'નમસ્તે! 🙏 Hugs and Giggles® (કસિન્દ્રા) માં આપનું સ્વાગત છે. ૨૦૨૭–૨૮ એડમિશન, ફી, ઉંમરના નિયમો, ડે કેર (૮:૩૦ થી ૬:૩૦) કે સેફ્ટી વિશે કંઈ પણ પૂછો!',
+    chips: [
+      { label: '💰 ફી અને હપ્તા કેટલા છે?', q: 'ફી માળખું અને હપ્તાની માહિતી આપો.' },
+      { label: '🛡 ૨જો માળ સુરક્ષિત છે?', q: 'નાના બાળકો માટે ૨જો માળ સુરક્ષિત છે?' },
+      { label: '🏡 ડે કેર સમય અને ઉંમર?', q: 'ડે કેરનો સમય અને ઓછામાં ઓછી ઉંમર શું છે?' },
+      { label: '📄 કયા ડોક્યુમેન્ટ જોઈએ?', q: 'એડમિશન માટે કયા ડોક્યુમેન્ટ જોઈએ?' },
+      { label: '📍 સરનામું અને વિઝિટ સમય?', q: 'સ્કૂલનું સરનામું અને મળવાનો સમય શું છે?' }
+    ]
+  }
+};
+
+function toggleLang() {
+  lang = lang === 'en' ? 'gu' : 'en';
+  applyLanguage();
+}
+
+function applyLanguage() {
+  const c = COPY[lang];
+  document.getElementById('langBtn').textContent = c.langBtn;
+  document.getElementById('tMotto').textContent = c.motto;
+  document.getElementById('tOfferTitle').textContent = c.offerTitle;
+  document.getElementById('tOfferSub').textContent = c.offerSub;
+  document.getElementById('tOfferBadge').textContent = c.offerBadge;
+  document.getElementById('tAgeTitle').textContent = c.ageTitle;
+  document.getElementById('tAgeSub').textContent = c.ageSub;
+  document.getElementById('tDobLabel').textContent = c.dobLabel;
+  document.getElementById('tCheckBtn').textContent = c.checkBtn;
+  document.getElementById('tChatTitle').textContent = c.chatTitle;
+  document.getElementById('tChatSub').textContent = c.chatSub;
+  document.getElementById('chatInput').placeholder = c.chatPlaceholder;
+  document.getElementById('sendChatBtn').textContent = c.askBtn;
+  document.getElementById('tFormTitle').textContent = c.formTitle;
+  document.getElementById('tFormSub').textContent = c.formSub;
+  document.getElementById('submitBtn').textContent = c.submitBtn;
+  document.getElementById('tTrustTitle').textContent = c.trustTitle;
+
+  const chipsEl = document.getElementById('quickChips');
+  chipsEl.innerHTML = c.chips.map(ch =>
+    `<button type="button" class="chip" onclick="askPreset('${escapeAttr(ch.q)}')">${ch.label}</button>`
+  ).join('');
+
+  const log = document.getElementById('chatLog');
+  if (!log.children.length) {
+    appendMsg('bot', c.welcomeBot);
+  }
+  if (document.getElementById('dobCheck').value) checkAgeAndSync();
+}
+
+function evaluateNepAge(dobStr) {
+  if (!dobStr) return null;
+  // Exact NEP 2020 / Gujarat cut-off ranges for 1st June, 2027
+  if (dobStr >= '2024-06-02' && dobStr <= '2025-06-01') {
+    return {
+      program: 'Playgroup (2–3 yrs)',
+      ageBand: '2–3 Years',
+      fee: '₹25,000 / year (3 Instalments: ₹10k / ₹8k / ₹7k)',
+      earlyBirdFee: '₹23,000 after FLAT ₹2,000 Early-Bird OFF (till 28 Feb 2027)',
+      ok: true
+    };
+  }
+  if (dobStr >= '2023-06-02' && dobStr <= '2024-06-01') {
+    return {
+      program: 'Nursery (3–4 yrs)',
+      ageBand: '3–4 Years',
+      fee: '₹27,000 / year (3 Instalments: ₹10k / ₹8k / ₹9k)',
+      earlyBirdFee: '₹25,000 after FLAT ₹2,000 Early-Bird OFF (till 28 Feb 2027)',
+      ok: true
+    };
+  }
+  if (dobStr >= '2022-06-02' && dobStr <= '2023-06-01') {
+    return {
+      program: 'Junior KG (4–5 yrs)',
+      ageBand: '4–5 Years',
+      fee: '₹28,000 / year (3 Instalments: ₹10k / ₹8k / ₹10k)',
+      earlyBirdFee: '₹26,000 after FLAT ₹2,000 Early-Bird OFF (till 28 Feb 2027)',
+      ok: true
+    };
+  }
+  if (dobStr >= '2021-06-02' && dobStr <= '2022-06-01') {
+    return {
+      program: 'Senior KG (5–6 yrs)',
+      ageBand: '5–6 Years',
+      fee: '₹30,000 / year (3 Instalments: ₹10k / ₹8k / ₹12k)',
+      earlyBirdFee: '₹28,000 after FLAT ₹2,000 Early-Bird OFF (till 28 Feb 2027)',
+      ok: true
+    };
+  }
+  if (dobStr > '2025-06-01') {
+    return {
+      program: 'Day Care Only (2+ yrs)',
+      ageBand: 'Under 2 yrs on 1st June, 2027',
+      fee: 'For Pre-Primary (Playgroup), child must turn 2 by 1st June, 2027. Day Care welcomes children once they are 2+ years old!',
+      earlyBirdFee: '',
+      ok: false
+    };
+  }
+  return {
+    program: 'Day Care Only (2+ yrs)',
+    ageBand: '6+ Years on 1st June, 2027',
+    fee: 'As per NEP 2020, children 6+ years by 1st June 2027 are eligible for Grade 1, or welcome for Day Care (8:30 AM – 6:30 PM)!',
+    earlyBirdFee: '',
+    ok: false
+  };
+}
+
+function checkAgeAndSync() {
+  const dob = document.getElementById('dobCheck').value;
+  const box = document.getElementById('ageResult');
+  if (!dob) {
+    box.style.display = 'none';
+    return;
+  }
+  document.getElementById('fChildDob').value = dob;
+  const res = evaluateNepAge(dob);
+  box.style.display = 'block';
+  box.className = 'age-result' + (res.ok ? '' : ' warn');
+
+  // Auto-select matching program in Inquiry Form
+  const sel = document.getElementById('fProgram');
+  for (const opt of sel.options) {
+    if (opt.value === res.program) { sel.value = res.program; break; }
+  }
+
+  if (res.ok) {
+    box.innerHTML = lang === 'gu'
+      ? `<h4>✅ યોગ્ય વર્ગ (AY 2027–28): ${res.program}</h4>
+         <p>વાર્ષિક ફી: <strong>${res.fee}</strong><br>(એડમિશન ફી, કિટ, યુનિફોર્મ, બેગ, સ્ટેશનરી અને ફિલ્ડ ટ્રિપ્સ બધું સામેલ!)</p>
+         <span class="fee-pill">🎁 Early-Bird ઓફર: ${res.earlyBirdFee}</span>`
+      : `<h4>✅ Eligible Class (AY 2027–28): ${res.program}</h4>
+         <p>Annual Fee: <strong>${res.fee}</strong><br>Includes Admission Fee, Kit, Uniform, Bag, Stationery &amp; Field Trips!</p>
+         <span class="fee-pill">🎁 Early-Bird Benefit: ${res.earlyBirdFee}</span>`;
+  } else {
+    box.innerHTML = `<h4>ℹ ${res.ageBand}</h4><p>${res.fee}</p>`;
+  }
+}
+
+function syncDobFromForm() {
+  const v = document.getElementById('fChildDob').value;
+  if (v) {
+    document.getElementById('dobCheck').value = v;
+    checkAgeAndSync();
+  }
+}
+
+function appendMsg(role, text) {
+  const log = document.getElementById('chatLog');
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'msg-user' : 'msg-bot');
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+function askPreset(q) {
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+
+function localFaqBrain(qRaw) {
+  const q = qRaw.toLowerCase();
+  const isGuj = lang === 'gu' || /[\u0A80-\u0AFF]/.test(qRaw) || /\b(ketli|che|su|kya|samay|ma|chhe)\b/.test(q);
+
+  if (/fee|cost|price|charge|instal|install|discount|offer|₹|ફી|હપ્તા|ઓફર/.test(q)) {
+    return isGuj
+      ? '📚 વાર્ષિક ફી માળખું (AY 2027–28, ૩ સરળ હપ્તામાં):\n• Playgroup (2–3 yrs): ₹25,000 (10k / 8k / 7k)\n• Nursery (3–4 yrs): ₹27,000 (10k / 8k / 9k)\n• Junior KG (4–5 yrs): ₹28,000 (10k / 8k / 10k)\n• Senior KG (5–6 yrs): ₹30,000 (10k / 8k / 12k)\n✅ આમાં એડમિશન ફી, કિટ, યુનિફોર્મ, બેગ, સ્ટેશનરી અને ફિલ્ડ ટ્રિપ્સ બધું સામેલ છે.\n🎁 Early-Bird ઓફર: ૨૮ ફેબ્રુ. ૨૦૨૭ સુધી સીધા ₹2,000/- OFF!'
+      : '📚 Annual Pre-Primary Fees (AY 2027–28, 3 easy instalments):\n• Playgroup (2–3 yrs): ₹25,000 (10k / 8k / 7k)\n• Nursery (3–4 yrs): ₹27,000 (10k / 8k / 9k)\n• Junior KG (4–5 yrs): ₹28,000 (10k / 8k / 10k)\n• Senior KG (5–6 yrs): ₹30,000 (10k / 8k / 12k)\n✅ Includes Admission Fee, Kit, Uniform, Bag, Stationery & Field Trips!\n🎁 Early-Bird Offer: FLAT ₹2,000/- OFF till 28 Feb 2027.';
+  }
+  if (/safe|floor|cctv|2nd|second|hygiene|security|સુરક્ષા|માળ|૨જા|સીસીટીવી/.test(q)) {
+    return isGuj
+      ? '🛡 અમારું કેમ્પસ (Hall 2, 2nd Floor, Parthiv Prime) બાળકોની સુરક્ષાને ધ્યાનમાં રાખીને તૈયાર છે:\n• સંપૂર્ણ CCTV દેખરેખ અને સુપરવાઇઝ્ડ એન્ટ્રી/એક્ઝિટ\n• ઓથોરાઇઝ્ડ પિક-અપ વેરિફિકેશન\n• ચાઇલ્ડ-સેફ સોફ્ટ મેટ્સ, રાઉન્ડેડ કોર્નર્સ અને સ્વચ્છ વોશરૂમ\nતમે શનિવારે કેમ્પસ આવીને રૂબરૂ સુવિધા જોઈ શકો છો!'
+      : '🛡 Safety is our #1 priority at Hall 2, 2nd Floor, Parthiv Prime:\n• Full CCTV monitoring & supervised entry/exit\n• Strict authorized pick-up verification\n• Child-safe anti-skid mats, rounded corners & hygienic washrooms\nWe warmly invite you to visit and inspect the campus personally!';
+  }
+  if (/day\s?care|daycare|meal|nap|6:30|full day|ડે કેર|ડેકેર/.test(q)) {
+    return isGuj
+      ? '🏡 ડે કેર સુવિધા (વર્કિંગ પેરેન્ટ્સ માટે):\n• સમય: સવારે 8:30 AM – સાંજે 6:30 PM\n• ઉંમર: 2+ વર્ષ (૨ વર્ષથી નીચે નહીં)\n• સ્ક્રીન-ફ્રી પ્રવૃત્તિઓ, આરામ/નેપ કેર અને પ્રેમાળ સ્ટાફ. ડે કેરની ફી પ્રી-પ્રાયમરી ફીથી અલગ હોય છે — નીચેનું ફોર્મ ભરો એટલે અમે તમને સંપૂર્ણ પ્લાન મોકલીશું.'
+      : '🏡 Day Care Facility (Ideal for Working Parents):\n• Timings: 8:30 AM – 6:30 PM (Morning School: 8:30 AM – 12:30 PM)\n• Minimum Age: 2+ years (not below 2 years)\n• Screen-free play, rest/nap care & caring staff. Day Care fees are separate from Pre-Primary — submit the form below for full options!';
+  }
+  if (/doc|birth|photo|aadhar|paper|checklist|ડોક્યુમેન્ટ|કાગળ/.test(q)) {
+    return isGuj
+      ? '📄 એડમિશન સમયે જરૂરી ડોક્યુમેન્ટ્સ:\n1. બાળકના જન્મ પ્રમાણપત્ર (Birth Certificate) ની કોપી\n2. બાળકના ૩ પાસપોર્ટ ફોટો + માતા-પિતાના ૧-૧ ફોટો\n3. માતા-પિતાનું આધાર કાર્ડ / ID પ્રૂફ\n4. કોઈ એલર્જી કે મેડિકલ વિગત હોય તો તેની જાણકારી.'
+      : '📄 Documents Needed at Admission:\n1. Child\'s Birth Certificate copy\n2. 3 Passport photos of child + 1 photo each of Father & Mother\n3. Parent Aadhar / ID proof copy\n4. Medical / allergy notes (if any).';
+  }
+  if (/where|address|locat|map|visit|time|timing|march|start|open|સરનામું|વિઝિટ|સમય|ક્યારે/.test(q)) {
+    return isGuj
+      ? '📍 સરનામું: Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210\n🕒 સ્કૂલ સમય: 8:30 AM – 12:30 PM | ડે કેર: 8:30 AM – 6:30 PM\n📅 નવા સત્ર (AY 2027–28) ના વર્ગો ~માર્ચ ૨૦૨૭ થી શરૂ થશે. તમે સોમ–શનિ 9:30 AM – 1:00 PM દરમિયાન કેમ્પસ વિઝિટ કરી શકો છો!'
+      : '📍 Campus: Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210\n🕒 School: 8:30 AM – 12:30 PM | Day Care: 8:30 AM – 6:30 PM\n📅 AY 2027–28 classes start ~March 2027. Campus visits are welcome Mon–Sat (9:30 AM – 1:00 PM) — book your slot right below!';
+  }
+  if (/age|nep|dob|birth|year|playgroup|nursery|kg|ઉંમર|વર્ગ/.test(q)) {
+    return isGuj
+      ? '🎂 NEP 2020 ઉંમરના નિયમ (કટ-ઓફ: ૧ જૂન, ૨૦૨૭):\n• Playgroup (2–3 yrs): 02 Jun 2024 – 01 Jun 2025\n• Nursery (3–4 yrs): 02 Jun 2023 – 01 Jun 2024\n• Junior KG (4–5 yrs): 02 Jun 2022 – 01 Jun 2023\n• Senior KG (5–6 yrs): 02 Jun 2021 – 01 Jun 2022\n• Day Care: 2+ વર્ષ\nઉપર "Step 1" માં જન્મતારીખ નાખીને તરત ચેક કરી શકો છો!'
+      : '🎂 NEP 2020 Age Criteria (Cut-off: 1st June, 2027):\n• Playgroup (2–3 yrs): 02 Jun 2024 – 01 Jun 2025\n• Nursery (3–4 yrs): 02 Jun 2023 – 01 Jun 2024\n• Junior KG (4–5 yrs): 02 Jun 2022 – 01 Jun 2023\n• Senior KG (5–6 yrs): 02 Jun 2021 – 01 Jun 2022\n• Day Care: 2+ years\nUse Step 1 above to check your child\'s exact class instantly!';
+  }
+  if (/van|bus|transport|pick|વાહન|બસ|વાન/.test(q)) {
+    return isGuj
+      ? '🚐 ટ્રાન્સપોર્ટ / વાન સુવિધા તમારા વિસ્તાર અને રૂટ પર આધારિત છે. કૃપા કરીને નીચેનું ફોર્મ ભરતી વખતે "Transport Info Needed" માં Yes પસંદ કરો એટલે અમારી ટીમ તમને રૂટની માહિતી આપશે.'
+      : '🚐 Van / transport availability depends on your society route around Kasindra. Select "Yes" in the Transport field below so our team can confirm exact pick-up/drop details for your area!';
+  }
+  return isGuj
+    ? 'આભાર! 😊 વધુ ચોક્કસ માહિતી માટે કૃપા કરીને નીચેનું ૩૦-સેકન્ડનું ફોર્મ ભરો અથવા +91 85117 41151 પર WhatsApp / કોલ કરો — અમારી ટીમ તમને પૂરી મદદ કરશે.'
+    : 'Thank you for asking! 😊 For complete details tailored to your child, please submit the 30-second inquiry form right below or WhatsApp/call us on +91 85117 41151 and our counselor will assist you personally!';
+}
+
+async function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  appendMsg('user', q);
+
+  if (scriptUrl) {
+    try {
+      const res = await fetch(scriptUrl, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'ask_ai', question: q, language: lang })
+      });
+      const data = await res.json();
+      if (data.ok && data.answer) {
+        appendMsg('bot', data.answer);
+        return;
+      }
+    } catch (e) {
+      // Fall back cleanly to built-in instant FAQ engine
+    }
+  }
+  appendMsg('bot', localFaqBrain(q));
+}
+
+document.getElementById('chatInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    sendChat();
+  }
+});
+
+async function submitInquiry(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = lang === 'gu' ? 'મોકલાઈ રહ્યું છે...' : 'Saving Inquiry...';
+
+  const dob = document.getElementById('fChildDob').value;
+  const ageEval = evaluateNepAge(dob);
+
+  const payload = {
+    action: 'submit_inquiry',
+    childName: document.getElementById('fChildName').value.trim(),
+    childDob: dob,
+    eligibleProgram: ageEval ? ageEval.program : document.getElementById('fProgram').value,
+    programApplying: document.getElementById('fProgram').value,
+    dayCareNeeded: document.getElementById('fDayCare').value,
+    fatherName: document.getElementById('fFather').value.trim(),
+    motherName: document.getElementById('fMother').value.trim(),
+    mobile: document.getElementById('fMobile').value.trim(),
+    area: document.getElementById('fArea').value.trim(),
+    transportNeeded: document.getElementById('fTransport').value,
+    visitSlot: document.getElementById('fVisit').value,
+    notes: document.getElementById('fNotes').value.trim(),
+    leadSource: '24/7 H&G AI Assistant'
+  };
+
+  let leadId = 'HG-ADM-NEW';
+  let savedToSheet = false;
+
+  if (scriptUrl) {
+    try {
+      const res = await fetch(scriptUrl, { method: 'POST', body: JSON.stringify(payload) });
+      const data = await res.json();
+      if (data.ok) {
+        leadId = data.leadId || leadId;
+        savedToSheet = true;
+      }
+    } catch (err) {
+      // Still show WhatsApp confirmation so zero leads are lost
+    }
+  }
+
+  // Save backup copy in browser
+  const localLeads = JSON.parse(localStorage.getItem('hg_local_admission_leads_v1') || '[]');
+  localLeads.push({ ...payload, leadId, savedAt: new Date().toISOString() });
+  localStorage.setItem('hg_local_admission_leads_v1', JSON.stringify(localLeads));
+
+  const waText = [
+    `Hi Hugs and Giggles®! I just submitted an Admission Inquiry (${leadId}):`,
+    `• Child: ${payload.childName} (DOB: ${payload.childDob})`,
+    `• Program: ${payload.programApplying}`,
+    `• Day Care: ${payload.dayCareNeeded}`,
+    `• Parents: ${payload.fatherName} & ${payload.motherName}`,
+    `• Area: ${payload.area}`,
+    `• Preferred Visit: ${payload.visitSlot}`,
+    `Please confirm our ₹2,000 Early-Bird visit slot! 😊`
+  ].join('\n');
+
+  document.getElementById('waConfirmBtn').href = `https://wa.me/918511741151?text=${encodeURIComponent(waText)}`;
+  document.getElementById('sTitle').textContent = lang === 'gu'
+    ? `🎉 આભાર! તમારી ઇન્ક્વાયરી (${leadId}) નોંધાઈ ગઈ છે`
+    : `🎉 Thank You! Inquiry Received (${leadId})`;
+  document.getElementById('sDesc').textContent = savedToSheet
+    ? (lang === 'gu'
+        ? `બાળક: ${payload.childName} (${payload.programApplying}). અમારી ટીમને તમારી વિગતો મળી ગઈ છે — નીચે ક્લિક કરીને WhatsApp પર વિઝિટ કન્ફર્મ કરો!`
+        : `Saved for ${payload.childName} (${payload.programApplying}). Tap the green button below to send your visit details on WhatsApp!`)
+    : `Ready for ${payload.childName} (${payload.programApplying}). Tap the green button below to send your details directly on WhatsApp (+91 85117 41151)!`;
+
+  document.getElementById('inquiryForm').style.display = 'none';
+  document.getElementById('successCard').style.display = 'block';
+  btn.disabled = false;
+  btn.textContent = COPY[lang].submitBtn;
+}
+
+function resetForm() {
+  document.getElementById('inquiryForm').reset();
+  document.getElementById('inquiryForm').style.display = 'block';
+  document.getElementById('successCard').style.display = 'none';
+}
+
+// Owner Setup & QR Modal
+function openSetupModal() {
+  document.getElementById('adminScriptInput').value = scriptUrl;
+  document.getElementById('adminConnLabel').textContent = scriptUrl ? '✅ Connected' : 'Not connected yet';
+  const defaultQrUrl = window.location.href.startsWith('http')
+    ? window.location.href.split('?')[0]
+    : 'https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions.';
+  if (!document.getElementById('qrTargetUrl').value) {
+    document.getElementById('qrTargetUrl').value = defaultQrUrl;
+  }
+  refreshQr();
+  document.getElementById('setupModal').classList.add('open');
+}
+
+function closeSetupModal() {
+  document.getElementById('setupModal').classList.remove('open');
+}
+
+function saveAdminScriptUrl() {
+  const val = document.getElementById('adminScriptInput').value.trim();
+  scriptUrl = val;
+  localStorage.setItem(SCRIPT_STORAGE_KEY, val);
+  document.getElementById('adminConnLabel').textContent = val ? '✅ Saved!' : 'Cleared';
+}
+
+function refreshQr() {
+  const target = document.getElementById('qrTargetUrl').value.trim() || 'https://wa.me/918511741151';
+  const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=12&color=0D2B6B&data=${encodeURIComponent(target)}`;
+  document.getElementById('qrPreviewImg').src = qrApi;
+  document.getElementById('qrDownloadLink').href = qrApi;
+}
+
+function escapeAttr(s) {
+  return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+applyLanguage();
+if (window.location.search.includes('setup=1')) openSetupModal();
+</script>
+</body>
+</html>

@@ -78,14 +78,11 @@
 - [x] **Fees Receipt (Print PDF — 2 per A4, Carbon-Paper Format)** → Completed in `Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf`
 - [x] **NEP 2020 Age Criteria Office Display Board (Print PDF — A4 Vertical, English + ગુજરાતી)** → Completed in `Forms/Hugs_and_Giggles_NEP_Age_Criteria_Display_Board_A4.pdf`
 
-### Priority 1B — Digital Admission Form + Google Worksheet (Active)
-- [ ] **Step 1:** Create Google Sheet `H&G Admissions 2027-28` under `hugsandgigglesahmd@gmail.com` with 3 tabs:
-  - `Admissions_Data` (form submissions + Lead Status & Follow-up columns)
-  - `Summary_Dashboard` (auto-counts by Program & Status)
-  - `Launch_Checklist` (mobile-friendly task tracker matching this file)
-- [ ] **Step 2:** Build Mobile-First Branded H&G Admission Web Form (using `Hall 2, 2nd Floor` address, logo, colors, interactive **NEP 2020 Age & Program Helper**, and consent checkboxes)
-- [ ] **Step 3:** Connect Form → Google Sheet via Google Apps Script + instant email alert to `hugsandgigglesahmd@gmail.com` + 1-tap WhatsApp confirmation (`+91 85117 41151`)
-- [ ] **Step 4:** Test with sample entries & generate printable QR code (for flyers, standees, and reception desk)
+### Priority 1B — Digital Admission Form + 24/7 AI Receptionist + Google Worksheet (Built — Ready to Deploy)
+- [x] **Step 1 (Script Built):** `Admissions/Admissions_Google_Apps_Script.gs` auto-creates Google Sheet `H&G Admissions 2027-28` (`hugsandgigglesahmd@gmail.com`) with all 3 tabs (`Admissions_Data`, `Summary_Dashboard`, `Launch_Checklist`) + Gemini AI Q&A endpoint (`SETUP_GUIDE_ADMISSIONS.md`). *(User to paste & deploy Web App URL)*
+- [x] **Step 2 (Form + 24/7 AI Built):** Mobile-First Bilingual (English + ગુજરાતી) `Admissions/H&G_Admission_Assistant.html` with interactive **NEP 2020 Age & Fee Checker**, **24/7 AI School Receptionist**, Transport/Day Care fields, and consent checkbox.
+- [x] **Step 3 (WhatsApp Templates Ready):** Ready-to-copy bilingual **WhatsApp Business Greeting, Away Message & 5 Quick Replies** (`/fees`, `/age`, `/daycare`, `/visit`, `/teacher`) in `Admissions/WhatsApp_Business_Templates.md` + 1-tap WhatsApp confirmation (`+91 85117 41151`).
+- [ ] **Step 4:** Deploy Google Sheet Web App URL (`hugsandgigglesahmd@gmail.com`), host `H&G_Admission_Assistant.html`, test with sample entry & download printable QR code (`?setup=1`).
 
 ### Priority 2 — Fix "Hall 2, 2nd Floor" Address in Printed/Visual Assets (Before Printing!)
 - [ ] Regenerate Launch Poster Pack PNGs & PDFs (`Admissions_Open_Detailed_1080x1350.png`, `Day_Care_Facility_Poster_1080x1350.png`, `Day_Care_Facility_Status_1080x1920.png`, `Hugs_and_Giggles_Print_Flyer_A5.pdf`, `Hugs_and_Giggles_Gate_Standee_2x5ft.pdf`) with **`Hall 2, 2nd Floor, Parthiv Prime`** (and embed the new Admission Form QR code if desired)
@@ -119,7 +116,7 @@
 ## 5. Pending Decisions / Inputs Needed From You
 1. ~~**Age Cut-offs (NEP 2020 / Gujarat):**~~ ✅ **Locked (10 Dec 2026):** Cut-off `1st June, 2027` • PG `2–3 yrs`, Nursery `3–4 yrs`, Jr. KG `4–5 yrs`, Sr. KG `5–6 yrs`, Day Care `2+ yrs` *(not below 2 years)*.
 2. ~~**Early-Bird / Founding Batch Offer:**~~ ✅ **Locked (10 Dec 2026):** **FLAT ₹2,000/- OFF per Admission** on Pre-Primary programs (Playgroup to Sr. KG) only, **Valid Till 28th Feb 2027**.
-3. **Extra Admission Form Fields:** Confirm if you want Transport/Van inquiry, Day Care meal/nap preference, or document checklist acknowledgment included on the Digital Web Form.
+3. ~~**Extra Admission Form Fields:**~~ ✅ **Included (10 Dec 2026):** Transport/Van inquiry, Day Care add-on/meal notes, and WhatsApp consent checkbox are included cleanly as optional fields in `Admissions/H&G_Admission_Assistant.html`.
 4. **Launch Readiness & Budget:** Confirm (a) by when `Hall 2, 2nd Floor` will be photo/visit-ready, (b) whether Instagram, Facebook, WhatsApp Business & Google Business Profile are created yet, and (c) comfort with local print + ₹150–₹250/day Kasindra Meta Ads budget.
 
 ---
@@ -140,3 +137,4 @@
 - **10 Dec 2026:** Noted current traction (**multiple Teacher CVs received, 0 parent enquiries yet**) and added the full **Admissions Growth, Social Media Reels, Local Kasindra Outreach, Teacher Screening & 2-Part AI Agent Strategy** to `PROJECT_TRACKER.md` and `Project_Dashboard.html`.
 - **10 Dec 2026:** Built the **Teacher CV AI Auto-Extractor & Hiring Hub** (`Teacher_Hiring/Teacher_CV_Uploader.html`, `Teacher_Hiring/Teacher_CV_Google_Apps_Script.gs`, `Teacher_Hiring/SETUP_GUIDE_NON_CODER.md`) + created `Teacher_CVs/` drop folder for batch CV extraction.
 - **10 Dec 2026:** Extracted **2 CVs** from `Teacher_CVs/` (`Nirali Prajapati.pdf` & `Resume – Kajal Agrawal.pdf`) into `Teacher_Hiring/Extracted_Teacher_CVs.csv`, `Extracted_Teacher_CVs.json`, and pre-loaded `Teacher_CV_Uploader.html`.
+- **10 Dec 2026:** Built the **24/7 Bilingual H&G AI School Receptionist & Mobile Admission Form** (`Admissions/H&G_Admission_Assistant.html`), **Google Sheet 3-Tab + Gemini Apps Script** (`Admissions/Admissions_Google_Apps_Script.gs`), **5-Min Setup Guide** (`Admissions/SETUP_GUIDE_ADMISSIONS.md`), and **WhatsApp Business Greeting / Away / 5 Quick Replies** (`Admissions/WhatsApp_Business_Templates.md`).
