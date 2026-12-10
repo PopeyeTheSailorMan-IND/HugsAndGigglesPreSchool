@@ -99,9 +99,14 @@ echo.
 echo [3/4] Checking GitHub repository connection...
 if not exist ".git" (
     echo       Note: This folder was downloaded as a ZIP ^(no .git folder^).
-    echo       Connecting it to GitHub now...
+    echo       Connecting it to GitHub history now...
     git init -b main >nul 2>&1
     git remote add origin https://github.com/PopeyeTheSailorMan-IND/HugsAndGigglesPreSchool.git >nul 2>&1
+    git fetch origin main
+    if not errorlevel 1 (
+        git reset --mixed origin/main >nul 2>&1
+        git branch --set-upstream-to=origin/main main >nul 2>&1
+    )
 ) else (
     git remote get-url origin >nul 2>&1
     if errorlevel 1 (
@@ -115,7 +120,7 @@ echo       OK - Connected to HugsAndGigglesPreSchool on GitHub.
 :: ------------------------------------------------------------
 echo.
 echo [4/4] Creating "Upload to GitHub" shortcut icon in this folder...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$d = $env:PROJECT_DIR; $ws = New-Object -ComObject WScript.Shell; $lnk = $ws.CreateShortcut((Join-Path $d 'Upload to GitHub.lnk')); $lnk.TargetPath = (Join-Path $d 'Upload_to_GitHub.bat'); $lnk.WorkingDirectory = $d; $ico = Join-Path $d '.agents\github_upload.ico'; if (Test-Path $ico) { $lnk.IconLocation = \"$ico,0\" }; $lnk.Description = 'Sync and Upload Hugs and Giggles Project to GitHub'; $lnk.Save()"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$d = $env:PROJECT_DIR; $ws = New-Object -ComObject WScript.Shell; $lnk = $ws.CreateShortcut((Join-Path $d 'Upload to GitHub.lnk')); $lnk.TargetPath = (Join-Path $d 'Upload_to_GitHub.bat'); $lnk.WorkingDirectory = $d; $ico = Join-Path $d '.agents\github_upload.ico'; if (Test-Path $ico) { $lnk.IconLocation = ($ico + ',0') }; $lnk.Description = 'Sync and Upload Hugs and Giggles Project to GitHub'; $lnk.Save()"
 if errorlevel 1 (
     echo       [Note] Could not create shortcut automatically, you can still use Upload_to_GitHub.bat directly.
 ) else (
