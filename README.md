@@ -15,9 +15,10 @@ Official design, printable stationery, brand guide, and project planning reposit
 
 > **Recommended Easy App (No Coding Needed):** Install **GitHub Desktop** (free at https://desktop.github.com) on both computers.
 
-### First-Time Setup for Your Friend
+### First-Time Setup for Your Friend (New PC)
 1. Open the GitHub repository link in a browser and accept the **Collaborator Invite** (sent via GitHub Settings → Collaborators).
-2. In **GitHub Desktop**, click **File → Clone Repository**, pick this repository, and choose a folder on her computer.
+2. Download/clone the repository (via **GitHub Desktop** → **File → Clone Repository**, or `git clone`).
+3. Double-click **`Setup_New_PC.bat`** inside the folder — it automatically installs **Git** (the only requirement, see `REQUIREMENTS.md`), sets your Git name/email, and creates the **`Upload to GitHub`** shortcut icon.
 
 ### Daily Workflow (Every Time Either of You Works)
 1. **Before starting:** Click **Fetch origin / Pull origin** in GitHub Desktop (or run `git pull`) to get the latest updates.
