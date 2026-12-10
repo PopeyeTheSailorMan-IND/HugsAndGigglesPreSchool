@@ -65,7 +65,7 @@ if errorlevel 1 (
 where git >nul 2>&1
 if errorlevel 1 (
     echo.
-    echo Git was installed! Please CLOSE this window and double-click
+    echo Git was installed. Please CLOSE this window and double-click
     echo Setup_New_PC.bat one more time to finish the remaining steps.
     echo.
     pause
@@ -124,14 +124,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "$d = $env:PROJECT_DIR; $
 if errorlevel 1 (
     echo       [Note] Could not create shortcut automatically, you can still use Upload_to_GitHub.bat directly.
 ) else (
-    echo       OK - "Upload to GitHub" icon shortcut created!
+    echo       OK - "Upload to GitHub" icon shortcut created.
 )
 
 echo.
 echo ============================================================
-echo   SETUP COMPLETE! You are ready to use the project.
+echo   SETUP COMPLETE. You are ready to use the project.
 echo ============================================================
 echo   - Open "Project_Dashboard.html" or "Poster_Maker.html" in Chrome/Edge.
-echo   - Double-click "Upload to GitHub" whenever you want to Pull & Push!
+echo   - Double-click "Upload to GitHub" whenever you want to Pull and Push.
 echo.
 pause
