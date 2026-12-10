@@ -310,6 +310,54 @@
   .tag-you { background: #FFEDD5; color: #9A3412; }
   .tag-pending { background: #F1F5F9; color: #475569; }
   .tag-phase { background: #FEF9C3; color: #854D0E; }
+  .tag-growth { background: #ECFDF5; color: #047857; }
+  .tag-ai { background: #F3E8FF; color: #6B21A8; }
+  .tag-hiring { background: #E0F2FE; color: #0369A1; }
+
+  .playbook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  @media (max-width: 720px) { .playbook-grid { grid-template-columns: 1fr; } }
+  .playbook-card {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .playbook-card.orange { border-left-color: var(--orange); background: #FFFBEB; }
+  .playbook-card.green { border-left-color: var(--green); background: #F0FDF4; }
+  .playbook-card.sky { border-left-color: var(--sky); background: #F0F9FF; }
+  .playbook-card h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .playbook-card ul {
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .playbook-card li strong { color: var(--text); }
+  .toggle-btn {
+    background: #EFF6FF;
+    color: var(--navy);
+    border: 1px solid #BFDBFE;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .toggle-btn:hover { background: #DBEAFE; }
 
   .task-desc {
     font-size: 13px;
@@ -446,14 +494,61 @@
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Active Focus Right Now</div>
-      <div class="kpi-val" style="font-size:18px; line-height:1.25; margin-top:6px;">All 3 Print Forms Done!</div>
-      <div class="kpi-sub">Inquiry, Admission &amp; Fees Receipt Ready • Next: Posters / Web Form</div>
+      <div class="kpi-val" style="font-size:17.5px; line-height:1.25; margin-top:6px;">Teacher CVs In • 0 Enquiries Yet</div>
+      <div class="kpi-sub">Next: Digital Form, Google Maps, WhatsApp &amp; 15 Dec Launch Push</div>
     </div>
   </section>
 
   <div class="main-grid">
     <!-- Left Column: Phase Breakdown + Task Tracker -->
     <div>
+      <div class="panel">
+        <div class="panel-title">
+          <span>🚀 Admissions Growth &amp; AI Agent Strategy (Zero-Code Playbook)</span>
+          <button class="toggle-btn" id="playbookToggleBtn" onclick="togglePlaybook()">Hide Guide</button>
+        </div>
+        <div id="playbookBody">
+          <div style="font-size:12.5px; color:#475569; margin-bottom:8px;">
+            <strong>Current Reality (10 Dec 2026):</strong> Multiple Teacher CVs received, 0 parent enquiries yet. Fix trust gaps &amp; launch visibility before the <strong>15 Dec 2026</strong> admissions push!
+          </div>
+          <div class="playbook-grid">
+            <div class="playbook-card sky">
+              <h4>🤖 1. Your 2-Part AI Agent Setup</h4>
+              <ul>
+                <li><strong>Internal AI Partner (Here):</strong> Builds Web Form/Sheet, Website v1, Reel scripts, Interview Scorecards &amp; follow-ups.</li>
+                <li><strong>WhatsApp Business (24/7):</strong> Auto-Greeting, Away Message, Program Catalog &amp; 5 Quick Replies on <code>+91 85117 41151</code>.</li>
+                <li><strong>Smart Website Age Helper:</strong> Parent enters DOB → instant NEP 2027–28 class + ₹2,000 OFF check → saves to Google Sheet.</li>
+              </ul>
+            </div>
+            <div class="playbook-card orange">
+              <h4>🛡 2. Fix 5 Parent Trust Gaps (By 15 Dec)</h4>
+              <ul>
+                <li><strong>Google Maps Pin:</strong> Verify <em>Parthiv Prime, Opp. Kasindra Gate</em> on Google Business Profile.</li>
+                <li><strong>30-Sec Inquiry Link:</strong> Live mobile Web Form + QR code so night browsers enquire without calling.</li>
+                <li><strong>Real Space Proof:</strong> Show 2nd-floor safety (CCTV, mats, grills, lift/stairs) + real room photos.</li>
+                <li><strong>Urgency Hook:</strong> Early-Bird <strong>₹2,000 OFF</strong> till 28 Feb + weekend campus visit invite.</li>
+              </ul>
+            </div>
+            <div class="playbook-card green">
+              <h4>📍 3. Kasindra Offline Ground Game</h4>
+              <ul>
+                <li><strong>Gate Standee &amp; Flyers:</strong> 2×5 ft Standee at Parthiv Prime + A5 flyers in local morning newspapers, pediatric clinics, dairy &amp; kids shops.</li>
+                <li><strong>Weekend Play Morning:</strong> Free Sunday 10–12 PM colouring/clay/kite camp for 2–5 yr olds to bring families inside.</li>
+                <li><strong>Teacher CVs Goldmine:</strong> Prioritize local teachers who know neighbourhood mothers; Day Care push for working parents.</li>
+              </ul>
+            </div>
+            <div class="playbook-card">
+              <h4>📱 4. Social Media Reach &amp; Meta Ads</h4>
+              <ul>
+                <li><strong>Phone-Shot Reels (EN + ગુજરાતી):</strong> NEP 2020 Age Confusion Reel, Founder Intro, 2nd-Floor Safety Tour &amp; Day Care Reel.</li>
+                <li><strong>Hyper-Local Meta Ads:</strong> ₹150–₹250/day Click-to-WhatsApp Ad pinned strictly <strong>4–5 km around Kasindra Gate</strong> (Ages 24–40).</li>
+                <li><strong>24-Hr Follow-Up Rule:</strong> Invite every enquiry for a 10-min campus tour + 15–20 contact WhatsApp Status reshare on 15 Dec.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="panel">
         <div class="panel-title">
           <span>📊 3-Phase Roadmap Progress</span>
@@ -483,6 +578,7 @@
             <button class="pill" data-filter="you">Waiting on You</button>
             <button class="pill" data-filter="active">In Progress / Next</button>
             <button class="pill" data-filter="done">Done</button>
+            <button class="pill" data-filter="growth">Growth &amp; AI</button>
             <button class="pill" data-filter="Phase 1">Phase 1</button>
             <button class="pill" data-filter="Phase 2">Phase 2</button>
             <button class="pill" data-filter="Phase 3">Phase 3</button>
@@ -508,7 +604,9 @@
         <div class="info-row"><span class="info-key">WhatsApp</span><span class="info-val">+91 85117 41151</span></div>
         <div class="info-row"><span class="info-key">School Email</span><span class="info-val">hugsandgigglesahmd@gmail.com</span></div>
         <div class="info-row"><span class="info-key">School Time</span><span class="info-val">8:30 AM – 12:30 PM</span></div>
-        <div class="info-row"><span class="info-key">Day Care</span><span class="info-val">8:30 AM – 6:30 PM</span></div>
+        <div class="info-row"><span class="info-key">Day Care</span><span class="info-val">8:30 AM – 6:30 PM (Age 2+ yrs)</span></div>
+        <div class="info-row"><span class="info-key">Age Cut-Off</span><span class="info-val">1st June, 2027 (NEP 2020)</span></div>
+        <div class="info-row"><span class="info-key">Early Bird</span><span class="info-val">₹2,000/- OFF till 28 Feb 2027</span></div>
         <div class="info-row"><span class="info-key">Form Setup</span><span class="info-val">Option A (Web Form → Sheet)</span></div>
       </div>
 
@@ -521,7 +619,11 @@
           <a class="q-link" href="Forms/Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf" target="_blank"><span>📄 Parent Inquiry Form PDF (2-Up A4)</span><span>↗</span></a>
           <a class="q-link" href="Forms/Hugs_and_Giggles_Parent_Admission_Form_A4.pdf" target="_blank"><span>📋 Parent Admission Form PDF (A4)</span><span>↗</span></a>
           <a class="q-link" href="Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf" target="_blank"><span>🧾 Fees Receipt PDF (2-Up Carbon)</span><span>↗</span></a>
+          <a class="q-link" href="Forms/Hugs_and_Giggles_NEP_Age_Criteria_Display_Board_A4.pdf" target="_blank"><span>📌 NEP Age Criteria Board (A4 EN+GUJ)</span><span>↗</span></a>
+          <a class="q-link" href="Designing/Early_Bird_Offer_Pack/Early_Bird_GenZ_Bento_IG_1080x1350.png" target="_blank"><span>✨ Gen Z Bento IG Poster (1080×1350)</span><span>↗</span></a>
+          <a class="q-link" href="Designing/Early_Bird_Offer_Pack/Early_Bird_GenZ_Sticker_IG_1080x1350.png" target="_blank"><span>🏷 Gen Z Sticker IG Poster (1080×1350)</span><span>↗</span></a>
           <a class="q-link" href="Poster_Maker.html" target="_blank"><span>🖼 DIY 1-Click Poster Maker</span><span>↗</span></a>
+          <a class="q-link" href="Teacher_Hiring/Teacher_CV_Uploader.html" target="_blank"><span>👩‍🏫 Teacher CV AI Collector &amp; Hiring Hub</span><span>↗</span></a>
           <a class="q-link" href="Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png" target="_blank"><span>✨ Transparent Logo PNG</span><span>↗</span></a>
         </div>
       </div>
@@ -538,6 +640,11 @@
         <div class="log-item"><span class="log-date">10 Dec:</span> Updated <strong>Parent Inquiry Form PDF</strong>: printed <code>Academic Year: 2027–28</code>, separate Father's &amp; Mother's Name lines, and cleaner back layout.</div>
         <div class="log-item"><span class="log-date">10 Dec:</span> Updated <strong>Parent Admission Form PDF</strong> to print <code>Academic Year: 2027–28</code>.</div>
         <div class="log-item"><span class="log-date">10 Dec:</span> Updated <strong>Fees Receipt PDF</strong> to print <code>Academic Year: 2027–28</code> and removed the bottom carbon-paper note line.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Locked <strong>NEP 2020 Age Cut-offs (1st June, 2027)</strong> &amp; created bilingual <strong>A4 Vertical Office Display Board PDF</strong> (English + ગુજરાતી, Day Care 2+, Documents List).</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Created <strong>Gen Z Bento Grid</strong> &amp; <strong>Gen Z Minimalist Sticker Editorial</strong> Early-Bird posters (Instagram 1080×1350 &amp; WhatsApp Status 1080×1920) in <code>Designing/Early_Bird_Offer_Pack/</code>.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Logged traction status (<strong>Teacher CVs received, 0 parent enquiries yet</strong>) &amp; added full <strong>Admissions Growth, Social Reels, Local Kasindra Outreach, Teacher Screening &amp; 2-Part AI Agent Strategy</strong> to tracker &amp; dashboard.</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Built <strong>Teacher CV AI Auto-Extractor &amp; Hiring Hub</strong> (<code>Teacher_Hiring/Teacher_CV_Uploader.html</code> + Google Apps Script + Gemini AI + <code>Teacher_CVs/</code> batch drop folder).</div>
+        <div class="log-item"><span class="log-date">10 Dec:</span> Extracted <strong>2 CVs</strong> from <code>Teacher_CVs/</code> (<strong>Nirali Prajapati</strong> — Kasindra local, <strong>Kajal Agrawal</strong> — B.Com fresher) into <code>Extracted_Teacher_CVs.csv</code> &amp; pre-loaded <code>Teacher_CV_Uploader.html</code>.</div>
       </div>
     </div>
   </div>
@@ -558,28 +665,39 @@ const TASKS = [
   { id: 't5', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Lock School Gmail & Master Tracker', desc: 'Confirmed hugsandgigglesahmd@gmail.com and created PROJECT_TRACKER.md + Dashboard.', file: 'PROJECT_TRACKER.md' },
 
   // Waiting on You
-  { id: 't6', phase: 'Phase 1', status: 'you', owner: 'Waiting on You', title: 'Confirm Admission Form Fields & Age Cut-offs', desc: 'Confirm NEP age criteria (2+/3+/4+/5+), Early-Bird offer, and whether to include Transport & Day Care meal fields.', file: '' },
+  { id: 't6', phase: 'Phase 1', status: 'you', owner: 'Waiting on You', title: 'Confirm Extra Web Form Fields (Transport & Day Care Meal)', desc: 'Age cut-offs (1 June 2027) and Early-Bird Offer (₹2,000/- OFF till 28 Feb 2027) are locked. Confirm only whether to include Transport & Day Care meal fields on the Web Form.', file: '' },
+  { id: 't18', phase: 'Phase 1', category: 'growth', status: 'you', owner: 'Waiting on You', title: 'Confirm Launch Readiness (Campus Photos, Social Accounts & Ad Budget)', desc: 'Share: (1) When Hall 2, 2nd Floor will be photo/visit-ready, (2) If Instagram/FB/WhatsApp Business/Google Profile exist yet, (3) Comfort with print + ₹150–₹250/day Kasindra Meta Ads.', file: '' },
 
-  // Active / Phase 1 Remaining
+  // Active / Phase 1 Done Deliverables
   { id: 't19', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Printable Parent Inquiry Form (2-Up Upper & Lower Landscape)', desc: 'Two A5 Landscape forms stacked Upper & Lower on A4 (AY 2027–28, separate Father & Mother lines): Back = Official Use (3 follow-ups + date + answer + final outcome).', file: 'Forms/Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf' },
   { id: 't20', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Printable Parent Admission Form (A4 Both Sides)', desc: 'Full A4 duplex: Child + Father + Mother photos, Occupation/Education/Income, Safety/Emergency/Pick-up, Likes/Dislikes/Abnormality/Allergies, gentle Rules, Checklist & Approvals.', file: 'Forms/Hugs_and_Giggles_Parent_Admission_Form_A4.pdf' },
   { id: 't21', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Printable Branded Fees Receipt (2-Up A4 Carbon Format)', desc: 'Two receipts stacked Upper & Lower on A4 for carbon paper use: manual receipt no., 3 instalments + Day Care + Total, Cash/UPI/Cheque mode, Hall 2, 2nd Floor address.', file: 'Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf' },
+  { id: 't22', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'NEP 2020 Age Criteria Office Display Board (A4 Vertical)', desc: 'Bilingual (English + ગુજરાતી) A4 frame-ready office board: 1 June 2027 cut-off, PG–Sr. KG DOB ranges, Day Care 2+ yrs, Documents List & WhatsApp QR (no address).', file: 'Forms/Hugs_and_Giggles_NEP_Age_Criteria_Display_Board_A4.pdf' },
+  { id: 't23', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Early-Bird Offer Poster Pack — Gen Z Bento & Sticker Editions', desc: 'Modern Instagram (1080×1350) & WhatsApp Status (1080×1920) designs in Bento Grid & Minimalist Sticker Editorial styles (₹2,000/- OFF till 28 Feb 2027, Hall 2, 2nd Floor & QR).', file: 'Designing/Early_Bird_Offer_Pack/Early_Bird_GenZ_Sticker_IG_1080x1350.png' },
 
   // Active / Phase 1 Remaining
-  { id: 't7', phase: 'Phase 1', status: 'progress', owner: 'Antigravity + You', title: 'Set Up Google Sheet (3 Tabs + Apps Script)', desc: 'Create H&G Admissions 2027-28 Sheet under hugsandgigglesahmd@gmail.com with Admissions_Data, Summary_Dashboard, and Launch_Checklist tabs.', file: '' },
-  { id: 't8', phase: 'Phase 1', status: 'progress', owner: 'Antigravity', title: 'Build Mobile-First Branded H&G Admission Form', desc: 'Option A form in H&G colors with Hall 2, 2nd Floor address, consent checkboxes, instant email alert & WhatsApp confirmation button.', file: '' },
+  { id: 't7', phase: 'Phase 1', category: 'ai', status: 'progress', owner: 'Antigravity + You', title: 'Set Up Google Sheet (3 Tabs + Apps Script)', desc: 'Create H&G Admissions 2027-28 Sheet under hugsandgigglesahmd@gmail.com with Admissions_Data, Summary_Dashboard, and Launch_Checklist tabs.', file: '' },
+  { id: 't8', phase: 'Phase 1', category: 'ai', status: 'progress', owner: 'Antigravity', title: 'Build Mobile-First Branded H&G Admission Form + Interactive Age Helper', desc: 'Option A form in H&G colors with Hall 2, 2nd Floor address, automatic NEP 2027–28 Age & Program Finder, consent checkboxes, instant email alert & WhatsApp confirmation button.', file: '' },
   { id: 't9', phase: 'Phase 1', status: 'pending', owner: 'Antigravity + You', title: 'Test Form & Generate Admission QR Code', desc: 'Submit test entries, verify Google Sheet rows, and generate printable QR code for flyers, standees, and desk.', file: '' },
   { id: 't10', phase: 'Phase 1', status: 'pending', owner: 'Antigravity', title: 'Regenerate Launch Posters & Print PDFs with "Hall 2, 2nd Floor"', desc: 'Update Admissions Open, Day Care Poster/Status, A5 Print Flyer, and 2×5ft Gate Standee before printing.', file: 'Designing/Launch_Poster_Pack_Antigravity/Hugs_and_Giggles_Print_Flyer_A5.pdf' },
-  { id: 't11', phase: 'Phase 1', status: 'pending', owner: 'Antigravity', title: 'Build School Website v1 (Mobile-First)', desc: 'Programs, Day Care trust section, Kasindra Map, WhatsApp CTA, and embedded Admission Form.', file: '' },
-  { id: 't12', phase: 'Phase 1', status: 'pending', owner: 'You (With Guide)', title: 'Google Business Profile & WhatsApp Business Setup', desc: 'Pin Hall 2, 2nd Floor, Parthiv Prime on Google Maps & set Quick Replies on +91 85117 41151.', file: '' },
+  { id: 't11', phase: 'Phase 1', category: 'ai', status: 'pending', owner: 'Antigravity', title: 'Build School Website v1 (Mobile-First + 2nd-Floor Safety Highlights)', desc: 'Programs, Day Care & 2nd-Floor safety/CCTV trust block, Kasindra Google Map, interactive Age Checker, WhatsApp CTA, and embedded Admission Form.', file: '' },
+  { id: 't12', phase: 'Phase 1', category: 'ai', status: 'pending', owner: 'You (With Guide)', title: 'Google Business Profile & WhatsApp Business (24/7 Smart Setup)', desc: 'Pin Hall 2, 2nd Floor, Parthiv Prime on Google Maps & set Auto-Greeting, Away Message, Program Catalog + 5 saved Quick Replies on +91 85117 41151.', file: '' },
+  { id: 't24', phase: 'Phase 1', category: 'hiring', status: 'progress', owner: 'Antigravity + You', title: 'Teacher CV AI Collector, Screening & Local Ambassador Plan', desc: 'First 2 CVs extracted & pre-loaded (Nirali Prajapati + Kajal Agrawal)! Add any remaining CVs to Teacher_CVs/, connect Gemini key in Apps Script, and shortlist/hire an ECCEd/NTT Lead Teacher too.', file: 'Teacher_Hiring/Teacher_CV_Uploader.html' },
+  { id: 't25', phase: 'Phase 1', category: 'growth', status: 'pending', owner: 'You (With Guide)', title: 'Place 2×5 ft Gate Standee & Distribute A5 Flyers Around Kasindra', desc: 'Put standee at Parthiv Prime entrance; insert updated A5 flyers in local morning newspapers & place at pediatric clinics, dairy parlors, medical/kids shops & society notice boards.', file: '' },
+  { id: 't26', phase: 'Phase 1', category: 'growth', status: 'pending', owner: 'You + Antigravity', title: 'WhatsApp Status Launch Wave (15 Dec Push)', desc: 'Post Early-Bird Status + campus preview + NEP Age chart sequence, and ask 15–20 local contacts in Ahmedabad/Kasindra to share your Early-Bird Status once on launch day.', file: '' },
 
   // Phase 2
-  { id: 't13', phase: 'Phase 2', status: 'pending', owner: 'Antigravity', title: '30-Day Social Media Calendar & Reels Scripts', desc: 'Instagram, Facebook & WhatsApp Status posts + 6 easy phone-shot Reels scripts.', file: '' },
-  { id: 't14', phase: 'Phase 2', status: 'pending', owner: 'Antigravity', title: 'Festival & Offer Posters (New Year, Uttarayan, Republic Day)', desc: 'Keep WhatsApp Status & Instagram active in Dec–Jan.', file: '' },
-  { id: 't15', phase: 'Phase 2', status: 'pending', owner: 'Antigravity + You', title: 'Local Meta Ads Playbook & Website v2 Photos', desc: '3–5 km Kasindra Gate ad targeting + swap real classroom photos onto website.', file: '' },
+  { id: 't13', phase: 'Phase 2', category: 'growth', status: 'pending', owner: 'Antigravity', title: '30-Day Social Media Calendar & Phone-Shot Reels Scripts (EN + ગુજરાતી)', desc: 'Reels parents save & share: NEP 2020 Age Confusion Reel, Founder Story + Campus Sneak Peek, 2nd-Floor Safety Tour, Working Parents Day Care Reel & Early-Bird Countdown.', file: '' },
+  { id: 't14', phase: 'Phase 2', category: 'growth', status: 'pending', owner: 'Antigravity', title: 'Festival & Offer Posters (New Year, Uttarayan, Republic Day)', desc: 'Keep WhatsApp Status & Instagram active in Dec–Jan with branded bilingual festival cards.', file: '' },
+  { id: 't15', phase: 'Phase 2', category: 'growth', status: 'pending', owner: 'Antigravity + You', title: 'Hyper-Local Meta Ads (4–5 km Kasindra Gate Pin) & Website v2 Photos', desc: 'Run ₹150–₹250/day Click-to-WhatsApp Ads targeting parents aged 24–40 within 4–5 km of Parthiv Prime (never all-Ahmedabad) + swap real classroom photos onto website.', file: '' },
+  { id: 't27', phase: 'Phase 2', category: 'growth', status: 'pending', owner: 'You + Antigravity', title: 'Weekend "Little Explorers" Free Play & Art Morning / Pre-Uttarayan Camp', desc: 'Host a free Sunday 10 AM–12 PM kids colouring/clay/kite-decorating camp to invite 10–20 local families onto campus, capture parent phone numbers & offer Early-Bird vouchers.', file: '' },
+  { id: 't28', phase: 'Phase 2', category: 'growth', status: 'pending', owner: 'You + Antigravity', title: 'Working-Parents Day Care Outreach (8:30 AM – 6:30 PM)', desc: 'Promote safe screen-free Day Care (2+ yrs) to nearby offices, clinics, banks & Changodar/Sanand/Sarkhej working parents.', file: '' },
+  { id: 't29', phase: 'Phase 2', category: 'growth', status: 'pending', owner: 'You (With Guide)', title: '24-Hour Follow-Up Rule, Founding Batch & Referral Loop', desc: 'Invite every enquiry for a 10-min campus visit within 24 hrs (3-day polite follow-up), position first 15–20 enrollments as Founding Batch, and promote friend/neighbour referrals.', file: '' },
+  { id: 't30', phase: 'Phase 2', category: 'growth', status: 'pending', owner: 'Antigravity + You', title: 'Local Facebook Parent Groups & Ahmedabad Mom-Blogger Collab', desc: 'Share helpful posts in Kasindra / Sarkhej / South Ahmedabad community groups & invite 1–2 local nano mom-bloggers once campus is photo-ready.', file: '' },
 
   // Phase 3
-  { id: 't16', phase: 'Phase 3', status: 'pending', owner: 'Antigravity', title: 'Branded H&G School App (PWA Parent + Admin Panel)', desc: 'Daily feed, 30-sec attendance, batch photos, fee summary synced to Google Sheets.', file: '' },
+  { id: 't16', phase: 'Phase 3', category: 'ai', status: 'pending', owner: 'Antigravity', title: 'Branded H&G School App (PWA Parent + Admin Panel)', desc: 'Daily feed, 30-sec attendance, batch photos, fee summary synced to Google Sheets.', file: '' },
+  { id: 't31', phase: 'Phase 3', category: 'ai', status: 'pending', owner: 'Antigravity + You', title: '24/7 Smart AI Inquiry & Automated Follow-Up Upgrade', desc: 'Upgrade website/WhatsApp assistant with automated FAQ answers, visit-slot booking, and 2-day/7-day follow-up alerts inside Google Sheets.', file: '' },
   { id: 't17', phase: 'Phase 3', status: 'pending', owner: 'Optional / Later', title: 'Google Play Store Release & Teacher Dry Run', desc: 'Optional Android Play Store wrapper & staff training before March 2027 classes.', file: '' }
 ];
 
@@ -655,8 +773,9 @@ function render() {
     if (activeFilter === 'done' && !done) return false;
     if (activeFilter === 'you' && (done || t.status !== 'you')) return false;
     if (activeFilter === 'active' && done) return false;
+    if (activeFilter === 'growth' && !['growth', 'ai', 'hiring'].includes(t.category)) return false;
     if (activeFilter.startsWith('Phase') && t.phase !== activeFilter) return false;
-    if (q && !(t.title + ' ' + t.desc + ' ' + t.phase).toLowerCase().includes(q)) return false;
+    if (q && !(t.title + ' ' + t.desc + ' ' + t.phase + ' ' + (t.category || '')).toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -672,6 +791,11 @@ function render() {
     else if (t.status === 'you') badge = '<span class="tag tag-you">Waiting on You</span>';
     else if (t.status === 'progress') badge = '<span class="tag tag-progress">In Progress</span>';
 
+    let catBadge = '';
+    if (t.category === 'growth') catBadge = '<span class="tag tag-growth">Growth &amp; Outreach</span>';
+    else if (t.category === 'ai') catBadge = '<span class="tag tag-ai">AI &amp; Digital</span>';
+    else if (t.category === 'hiring') catBadge = '<span class="tag tag-hiring">Teacher Hiring</span>';
+
     const fileHtml = t.file ? `<a class="file-link" href="${t.file}" target="_blank">Open: ${t.file.split('/').pop()} ↗</a>` : '';
     const itemCls = done ? 'is-done' : (t.status === 'you' ? 'is-action' : '');
 
@@ -682,6 +806,7 @@ function render() {
           <div class="task-top">
             <span class="task-title">${t.title}</span>
             ${badge}
+            ${catBadge}
             <span class="tag tag-phase">${t.phase}</span>
           </div>
           <div class="task-desc">${t.desc}</div>
@@ -693,6 +818,14 @@ function render() {
       </div>
     `;
   }).join('');
+}
+
+function togglePlaybook() {
+  const body = document.getElementById('playbookBody');
+  const btn = document.getElementById('playbookToggleBtn');
+  const hidden = body.style.display === 'none';
+  body.style.display = hidden ? 'block' : 'none';
+  btn.textContent = hidden ? 'Hide Guide' : 'Show Guide';
 }
 
 document.getElementById('filterPills').addEventListener('click', e => {

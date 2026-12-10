@@ -7,8 +7,8 @@
 ---
 
 ## 1. Quick Snapshot (Read This First!)
-- **What is done:** Brand Guide, 3-Phase Scope of Work, Transparent Logo & WhatsApp DP, DIY `Poster_Maker.html`, Launch Poster Pack (needs `Hall 2, 2nd Floor` text update before printing), Project Tracker setup, **Parent Inquiry Form PDF**, **Parent Admission Form PDF**, and **Fees Receipt PDF**.
-- **What we are doing right now:** Moving forward on **Option A — Branded H&G Admission Web Form → Google Apps Script → Google Sheet** & updating Launch Poster Pack to **`Hall 2, 2nd Floor`**.
+- **What is done:** Brand Guide, 3-Phase Scope of Work, Transparent Logo & WhatsApp DP, DIY `Poster_Maker.html`, Launch Poster Pack (needs `Hall 2, 2nd Floor` text update before printing), Project Tracker setup, **Parent Inquiry Form PDF**, **Parent Admission Form PDF**, **Fees Receipt PDF**, **NEP 2020 Age Criteria Office Display Board PDF**, and **Early-Bird Offer Poster Pack (4 PNGs: Illustrated & Graphic Styles × IG & WhatsApp Status)**.
+- **What we are doing right now:** Processed first **2 Teacher CVs** from `Teacher_CVs/` (`Nirali Prajapati` & `Kajal Agrawal`) into `Teacher_Hiring/` dashboard + CSV/JSON. Preparing **Option A Digital Admission Form + Google Sheet**, updating Launch Poster Pack to **`Hall 2, 2nd Floor`**, and getting ready for the **15 Dec 2026 Admissions Push**.
 - **Important recent change (10 Dec 2026):** Campus address updated to **`Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210`** across all workspace files & forms.
 
 ---
@@ -18,11 +18,13 @@
 | :--- | :--- |
 | **School Name** | Hugs and Giggles® (H&G) — Pre-Primary School & Day Care Facility |
 | **Programs** | Playgroup • Nursery • Junior KG • Senior KG • Day Care |
+| **Age Criteria (AY 2027–28)** | **Cut-off Date:** `1st June, 2027` (NEP 2020 / Gujarat) • **Playgroup:** `2–3 yrs` (`02 Jun 2024 – 01 Jun 2025`) • **Nursery:** `3–4 yrs` (`02 Jun 2023 – 01 Jun 2024`) • **Jr. KG:** `4–5 yrs` (`02 Jun 2022 – 01 Jun 2023`) • **Sr. KG:** `5–6 yrs` (`02 Jun 2021 – 01 Jun 2022`) • **Day Care:** `2+ yrs` *(not below 2 years)* |
 | **Timings** | School: `8:30 AM – 12:30 PM` \| Day Care: `8:30 AM – 6:30 PM` |
 | **Campus Address** | `Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210` *(updated 10 Dec 2026)* |
 | **Phone / WhatsApp** | `+91 85117 41151` (`8511741151`) |
 | **Official School Gmail** | `hugsandgigglesahmd@gmail.com` *(locked 10 Dec 2026)* |
 | **Annual Fee Structure** | **Play Group:** ₹25,000 (`10k / 8k / 7k`) • **Nursery:** ₹27,000 (`10k / 8k / 9k`) • **Junior KG:** ₹28,000 (`10k / 8k / 10k`) • **Senior KG:** ₹30,000 (`10k / 8k / 12k`) *(Includes Admission Fee, Kit, Uniform, Bag, Stationery & Field Trips; Day Care separate)* |
+| **Early-Bird Offer** | **FLAT ₹2,000/- OFF per Admission** on Pre-Primary programs (`Playgroup, Nursery, Jr. KG, Sr. KG`) only • **Valid Till:** `28th Feb 2027` *(locked 10 Dec 2026)* |
 | **Admission Form Architecture** | **Option A:** Mobile-First Branded H&G Web Form → Google Apps Script → Google Sheet + Instant Email/WhatsApp Alert |
 | **Physical Print Stationery** | **Inquiry Form** (2-up Upper & Lower A5 Landscape on A4, double-sided, `Academic Year: 2027–28`, separate Father's & Mother's Name lines) • **Admission Form** (A4 both sides, `Academic Year: 2027–28`, 3 photos, safety/rules/checklist) • **Fees Receipt** (2-up A4 carbon-paper format, `Academic Year: 2027–28`, 3 instalments + Day Care, Cash/UPI/Cheque, manual receipt no.) |
 | **Project Tracking Method** | `PROJECT_TRACKER.md` (single source of truth) + `Launch_Checklist` tab in the School Google Sheet |
@@ -36,23 +38,35 @@
 - [x] **Parent Inquiry Form (2-Up Upper & Lower Landscape on A4, Both Sides):** `Forms/Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf` *(source: `Forms/Hugs_and_Giggles_Parent_Inquiry_Form.html`)*
 - [x] **Parent Admission Form (A4 Portrait, Both Sides):** `Forms/Hugs_and_Giggles_Parent_Admission_Form_A4.pdf` *(source: `Forms/Hugs_and_Giggles_Parent_Admission_Form.html`)*
 - [x] **Fees Receipt (2-Up Upper & Lower on A4, Carbon-Paper Format):** `Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf` *(source: `Forms/Hugs_and_Giggles_Fees_Receipt.html`)*
+- [x] **NEP 2020 Age Criteria Display Board (A4 Vertical, Bilingual English + ગુજરાતી):** `Forms/Hugs_and_Giggles_NEP_Age_Criteria_Display_Board_A4.pdf` *(source: `Forms/Hugs_and_Giggles_NEP_Age_Criteria_Display_Board_A4.html` — Cut-off 1 June 2027, Day Care 2+, Documents List, no address)*
 
 ### Brand & Strategy
 - [x] Brand Identity & Colors locked in `BRAND_GUIDE.md` (updated to `Hall 2, 2nd Floor` & `hugsandgigglesahmd@gmail.com`)
 - [x] Workspace AI Rules configured in `.agents/rules/hugs_and_giggles_brand.md` (auto-reads & updates this tracker)
 - [x] Complete 3-Phase Roadmap documented in `Hugs_and_Giggles_Scope_of_Work.pdf` *(note: PDF still displays "First Floor")*
 - [x] Master Project Tracker created (`PROJECT_TRACKER.md`) + Visual Dashboard (`Project_Dashboard.html`)
+- [x] **Teacher CV AI Collector & Hiring Hub** built in `Teacher_Hiring/` (`Teacher_CV_Uploader.html` + `Teacher_CV_Google_Apps_Script.gs` + `SETUP_GUIDE_NON_CODER.md`) + `Teacher_CVs/` batch drop folder created
+- [x] **Initial Teacher CV Batch Extracted (2 CVs):** `Teacher_Hiring/Extracted_Teacher_CVs.csv` & `Extracted_Teacher_CVs.json` (Nirali Prajapati — Kasindra local, Kajal Agrawal — Ahmedabad B.Com fresher), pre-loaded into `Teacher_CV_Uploader.html`
 
 ### Design Assets & Tools
 - [x] Transparent Logo extracted: `Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png`
 - [x] WhatsApp / Social DP created: `Designing/Launch_Poster_Pack_Antigravity/Logo_WhatsApp_DP_1024x1024.png`
 - [x] DIY Browser Poster Maker built: `Poster_Maker.html` *(address updated to `Hall 2, 2nd Floor`)*
-- [x] Initial Launch Poster Pack generated in `Designing/Launch_Poster_Pack_Antigravity/`:
+- [x] **Initial Launch Poster Pack** generated in `Designing/Launch_Poster_Pack_Antigravity/`:
   - `Admissions_Open_Detailed_1080x1350.png` *(needs `Hall 2, 2nd Floor` update)*
   - `Day_Care_Facility_Poster_1080x1350.png` *(needs `Hall 2, 2nd Floor` update)*
   - `Day_Care_Facility_Status_1080x1920.png` *(needs `Hall 2, 2nd Floor` update)*
   - `Hugs_and_Giggles_Print_Flyer_A5.pdf` *(needs `Hall 2, 2nd Floor` update before printing)*
   - `Hugs_and_Giggles_Gate_Standee_2x5ft.pdf` *(needs `Hall 2, 2nd Floor` update before printing)*
+- [x] **Early-Bird Offer Poster Pack (Bilingual English + ગુજરાતી, `Hall 2, 2nd Floor`, ₹2,000/- OFF till 28 Feb 2027)** in `Designing/Early_Bird_Offer_Pack/`:
+  - `Early_Bird_Style1_Illustrated_IG_1080x1350.png` *(Style 1: Warm Illustrated Classroom — Instagram)*
+  - `Early_Bird_Style1_Illustrated_Status_1080x1920.png` *(Style 1: Warm Illustrated Classroom — WhatsApp Status)*
+  - `Early_Bird_Style2_Graphic_IG_1080x1350.png` *(Style 2: Clean Bold Graphic — Instagram)*
+  - `Early_Bird_Style2_Graphic_Status_1080x1920.png` *(Style 2: Clean Bold Graphic — WhatsApp Status)*
+  - `Early_Bird_GenZ_Bento_IG_1080x1350.png` *(Gen Z Bento Grid — Instagram)*
+  - `Early_Bird_GenZ_Bento_Status_1080x1920.png` *(Gen Z Bento Grid — WhatsApp Status)*
+  - `Early_Bird_GenZ_Sticker_IG_1080x1350.png` *(Gen Z Minimalist Sticker Editorial — Instagram)*
+  - `Early_Bird_GenZ_Sticker_Status_1080x1920.png` *(Gen Z Minimalist Sticker Editorial — WhatsApp Status)*
 
 ---
 
@@ -62,13 +76,14 @@
 - [x] **Parent Inquiry Form (Print PDF — 2 per A4 Upper & Lower Landscape, Both Sides)** → Completed in `Forms/Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf`
 - [x] **Parent Admission Form (Print PDF — A4 Both Sides)** → Completed in `Forms/Hugs_and_Giggles_Parent_Admission_Form_A4.pdf`
 - [x] **Fees Receipt (Print PDF — 2 per A4, Carbon-Paper Format)** → Completed in `Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf`
+- [x] **NEP 2020 Age Criteria Office Display Board (Print PDF — A4 Vertical, English + ગુજરાતી)** → Completed in `Forms/Hugs_and_Giggles_NEP_Age_Criteria_Display_Board_A4.pdf`
 
 ### Priority 1B — Digital Admission Form + Google Worksheet (Active)
 - [ ] **Step 1:** Create Google Sheet `H&G Admissions 2027-28` under `hugsandgigglesahmd@gmail.com` with 3 tabs:
   - `Admissions_Data` (form submissions + Lead Status & Follow-up columns)
   - `Summary_Dashboard` (auto-counts by Program & Status)
   - `Launch_Checklist` (mobile-friendly task tracker matching this file)
-- [ ] **Step 2:** Build Mobile-First Branded H&G Admission Web Form (using `Hall 2, 2nd Floor` address, logo, colors, age hints, and consent checkboxes)
+- [ ] **Step 2:** Build Mobile-First Branded H&G Admission Web Form (using `Hall 2, 2nd Floor` address, logo, colors, interactive **NEP 2020 Age & Program Helper**, and consent checkboxes)
 - [ ] **Step 3:** Connect Form → Google Sheet via Google Apps Script + instant email alert to `hugsandgigglesahmd@gmail.com` + 1-tap WhatsApp confirmation (`+91 85117 41151`)
 - [ ] **Step 4:** Test with sample entries & generate printable QR code (for flyers, standees, and reception desk)
 
@@ -76,28 +91,36 @@
 - [ ] Regenerate Launch Poster Pack PNGs & PDFs (`Admissions_Open_Detailed_1080x1350.png`, `Day_Care_Facility_Poster_1080x1350.png`, `Day_Care_Facility_Status_1080x1920.png`, `Hugs_and_Giggles_Print_Flyer_A5.pdf`, `Hugs_and_Giggles_Gate_Standee_2x5ft.pdf`) with **`Hall 2, 2nd Floor, Parthiv Prime`** (and embed the new Admission Form QR code if desired)
 - [ ] Update `Hugs_and_Giggles_Scope_of_Work.pdf` if needed for sharing
 
-### Priority 3 — Remaining Phase 1 Launch Items (Target: 15 Dec 2026)
-- [ ] Build **School Website v1** (mobile-first landing page with Programs, Day Care safety block, Kasindra Google Map, WhatsApp CTA, and Admission Form integrated)
+### Priority 3 — Remaining Phase 1 Launch Items & Admissions Push (Target: 15 Dec 2026)
+- [ ] Build **School Website v1** (mobile-first landing page with Programs, Day Care & 2nd-Floor Safety block, Kasindra Google Map, interactive Age Checker, WhatsApp CTA, and Admission Form integrated)
 - [ ] Set up **Google Business Profile** under `hugsandgigglesahmd@gmail.com` (pinned at Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate)
-- [ ] Convert `+91 85117 41151` to **WhatsApp Business** with Program Catalog + 3 saved Quick Replies (Welcome + Map Pin + Visit Timings, Fee Details, Day Care Safety)
+- [ ] Convert `+91 85117 41151` to **WhatsApp Business (24/7 Smart Receptionist)** with Auto-Greeting, Away Message, Program Catalog + 5 saved Quick Replies (Location Pin + Visit Timings, Fee Details + ₹2,000 Early-Bird, NEP Age Criteria, Day Care Safety, Inquiry Form Link)
+- [ ] **Teacher CV Screening & Local Ambassador Plan:** Tool built (`Teacher_Hiring/Teacher_CV_Uploader.html` + Apps Script AI Extractor); next: drop existing CVs in `Teacher_CVs/` for batch extraction + connect free Gemini API key in Apps Script for ongoing uploads, run interviews/demo classes, and involve hired local teachers in Open House & referrals
+- [ ] **Offline Ground Visibility (Parthiv Prime & Kasindra):** Print & place `2×5 ft` Gate Standee at Parthiv Prime entrance; distribute updated A5 flyers via morning newspapers (Kasindra & nearby societies), pediatric clinics, medical/kids shops, milk parlors & society notice boards
+- [ ] **WhatsApp Status Launch Wave (15 Dec Push):** Share Early-Bird & Campus Preview WhatsApp Status sequence and ask 15–20 local contacts to reshare once on launch day
 
-### Phase 2 — Lead Growth (16 Dec 2026 – Jan 2027)
-- [ ] 30-Day Social Media Content Calendar + 6 phone-shot Reels scripts
+### Phase 2 — Lead Growth & Parent Outreach (16 Dec 2026 – Jan 2027)
+- [ ] **30-Day Social Media Calendar + Phone-Shot Reels Scripts (EN + ગુજરાતી):** NEP 2020 Age Confusion Reel, Founder Intro + Campus Sneak Peek, 2nd-Floor Safety & Hygiene Tour, Working Parents Day Care Reel, Early-Bird ₹2,000 OFF Countdown
 - [ ] Festival & Offer Posters (New Year, Uttarayan, Republic Day, Early-Bird Admissions)
-- [ ] Local Meta Ads Playbook (3–5 km around Kasindra Gate)
-- [ ] Website v2 update with real classroom/campus photos
+- [ ] **Hyper-Local Meta Ads Playbook (4–5 km Pin Around Kasindra Gate):** ₹150–₹250/day Click-to-WhatsApp / Lead Ads targeting parents aged 24–40 within 4–5 km of Parthiv Prime + Website v2 real classroom photos
+- [ ] **Weekend "Little Explorers" Free Play & Art Morning / Pre-Uttarayan Camp:** Host free Sunday 10 AM–12 PM kids activity (colouring/clay/kite-decorating) to bring 10–20 local families onto campus & collect parent leads
+- [ ] **Dedicated Working-Parents Day Care Outreach (`8:30 AM – 6:30 PM`):** Target nearby offices, clinics, banks & Changodar/Sanand/Sarkhej belt working couples for Age 2+ Day Care
+- [ ] **24-Hour Follow-Up, Founding Batch & Referral Loop:** Invite every enquiry for a 10-min campus visit within 24 hrs, tag first 15–20 enrollments as Founding Batch, and run friend/neighbour referral reminders
+- [ ] **Local Facebook Groups & Ahmedabad Mom-Blogger Collab:** Post in Kasindra / Sarkhej / South Ahmedabad parent communities & invite 1–2 nano mom-bloggers once campus is photo-ready
 
-### Phase 3 — School App & Operations (Jan – Feb 2027)
+### Phase 3 — School App, AI Automation & Operations (Jan – Feb 2027)
 - [ ] Branded H&G School App (PWA Web App: Parent view + Simple Admin/Teacher Panel synced with Google Sheets)
+- [ ] **24/7 Smart AI Inquiry & Follow-Up Upgrade:** Automated FAQ helper, campus visit slot booking, and 2-day/7-day follow-up alerts in Google Sheets
 - [ ] Optional Google Play Store Android wrapper
 - [ ] Dry run & training with teachers before March 2027 launch
 
 ---
 
 ## 5. Pending Decisions / Inputs Needed From You
-1. **Age Cut-offs (NEP 2020 / Gujarat):** Confirm exact minimum age per program (e.g., Playgroup 2+, Nursery 3+, Jr KG 4+, Sr KG 5+) to display on the Admission Form.
-2. **Early-Bird / Founding Batch Offer:** Confirm whether to highlight any fee discount/offer on the form & updated posters.
-3. **Extra Admission Form Fields:** Confirm if you want Transport/Van inquiry, Day Care meal/nap preference, or document checklist acknowledgment included.
+1. ~~**Age Cut-offs (NEP 2020 / Gujarat):**~~ ✅ **Locked (10 Dec 2026):** Cut-off `1st June, 2027` • PG `2–3 yrs`, Nursery `3–4 yrs`, Jr. KG `4–5 yrs`, Sr. KG `5–6 yrs`, Day Care `2+ yrs` *(not below 2 years)*.
+2. ~~**Early-Bird / Founding Batch Offer:**~~ ✅ **Locked (10 Dec 2026):** **FLAT ₹2,000/- OFF per Admission** on Pre-Primary programs (Playgroup to Sr. KG) only, **Valid Till 28th Feb 2027**.
+3. **Extra Admission Form Fields:** Confirm if you want Transport/Van inquiry, Day Care meal/nap preference, or document checklist acknowledgment included on the Digital Web Form.
+4. **Launch Readiness & Budget:** Confirm (a) by when `Hall 2, 2nd Floor` will be photo/visit-ready, (b) whether Instagram, Facebook, WhatsApp Business & Google Business Profile are created yet, and (c) comfort with local print + ₹150–₹250/day Kasindra Meta Ads budget.
 
 ---
 
@@ -112,3 +135,8 @@
 - **10 Dec 2026:** Updated **Parent Inquiry Form** (`Forms/Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf`): printed `Academic Year: 2027–28`, added separate lines for Father's Name & Mother's Name, and removed the back-page print instruction footer line.
 - **10 Dec 2026:** Updated **Parent Admission Form** (`Forms/Hugs_and_Giggles_Parent_Admission_Form_A4.pdf`) header to print `Academic Year: 2027–28`.
 - **10 Dec 2026:** Updated **Fees Receipt** (`Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf`) to print `Academic Year: 2027–28` and removed the bottom carbon-paper print instruction line.
+- **10 Dec 2026:** Locked **NEP 2020 / Gujarat Age Criteria for AY 2027–28** (`1st June, 2027` cut-off; PG 2–3 yrs, Nur 3–4 yrs, Jr. KG 4–5 yrs, Sr. KG 5–6 yrs; Day Care 2+ yrs) and created bilingual **Office Display Board PDF** (`Forms/Hugs_and_Giggles_NEP_Age_Criteria_Display_Board_A4.pdf` — A4 vertical, English + ગુજરાતી, Documents List, no address).
+- **10 Dec 2026:** Locked **Early-Bird Offer (`₹2,000/- OFF per Admission` on Pre-Primary only, valid till `28th Feb 2027`)** and created bilingual posters in `Designing/Early_Bird_Offer_Pack/`, including **Gen Z Bento Grid** and **Gen Z Minimalist Sticker Editorial** versions for Instagram (`1080×1350`) & WhatsApp Status (`1080×1920`).
+- **10 Dec 2026:** Noted current traction (**multiple Teacher CVs received, 0 parent enquiries yet**) and added the full **Admissions Growth, Social Media Reels, Local Kasindra Outreach, Teacher Screening & 2-Part AI Agent Strategy** to `PROJECT_TRACKER.md` and `Project_Dashboard.html`.
+- **10 Dec 2026:** Built the **Teacher CV AI Auto-Extractor & Hiring Hub** (`Teacher_Hiring/Teacher_CV_Uploader.html`, `Teacher_Hiring/Teacher_CV_Google_Apps_Script.gs`, `Teacher_Hiring/SETUP_GUIDE_NON_CODER.md`) + created `Teacher_CVs/` drop folder for batch CV extraction.
+- **10 Dec 2026:** Extracted **2 CVs** from `Teacher_CVs/` (`Nirali Prajapati.pdf` & `Resume – Kajal Agrawal.pdf`) into `Teacher_Hiring/Extracted_Teacher_CVs.csv`, `Extracted_Teacher_CVs.json`, and pre-loaded `Teacher_CV_Uploader.html`.

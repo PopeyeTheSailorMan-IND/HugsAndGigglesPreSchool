@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugs and Giggles® — Teacher CV AI Collector &amp; Hiring Hub</title>
+<style>
+  :root {
+    --navy: #0D2B6B;
+    --navy-light: #1E40AF;
+    --orange: #F97316;
+    --yellow: #FACC15;
+    --green: #16A34A;
+    --sky: #0EA5E9;
+    --cream: #FEFCE8;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .topbar {
+    background: linear-gradient(100deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 15px 22px;
+    border-bottom: 5px solid var(--orange);
+    box-shadow: 0 4px 14px rgba(13,43,107,0.18);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 14px; }
+  .logo-box {
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-box img { height: 42px; width: auto; display: block; }
+  .topbar h1 { font-size: 19px; font-weight: 800; }
+  .topbar h1 span { color: var(--yellow); }
+  .topbar-sub { font-size: 12.5px; color: #DBEAFE; margin-top: 2px; }
+  .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-yellow { background: var(--yellow); color: var(--navy); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-light { background: #E2E8F0; color: var(--text); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid #CBD5E1; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+  .container {
+    max-width: 1320px;
+    margin: 20px auto 48px;
+    padding: 0 18px;
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+    margin-bottom: 18px;
+  }
+  .panel-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .connect-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+  .connect-bar input {
+    flex: 1;
+    min-width: 260px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .status-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .status-live { background: #DCFCE7; color: #166534; }
+  .status-local { background: #FEF9C3; color: #854D0E; }
+
+  .upload-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .upload-grid { grid-template-columns: 1fr; } }
+
+  .dropzone {
+    border: 2.5px dashed #93C5FD;
+    background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 100%);
+    border-radius: 14px;
+    padding: 26px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .dropzone.dragover {
+    border-color: var(--orange);
+    background: #FFF7ED;
+  }
+  .dropzone-icon { font-size: 38px; line-height: 1; }
+  .dropzone h3 { font-size: 16px; color: var(--navy); font-weight: 800; }
+  .dropzone p { font-size: 13px; color: var(--muted); max-width: 420px; }
+
+  .upload-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .field-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .input-box, select, textarea {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fff;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text);
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    padding: 8px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .check-row input { width: 16px; height: 16px; accent-color: var(--orange); }
+
+  .queue-box {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .queue-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .q-ok { border-left: 4px solid var(--green); background: #F0FDF4; }
+  .q-err { border-left: 4px solid #DC2626; background: #FEF2F2; }
+  .q-work { border-left: 4px solid var(--orange); background: #FFF7ED; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 14px 16px;
+  }
+  .kpi-label { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+  .kpi-val { font-size: 26px; font-weight: 900; color: var(--navy); margin-top: 3px; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+
+  .filter-bar {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 1024px) { .filter-bar { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .filter-bar { grid-template-columns: 1fr; } }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .pill {
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .cv-list { display: flex; flex-direction: column; gap: 12px; }
+  .cv-card {
+    border: 1px solid var(--border);
+    border-left: 6px solid #94A3B8;
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cv-card.tier-green { border-left-color: var(--green); }
+  .cv-card.tier-yellow { border-left-color: var(--yellow); }
+  .cv-card.tier-gray { border-left-color: #94A3B8; }
+
+  .cv-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .cv-name { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .cv-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .t-green { background: #DCFCE7; color: #166534; }
+  .t-yellow { background: #FEF9C3; color: #854D0E; }
+  .t-gray { background: #F1F5F9; color: #475569; }
+  .t-navy { background: #DBEAFE; color: #1E40AF; }
+  .t-orange { background: #FFEDD5; color: #9A3412; }
+  .t-red { background: #FEE2E2; color: #991B1B; }
+
+  .cv-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 14px;
+    font-size: 12.5px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  @media (max-width: 900px) { .cv-details { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .cv-details { grid-template-columns: 1fr; } }
+  .cv-details div span { color: var(--muted); font-size: 11.5px; display: block; }
+  .cv-details div strong { color: var(--text); }
+
+  .cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+  .inline-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .inline-controls select {
+    width: auto;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .modal-head h3 { font-size: 16.5px; color: var(--navy); font-weight: 800; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--navy);
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 1100;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <div class="logo-box">
+        <img src="../Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png"
+             alt="Hugs and Giggles"
+             onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=&quot;color:#0D2B6B;font-size:15px;&quot;>H&amp;G</strong>';">
+      </div>
+      <div>
+        <h1>Hugs and Giggles® — <span>Teacher CV AI Collector &amp; Hiring Hub</span></h1>
+        <div class="topbar-sub">Upload PDF or Photo Resumes → AI Extracts &amp; Bifurcates → Saves to Google Drive &amp; Google Sheets</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-yellow" onclick="openModal('setupModal')">⚙ 5-Min Setup Guide</button>
+      <button class="btn btn-light" onclick="openAddModal()">+ Add Manual Entry</button>
+      <button class="btn btn-orange" onclick="exportCsv()">⬇ Export CSV / Excel</button>
+      <a class="btn btn-outline" href="../Project_Dashboard.html">← Project Dashboard</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Google Apps Script Connection Bar -->
+  <div class="connect-bar">
+    <strong style="font-size:13px; color:var(--navy);">🔗 Google Sheet Web App URL:</strong>
+    <input type="url" id="scriptUrlInput" placeholder="Paste your Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)">
+    <button class="btn btn-navy btn-sm" onclick="saveScriptUrl()">Save &amp; Sync</button>
+    <button class="btn btn-outline btn-sm" onclick="refreshFromSheet()">↻ Refresh List</button>
+    <button class="btn btn-green btn-sm" onclick="pushLocalToSheet()">☁ Push Local CVs to Sheet</button>
+    <span class="status-pill status-local" id="connStatus">Local Mode (Not Connected Yet)</span>
+  </div>
+
+  <!-- Upload & AI Extract Panel -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>📤 Upload Teacher Resumes (PDF, JPG, PNG, WhatsApp Screenshots)</span>
+      <span style="font-size:12px; color:#64748B; font-weight:600;">Saves Original File to Google Drive + Extracts All Data Automatically</span>
+    </div>
+
+    <div class="upload-grid">
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+        <div class="dropzone-icon">📄📸</div>
+        <h3>Drop Teacher CV PDFs or Photos Here (or Click to Browse)</h3>
+        <p>Supports single or multiple PDFs, mobile photos of paper resumes, and WhatsApp screenshots. Large photos are auto-optimized for fast AI reading.</p>
+        <input type="file" id="fileInput" accept=".pdf,image/*" multiple style="display:none">
+      </div>
+
+      <div class="upload-controls">
+        <div>
+          <label class="field-label" for="uploadNotes">Optional Quick Note Before Uploading (e.g., "Walk-in Kasindra", "Referred by Sunita")</label>
+          <input type="text" class="input-box" id="uploadNotes" placeholder="Optional note attached to uploaded CV(s)...">
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="combineMultiPage">
+          <span><strong>Multi-page Photo Mode:</strong> Treat all files selected together right now as <strong>ONE teacher's</strong> resume (e.g. Page 1 + Page 2 photos).</span>
+        </label>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button class="btn btn-orange" id="processBtn" onclick="processSelectedFiles()" disabled>✨ Extract &amp; Save Selected CVs</button>
+          <button class="btn btn-light btn-sm" onclick="clearSelectedFiles()">Clear Queue</button>
+        </div>
+        <div style="font-size:12px; color:#64748B;" id="selectedHint">No files queued yet. Select PDF or image files on the left.</div>
+      </div>
+    </div>
+
+    <div class="queue-box" id="queueBox"></div>
+  </div>
+
+  <!-- KPI Strip -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Teacher CVs</div>
+      <div class="kpi-val" id="kpiTotal">0</div>
+      <div class="kpi-sub" id="kpiUnique">0 unique • 0 duplicates</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Top Matches (Green)</div>
+      <div class="kpi-val" id="kpiTop" style="color:var(--green);">0</div>
+      <div class="kpi-sub">Nearby + Trained + Experienced</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Local (&lt; 5 km Kasindra)</div>
+      <div class="kpi-val" id="kpiLocal" style="color:var(--sky);">0</div>
+      <div class="kpi-sub">Reliable 8:30 AM commute fit</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Shortlisted / Demo / Selected</div>
+      <div class="kpi-val" id="kpiActive" style="color:var(--orange);">0</div>
+      <div class="kpi-sub">Active interview pipeline</div>
+    </div>
+  </div>
+
+  <!-- Bifurcated Talent Bank -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>🗂 Bifurcated Teacher Talent Bank</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" onclick="openModal('importModal')">📥 Paste JSON Batch</button>
+        <button class="btn btn-light btn-sm" onclick="resetFilters()">Reset Filters</button>
+      </div>
+    </div>
+
+    <div class="pill-row" id="tierPills">
+      <button class="pill active" data-tier="all">All Match Tiers</button>
+      <button class="pill" data-tier="Top Match (Green)">🟢 Top Match</button>
+      <button class="pill" data-tier="Good Potential (Yellow)">🟡 Good Potential</button>
+      <button class="pill" data-tier="Backup / Review (Gray)">⚪ Backup / Review</button>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" class="input-box" id="searchBox" placeholder="Search name, phone, area, ECCEd, school...">
+      <select id="filterRole">
+        <option value="all">All Roles</option>
+        <option value="Lead Pre-Primary Teacher">Lead Pre-Primary Teacher</option>
+        <option value="Assistant Teacher">Assistant Teacher</option>
+        <option value="Day Care Caregiver">Day Care Caregiver</option>
+        <option value="Activity / Art Teacher">Activity / Art Teacher</option>
+        <option value="Admin / Coordinator">Admin / Coordinator</option>
+      </select>
+      <select id="filterDist">
+        <option value="all">All Distances</option>
+        <option value="< 5 km (Kasindra / Local)">&lt; 5 km (Kasindra / Local)</option>
+        <option value="5–10 km">5–10 km</option>
+        <option value="10+ km">10+ km</option>
+        <option value="Unknown">Unknown</option>
+      </select>
+      <select id="filterStage">
+        <option value="all">All Stages</option>
+        <option value="New CV">New CV</option>
+        <option value="Shortlisted">Shortlisted</option>
+        <option value="Call Done">Call Done</option>
+        <option value="Demo Scheduled">Demo Scheduled</option>
+        <option value="Selected">Selected</option>
+        <option value="Backup Pool">Backup Pool</option>
+        <option value="Not Suitable">Not Suitable</option>
+      </select>
+      <select id="filterShift">
+        <option value="all">All Shifts</option>
+        <option value="Morning (8:30–12:30)">Morning (8:30–12:30)</option>
+        <option value="Full-Day Day Care (8:30–6:30)">Full-Day Day Care (8:30–6:30)</option>
+        <option value="Flexible">Flexible</option>
+      </select>
+    </div>
+
+    <div class="cv-list" id="cvList"></div>
+  </div>
+</div>
+
+<!-- Setup Guide Modal -->
+<div class="modal-backdrop" id="setupModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>⚙ 5-Minute Setup Guide (Google Sheet + Drive + Free Gemini AI)</h3>
+      <button class="btn btn-light btn-sm" onclick="closeModal('setupModal')">✕ Close</button>
+    </div>
+    <ol style="padding-left:20px; font-size:13.5px; display:flex; flex-direction:column; gap:9px; color:#334155;">
+      <li><strong>Get a Free Gemini API Key:</strong> Sign in with <code>hugsandgigglesahmd@gmail.com</code> at <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> → click <em>Create API Key</em> and copy it.</li>
+      <li><strong>Create Google Sheet:</strong> Open Google Sheets → create a sheet named <code>H&amp;G Teacher Hiring 2027-28</code>.</li>
+      <li><strong>Add the Script:</strong> Click <em>Extensions → Apps Script</em>, delete existing text, and paste the full code from <code>Teacher_Hiring/Teacher_CV_Google_Apps_Script.gs</code>.</li>
+      <li><strong>Save API Key:</strong> In Apps Script → <em>Project Settings (gear icon) → Script Properties → Add</em>: Property = <code>GEMINI_API_KEY</code>, Value = your copied key.</li>
+      <li><strong>Initialize &amp; Deploy:</strong> Select <code>setupSheets</code> in the toolbar and click <em>Run</em> (allow permissions). Then click <em>Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone</em>.</li>
+      <li><strong>Connect Here:</strong> Copy the Web App URL (<code>.../exec</code>), paste it in the top bar on this page, and click <strong>Save &amp; Sync</strong>!</li>
+    </ol>
+    <div style="margin-top:14px; padding:10px 12px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:9px; font-size:12.5px;">
+      💡 <strong>Tip for Existing CVs:</strong> You can also drop your current PDFs &amp; Photos into the <code>Teacher_CVs/</code> folder and ask Antigravity to batch-extract them right away!
+    </div>
+  </div>
+</div>
+
+<!-- Edit / Scorecard Modal -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="editModalTitle">Candidate Details &amp; Interview Scorecard</h3>
+      <button class="btn btn-light btn-sm" onclick="closeModal('editModal')">✕ Close</button>
+    </div>
+    <div class="form-grid">
+      <div><label class="field-label">Full Name</label><input class="input-box" id="fName"></div>
+      <div><label class="field-label">Phone / WhatsApp (10 digits)</label><input class="input-box" id="fPhone"></div>
+      <div><label class="field-label">Email</label><input class="input-box" id="fEmail"></div>
+      <div><label class="field-label">Residential Area</label><input class="input-box" id="fArea"></div>
+      <div><label class="field-label">Distance from Kasindra</label>
+        <select id="fDist">
+          <option value="< 5 km (Kasindra / Local)">&lt; 5 km (Kasindra / Local)</option>
+          <option value="5–10 km">5–10 km</option>
+          <option value="10+ km">10+ km</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div><label class="field-label">Best Fit Role</label>
+        <select id="fRole">
+          <option value="Lead Pre-Primary Teacher">Lead Pre-Primary Teacher</option>
+          <option value="Assistant Teacher">Assistant Teacher</option>
+          <option value="Day Care Caregiver">Day Care Caregiver</option>
+          <option value="Activity / Art Teacher">Activity / Art Teacher</option>
+          <option value="Admin / Coordinator">Admin / Coordinator</option>
+        </select>
+      </div>
+      <div><label class="field-label">Program Fit</label>
+        <select id="fProg">
+          <option value="All Pre-Primary">All Pre-Primary</option>
+          <option value="Playgroup">Playgroup</option>
+          <option value="Nursery">Nursery</option>
+          <option value="Jr. KG / Sr. KG">Jr. KG / Sr. KG</option>
+          <option value="Day Care (2+ yrs)">Day Care (2+ yrs)</option>
+        </select>
+      </div>
+      <div><label class="field-label">Highest Qualification</label><input class="input-box" id="fQual" placeholder="e.g., B.A., M.Com., 12th"></div>
+      <div><label class="field-label">Preschool Training</label>
+        <select id="fTrain">
+          <option value="ECCEd">ECCEd</option>
+          <option value="Montessori">Montessori</option>
+          <option value="NTT">NTT</option>
+          <option value="B.Ed">B.Ed</option>
+          <option value="PTC">PTC</option>
+          <option value="None / Other">None / Other</option>
+        </select>
+      </div>
+      <div><label class="field-label">Experience Years</label>
+        <select id="fExp">
+          <option value="Fresher (0 yrs)">Fresher (0 yrs)</option>
+          <option value="1–2 yrs">1–2 yrs</option>
+          <option value="3–5 yrs">3–5 yrs</option>
+          <option value="5+ yrs">5+ yrs</option>
+        </select>
+      </div>
+      <div><label class="field-label">English Fluency</label>
+        <select id="fEng">
+          <option value="Fluent">Fluent</option>
+          <option value="Moderate">Moderate</option>
+          <option value="Basic">Basic</option>
+        </select>
+      </div>
+      <div><label class="field-label">Shift Fit</label>
+        <select id="fShift">
+          <option value="Morning (8:30–12:30)">Morning (8:30–12:30)</option>
+          <option value="Full-Day Day Care (8:30–6:30)">Full-Day Day Care (8:30–6:30)</option>
+          <option value="Flexible">Flexible</option>
+        </select>
+      </div>
+      <div><label class="field-label">Expected Salary</label><input class="input-box" id="fSalary" placeholder="e.g., ₹10,000 – ₹12,000"></div>
+      <div><label class="field-label">Languages</label><input class="input-box" id="fLang" placeholder="English, Gujarati, Hindi"></div>
+      <div><label class="field-label">Match Tier</label>
+        <select id="fTier">
+          <option value="Top Match (Green)">Top Match (Green)</option>
+          <option value="Good Potential (Yellow)">Good Potential (Yellow)</option>
+          <option value="Backup / Review (Gray)">Backup / Review (Gray)</option>
+        </select>
+      </div>
+      <div><label class="field-label">Hiring Stage</label>
+        <select id="fStage">
+          <option value="New CV">New CV</option>
+          <option value="Shortlisted">Shortlisted</option>
+          <option value="Call Done">Call Done</option>
+          <option value="Demo Scheduled">Demo Scheduled</option>
+          <option value="Selected">Selected</option>
+          <option value="Backup Pool">Backup Pool</option>
+          <option value="Not Suitable">Not Suitable</option>
+        </select>
+      </div>
+      <div><label class="field-label">Demo / Interview Score (1–5)</label>
+        <select id="fScore">
+          <option value="">Not Scored Yet</option>
+          <option value="5">5 ★ — Excellent (Must Hire)</option>
+          <option value="4">4 ★ — Strong Fit</option>
+          <option value="3">3 ★ — Good / Trainable</option>
+          <option value="2">2 ★ — Below Average</option>
+          <option value="1">1 ★ — Not Suitable</option>
+        </select>
+      </div>
+      <div><label class="field-label">Knows Local Kasindra Parents?</label>
+        <select id="fLocal">
+          <option value="To Ask">To Ask</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <label class="field-label">Previous Schools / Experience Summary</label>
+      <input class="input-box" id="fPrev" placeholder="Previous school names & classes taught...">
+    </div>
+    <div style="margin-top:10px;">
+      <label class="field-label">Interview / HR Notes</label>
+      <textarea rows="3" id="fNotes" placeholder="Warmth with kids, demo class feedback, commute notes..."></textarea>
+    </div>
+    <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-light" onclick="closeModal('editModal')">Cancel</button>
+      <button class="btn btn-green" onclick="saveCandidateModal()">💾 Save Candidate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Batch JSON Import Modal -->
+<div class="modal-backdrop" id="importModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📥 Import Batch JSON (From Antigravity Extraction)</h3>
+      <button class="btn btn-light btn-sm" onclick="closeModal('importModal')">✕ Close</button>
+    </div>
+    <p style="font-size:13px; color:#475569; margin-bottom:10px;">Paste a JSON array of extracted teacher CVs here to load them into this dashboard (and sync to your connected Google Sheet in 1 click).</p>
+    <textarea id="batchJsonInput" rows="8" placeholder='[{"name":"Priya Patel","phone":"9876543210","area":"Kasindra",...}]'></textarea>
+    <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn btn-light" onclick="closeModal('importModal')">Cancel</button>
+      <button class="btn btn-navy" onclick="importBatchJson()">Import Candidates</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved!</div>
+
+<script>
+const URL_STORAGE_KEY = 'hg_teacher_cv_script_url_v1';
+const DATA_STORAGE_KEY = 'hg_teacher_cv_local_data_v1';
+
+// Pre-extracted from Teacher_CVs/ (10 Dec 2026)
+const SEED_CANDIDATES = [
+  {
+    candidateId: 'HG-CV-001',
+    submittedDate: '10 Dec 2026',
+    name: 'Nirali Prajapati',
+    phone: '6351012019',
+    whatsappLink: 'https://wa.me/916351012019',
+    email: 'niraliprajapati953@gmail.com',
+    area: 'Nana Chhapara, Kasindra, Dholka Road, Ahmedabad',
+    distanceBand: '< 5 km (Kasindra / Local)',
+    bestFitRole: 'Assistant Teacher',
+    programFit: 'Playgroup',
+    qualification: 'B.A. (KK Arts & Commerce College, Dhandhuka, CGPA 6.88)',
+    preschoolTraining: 'None / Other',
+    experienceYears: 'Fresher (0 yrs)',
+    previousSchools: 'No school teaching yet; Telecalling & Client Follow-up at Maxxwell Biotech (Mar 2025 – Dec 2025), MS Excel & Documentation',
+    languages: 'Gujarati, Hindi, English',
+    englishFluency: 'Moderate',
+    shiftFit: 'Morning (8:30–12:30)',
+    expectedSalary: 'Not Mentioned',
+    matchTier: 'Good Potential (Yellow)',
+    hiringStage: 'New CV',
+    interviewScore: '',
+    knowsLocalParents: 'To Ask',
+    notes: 'Lives right in Kasindra! Strong telecalling, parent follow-up & Excel/record-keeping skills — great fit for Assistant Teacher + Front-Desk/Admission Caller.',
+    cvLink: '../Teacher_CVs/Nirali%20Prajapati.pdf',
+    sourceFile: 'Nirali Prajapati.pdf',
+    duplicateCheck: 'Unique'
+  },
+  {
+    candidateId: 'HG-CV-002',
+    submittedDate: '10 Dec 2026',
+    name: 'Kajal Agrawal',
+    phone: '9737172329',
+    whatsappLink: 'https://wa.me/919737172329',
+    email: 'agrawalkashish65@gmail.com',
+    area: 'Ahmedabad (Exact locality not mentioned)',
+    distanceBand: 'Unknown',
+    bestFitRole: 'Admin / Coordinator',
+    programFit: 'All Pre-Primary',
+    qualification: 'B.Com (GB Shah Arts & Commerce College, 2024, Second Class)',
+    preschoolTraining: 'None / Other',
+    experienceYears: 'Fresher (0 yrs)',
+    previousSchools: 'Fresher; resume highlights accounting, MS Excel, MS Word, PowerPoint, email drafting & office documentation',
+    languages: 'English, Hindi, Gujarati (confirm on call)',
+    englishFluency: 'Moderate',
+    shiftFit: 'Flexible',
+    expectedSalary: 'Not Mentioned',
+    matchTier: 'Backup / Review (Gray)',
+    hiringStage: 'New CV',
+    interviewScore: '',
+    knowsLocalParents: 'To Ask',
+    notes: 'B.Com 2024 fresher with corporate/accounting CV; confirm on call her exact Ahmedabad area (distance to Kasindra) and genuine interest in teaching small kids vs admin work.',
+    cvLink: '../Teacher_CVs/Resume%20%E2%80%93%20Kajal%20Agrawal.pdf',
+    sourceFile: 'Resume – Kajal Agrawal.pdf',
+    duplicateCheck: 'Unique'
+  }
+];
+
+let scriptUrl = localStorage.getItem(URL_STORAGE_KEY) || '';
+let candidates = JSON.parse(localStorage.getItem(DATA_STORAGE_KEY) || 'null');
+if (!Array.isArray(candidates) || !candidates.length) {
+  candidates = JSON.parse(JSON.stringify(SEED_CANDIDATES));
+  localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(candidates));
+}
+let selectedFiles = [];
+let activeTierFilter = 'all';
+let editingId = null;
+
+document.getElementById('scriptUrlInput').value = scriptUrl;
+updateConnBadge();
+
+function updateConnBadge() {
+  const el = document.getElementById('connStatus');
+  if (scriptUrl) {
+    el.textContent = 'Connected to Google Sheet';
+    el.className = 'status-pill status-live';
+  } else {
+    el.textContent = 'Local Mode (Paste Web App URL to Sync)';
+    el.className = 'status-pill status-local';
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+function saveLocalCache() {
+  localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(candidates));
+}
+
+async function saveScriptUrl() {
+  const val = document.getElementById('scriptUrlInput').value.trim();
+  scriptUrl = val;
+  localStorage.setItem(URL_STORAGE_KEY, val);
+  updateConnBadge();
+  if (val) {
+    await refreshFromSheet();
+  } else {
+    showToast('Cleared Web App URL (Local Mode active)');
+  }
+}
+
+async function refreshFromSheet() {
+  if (!scriptUrl) {
+    showToast('Paste your Google Apps Script Web App URL first.');
+    return;
+  }
+  try {
+    const res = await fetch(scriptUrl + (scriptUrl.includes('?') ? '&' : '?') + 'action=list');
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'Failed to load');
+    const remote = data.candidates || [];
+    if (!remote.length && candidates.length) {
+      showToast('Sheet is empty — click "Push Local CVs to Sheet" to upload your local CVs!');
+      return;
+    }
+    candidates = remote;
+    saveLocalCache();
+    render();
+    showToast(`Synced ${candidates.length} CVs from Google Sheet!`);
+  } catch (err) {
+    showToast('Sync error: ' + err.message);
+  }
+}
+
+async function pushLocalToSheet() {
+  if (!scriptUrl) {
+    openModal('setupModal');
+    showToast('Connect your Google Apps Script Web App URL first.');
+    return;
+  }
+  if (!candidates.length) {
+    showToast('No local CVs to push.');
+    return;
+  }
+  try {
+    const res = await fetch(scriptUrl + (scriptUrl.includes('?') ? '&' : '?') + 'action=list');
+    const listData = await res.json();
+    const existingPhones = new Set((listData.candidates || []).map(c => String(c.phone || '').slice(-10)).filter(Boolean));
+    const toPush = candidates.filter(c => !c.phone || !existingPhones.has(String(c.phone).slice(-10)));
+    if (!toPush.length) {
+      showToast('All local CVs are already in your Google Sheet!');
+      return;
+    }
+    const resp = await postToScript({ action: 'import_batch', candidates: toPush });
+    if (!resp.ok) throw new Error(resp.error);
+    await refreshFromSheet();
+    showToast(`Pushed ${resp.count} CVs to Google Sheet!`);
+  } catch (err) {
+    showToast('Push failed: ' + err.message);
+  }
+}
+
+// Drag & drop + File input handling
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+
+['dragenter', 'dragover'].forEach(evt => {
+  dropzone.addEventListener(evt, e => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+});
+['dragleave', 'drop'].forEach(evt => {
+  dropzone.addEventListener(evt, e => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+  });
+});
+dropzone.addEventListener('drop', e => {
+  addFilesToQueue(Array.from(e.dataTransfer.files || []));
+});
+fileInput.addEventListener('change', e => {
+  addFilesToQueue(Array.from(e.target.files || []));
+  fileInput.value = '';
+});
+
+function addFilesToQueue(files) {
+  const valid = files.filter(f => f.type === 'application/pdf' || f.type.startsWith('image/'));
+  if (!valid.length) {
+    showToast('Please select PDF or Image (JPG/PNG) files.');
+    return;
+  }
+  selectedFiles = selectedFiles.concat(valid);
+  renderFileQueue();
+}
+
+function clearSelectedFiles() {
+  selectedFiles = [];
+  renderFileQueue();
+}
+
+function renderFileQueue() {
+  const btn = document.getElementById('processBtn');
+  const hint = document.getElementById('selectedHint');
+  const box = document.getElementById('queueBox');
+
+  if (!selectedFiles.length) {
+    btn.disabled = true;
+    hint.textContent = 'No files queued yet. Select PDF or image files on the left.';
+    box.innerHTML = '';
+    return;
+  }
+  btn.disabled = false;
+  hint.textContent = `${selectedFiles.length} file(s) ready for AI extraction & Drive backup.`;
+  box.innerHTML = selectedFiles.map((f, idx) => `
+    <div class="queue-item" id="qItem_${idx}">
+      <span><strong>${escapeHtml(f.name)}</strong> (${Math.round(f.size / 1024)} KB)</span>
+      <span style="color:#64748B;">Queued</span>
+    </div>
+  `).join('');
+}
+
+async function fileToPayload(file) {
+  // Compress large camera photos (> 1.2 MB) while keeping PDFs & small images intact
+  if (file.type.startsWith('image/') && file.size > 1200 * 1024) {
+    const compressed = await compressImage(file, 1800, 0.88);
+    return { fileName: file.name, mimeType: 'image/jpeg', base64Data: compressed };
+  }
+  const b64 = await readFileBase64(file);
+  return { fileName: file.name, mimeType: file.type || 'application/pdf', base64Data: b64 };
+}
+
+function readFileBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function compressImage(file, maxWidth, quality) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > maxWidth) {
+        h = Math.round((h * maxWidth) / w);
+        w = maxWidth;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', quality).split(',')[1]);
+    };
+    img.onerror = err => { URL.revokeObjectURL(url); reject(err); };
+    img.src = url;
+  });
+}
+
+async function processSelectedFiles() {
+  if (!selectedFiles.length) return;
+  if (!scriptUrl) {
+    openModal('setupModal');
+    showToast('Connect your Google Apps Script Web App URL first to run Gemini AI extraction!');
+    return;
+  }
+
+  const btn = document.getElementById('processBtn');
+  btn.disabled = true;
+  const combine = document.getElementById('combineMultiPage').checked;
+  const manualNotes = document.getElementById('uploadNotes').value.trim();
+
+  if (combine) {
+    setQueueStatus(0, 'q-work', 'Reading all pages together with Gemini AI...');
+    try {
+      const payloads = [];
+      for (const f of selectedFiles) payloads.push(await fileToPayload(f));
+      const resp = await postToScript({ action: 'upload_and_extract', files: payloads, manualNotes });
+      if (!resp.ok) throw new Error(resp.error || 'Extraction failed');
+      candidates.push(resp.candidate);
+      saveLocalCache();
+      render();
+      selectedFiles.forEach((_, idx) => setQueueStatus(idx, 'q-ok', `Saved: ${resp.candidate.name}`));
+      showToast(`Extracted & saved ${resp.candidate.name}!`);
+    } catch (err) {
+      setQueueStatus(0, 'q-err', err.message);
+      showToast('Error: ' + err.message);
+    }
+  } else {
+    for (let i = 0; i < selectedFiles.length; i++) {
+      setQueueStatus(i, 'q-work', 'Uploading to Drive & extracting via Gemini AI...');
+      try {
+        const p = await fileToPayload(selectedFiles[i]);
+        const resp = await postToScript({ action: 'upload_and_extract', files: [p], manualNotes });
+        if (!resp.ok) throw new Error(resp.error || 'Failed');
+        candidates.push(resp.candidate);
+        saveLocalCache();
+        render();
+        setQueueStatus(i, 'q-ok', `Saved: ${resp.candidate.name} (${resp.candidate.bestFitRole})`);
+      } catch (err) {
+        setQueueStatus(i, 'q-err', err.message);
+      }
+    }
+    showToast('Finished processing CV queue!');
+  }
+  btn.disabled = false;
+}
+
+function setQueueStatus(idx, cls, text) {
+  const el = document.getElementById(`qItem_${idx}`);
+  if (!el) return;
+  el.className = 'queue-item ' + cls;
+  el.lastElementChild.textContent = text;
+}
+
+async function postToScript(payload) {
+  // Send as plain text body (no custom Content-Type header) to avoid Apps Script CORS preflight
+  const res = await fetch(scriptUrl, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+  return await res.json();
+}
+
+function computeTierLocal(c) {
+  let score = 0;
+  if ((c.distanceBand || '').startsWith('< 5 km')) score += 3;
+  else if ((c.distanceBand || '').startsWith('5–10 km')) score += 2;
+  else if ((c.distanceBand || '').startsWith('10+ km')) score -= 1;
+  if (['ECCEd', 'Montessori', 'NTT', 'B.Ed', 'PTC'].includes(c.preschoolTraining)) score += 3;
+  if (c.experienceYears && c.experienceYears !== 'Fresher (0 yrs)') score += 2;
+  if (c.englishFluency === 'Fluent') score += 2;
+  else if (c.englishFluency === 'Moderate') score += 1;
+  if (score >= 6) return 'Top Match (Green)';
+  if (score >= 3) return 'Good Potential (Yellow)';
+  return 'Backup / Review (Gray)';
+}
+
+async function quickUpdate(candidateId, field, value) {
+  const item = candidates.find(c => c.candidateId === candidateId);
+  if (!item) return;
+  item[field] = value;
+  saveLocalCache();
+  render();
+
+  if (scriptUrl) {
+    try {
+      const resp = await postToScript({
+        action: 'update_candidate',
+        candidateId,
+        updates: { [field]: value }
+      });
+      if (!resp.ok) throw new Error(resp.error);
+      showToast('Updated in Google Sheet!');
+    } catch (err) {
+      showToast('Saved locally; Sheet sync failed: ' + err.message);
+    }
+  } else {
+    showToast('Saved locally');
+  }
+}
+
+function openAddModal() {
+  editingId = null;
+  document.getElementById('editModalTitle').textContent = 'Add Teacher Candidate Manually';
+  document.getElementById('fName').value = '';
+  document.getElementById('fPhone').value = '';
+  document.getElementById('fEmail').value = '';
+  document.getElementById('fArea').value = '';
+  document.getElementById('fDist').value = '< 5 km (Kasindra / Local)';
+  document.getElementById('fRole').value = 'Lead Pre-Primary Teacher';
+  document.getElementById('fProg').value = 'All Pre-Primary';
+  document.getElementById('fQual').value = '';
+  document.getElementById('fTrain').value = 'ECCEd';
+  document.getElementById('fExp').value = '1–2 yrs';
+  document.getElementById('fEng').value = 'Moderate';
+  document.getElementById('fShift').value = 'Morning (8:30–12:30)';
+  document.getElementById('fSalary').value = '';
+  document.getElementById('fLang').value = 'English, Gujarati, Hindi';
+  document.getElementById('fTier').value = 'Top Match (Green)';
+  document.getElementById('fStage').value = 'New CV';
+  document.getElementById('fScore').value = '';
+  document.getElementById('fLocal').value = 'To Ask';
+  document.getElementById('fPrev').value = '';
+  document.getElementById('fNotes').value = '';
+  openModal('editModal');
+}
+
+function openEditModal(candidateId) {
+  const c = candidates.find(x => x.candidateId === candidateId);
+  if (!c) return;
+  editingId = candidateId;
+  document.getElementById('editModalTitle').textContent = `Edit / Scorecard — ${c.name} (${c.candidateId})`;
+  document.getElementById('fName').value = c.name || '';
+  document.getElementById('fPhone').value = c.phone || '';
+  document.getElementById('fEmail').value = c.email || '';
+  document.getElementById('fArea').value = c.area || '';
+  document.getElementById('fDist').value = c.distanceBand || 'Unknown';
+  document.getElementById('fRole').value = c.bestFitRole || 'Assistant Teacher';
+  document.getElementById('fProg').value = c.programFit || 'All Pre-Primary';
+  document.getElementById('fQual').value = c.qualification || '';
+  document.getElementById('fTrain').value = c.preschoolTraining || 'None / Other';
+  document.getElementById('fExp').value = c.experienceYears || 'Fresher (0 yrs)';
+  document.getElementById('fEng').value = c.englishFluency || 'Moderate';
+  document.getElementById('fShift').value = c.shiftFit || 'Morning (8:30–12:30)';
+  document.getElementById('fSalary').value = c.expectedSalary || '';
+  document.getElementById('fLang').value = c.languages || '';
+  document.getElementById('fTier').value = c.matchTier || 'Good Potential (Yellow)';
+  document.getElementById('fStage').value = c.hiringStage || 'New CV';
+  document.getElementById('fScore').value = String(c.interviewScore || '');
+  document.getElementById('fLocal').value = c.knowsLocalParents || 'To Ask';
+  document.getElementById('fPrev').value = c.previousSchools || '';
+  document.getElementById('fNotes').value = c.notes || '';
+  openModal('editModal');
+}
+
+async function saveCandidateModal() {
+  const payload = {
+    name: document.getElementById('fName').value.trim() || 'Unknown Candidate',
+    phone: document.getElementById('fPhone').value.replace(/\D/g, '').slice(-10),
+    email: document.getElementById('fEmail').value.trim(),
+    area: document.getElementById('fArea').value.trim() || 'Not Mentioned',
+    distanceBand: document.getElementById('fDist').value,
+    bestFitRole: document.getElementById('fRole').value,
+    programFit: document.getElementById('fProg').value,
+    qualification: document.getElementById('fQual').value.trim() || 'Not Mentioned',
+    preschoolTraining: document.getElementById('fTrain').value,
+    experienceYears: document.getElementById('fExp').value,
+    englishFluency: document.getElementById('fEng').value,
+    shiftFit: document.getElementById('fShift').value,
+    expectedSalary: document.getElementById('fSalary').value.trim() || 'Not Mentioned',
+    languages: document.getElementById('fLang').value.trim(),
+    matchTier: document.getElementById('fTier').value,
+    hiringStage: document.getElementById('fStage').value,
+    interviewScore: document.getElementById('fScore').value,
+    knowsLocalParents: document.getElementById('fLocal').value,
+    previousSchools: document.getElementById('fPrev').value.trim(),
+    notes: document.getElementById('fNotes').value.trim()
+  };
+
+  if (editingId) {
+    const idx = candidates.findIndex(c => c.candidateId === editingId);
+    if (idx !== -1) {
+      candidates[idx] = { ...candidates[idx], ...payload, whatsappLink: payload.phone ? 'https://wa.me/91' + payload.phone : '' };
+    }
+    saveLocalCache();
+    render();
+    closeModal('editModal');
+    if (scriptUrl) {
+      try {
+        await postToScript({ action: 'update_candidate', candidateId: editingId, updates: payload });
+        showToast('Candidate updated in Google Sheet!');
+      } catch (e) { showToast('Updated locally; Sheet error: ' + e.message); }
+    } else {
+      showToast('Candidate updated locally');
+    }
+  } else {
+    const newId = 'HG-CV-' + String(candidates.length + 1).padStart(3, '0');
+    const newObj = {
+      candidateId: newId,
+      submittedDate: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+      whatsappLink: payload.phone ? 'https://wa.me/91' + payload.phone : '',
+      cvLink: '',
+      sourceFile: 'Manual Entry',
+      duplicateCheck: candidates.some(c => payload.phone && c.phone === payload.phone) ? 'Possible Duplicate' : 'Unique',
+      ...payload
+    };
+    if (scriptUrl) {
+      try {
+        const res = await postToScript({ action: 'import_batch', candidates: [newObj] });
+        if (res.ok && res.candidates && res.candidates[0]) {
+          candidates.push(res.candidates[0]);
+        } else {
+          candidates.push(newObj);
+        }
+        showToast('Candidate saved to Google Sheet!');
+      } catch (e) {
+        candidates.push(newObj);
+        showToast('Saved locally; Sheet sync failed');
+      }
+    } else {
+      candidates.push(newObj);
+      showToast('Candidate added locally');
+    }
+    saveLocalCache();
+    render();
+    closeModal('editModal');
+  }
+}
+
+async function importBatchJson() {
+  try {
+    const arr = JSON.parse(document.getElementById('batchJsonInput').value.trim());
+    if (!Array.isArray(arr) || !arr.length) throw new Error('Must be a non-empty JSON array.');
+    if (scriptUrl) {
+      const resp = await postToScript({ action: 'import_batch', candidates: arr });
+      if (!resp.ok) throw new Error(resp.error);
+      candidates = candidates.concat(resp.candidates || []);
+      showToast(`Imported ${resp.count} candidates to Google Sheet!`);
+    } else {
+      arr.forEach((item, i) => {
+        const ph = String(item.phone || '').replace(/\D/g, '').slice(-10);
+        candidates.push({
+          candidateId: item.candidateId || ('HG-CV-' + String(candidates.length + 1).padStart(3, '0')),
+          submittedDate: item.submittedDate || new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }),
+          whatsappLink: ph ? 'https://wa.me/91' + ph : '',
+          matchTier: item.matchTier || computeTierLocal(item),
+          hiringStage: item.hiringStage || 'New CV',
+          knowsLocalParents: item.knowsLocalParents || 'To Ask',
+          duplicateCheck: candidates.some(c => ph && c.phone === ph) ? 'Possible Duplicate' : 'Unique',
+          ...item,
+          phone: ph || item.phone || ''
+        });
+      });
+      showToast(`Imported ${arr.length} candidates locally!`);
+    }
+    saveLocalCache();
+    render();
+    closeModal('importModal');
+  } catch (err) {
+    showToast('Invalid JSON: ' + err.message);
+  }
+}
+
+function waUrl(phone, text) {
+  const d = String(phone || '').replace(/\D/g, '').slice(-10);
+  if (d.length !== 10) return '';
+  return `https://wa.me/91${d}?text=${encodeURIComponent(text)}`;
+}
+
+function render() {
+  // KPIs
+  const total = candidates.length;
+  const dupes = candidates.filter(c => c.duplicateCheck === 'Possible Duplicate').length;
+  const top = candidates.filter(c => c.matchTier === 'Top Match (Green)').length;
+  const local = candidates.filter(c => (c.distanceBand || '').startsWith('< 5 km')).length;
+  const active = candidates.filter(c => ['Shortlisted', 'Call Done', 'Demo Scheduled', 'Selected'].includes(c.hiringStage)).length;
+
+  document.getElementById('kpiTotal').textContent = total;
+  document.getElementById('kpiUnique').textContent = `${total - dupes} unique • ${dupes} duplicate(s)`;
+  document.getElementById('kpiTop').textContent = top;
+  document.getElementById('kpiLocal').textContent = local;
+  document.getElementById('kpiActive').textContent = active;
+
+  // Filters
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  const rFilter = document.getElementById('filterRole').value;
+  const dFilter = document.getElementById('filterDist').value;
+  const sFilter = document.getElementById('filterStage').value;
+  const shFilter = document.getElementById('filterShift').value;
+
+  const filtered = candidates.filter(c => {
+    if (activeTierFilter !== 'all' && c.matchTier !== activeTierFilter) return false;
+    if (rFilter !== 'all' && c.bestFitRole !== rFilter) return false;
+    if (dFilter !== 'all' && c.distanceBand !== dFilter) return false;
+    if (sFilter !== 'all' && c.hiringStage !== sFilter) return false;
+    if (shFilter !== 'all' && c.shiftFit !== shFilter) return false;
+    if (q) {
+      const hay = [c.name, c.phone, c.area, c.qualification, c.preschoolTraining, c.previousSchools, c.notes, c.bestFitRole].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const listEl = document.getElementById('cvList');
+  if (!filtered.length) {
+    listEl.innerHTML = `<div style="padding:28px; text-align:center; color:#64748B; background:#F8FAFC; border-radius:12px; border:1px dashed #CBD5E1;">
+      ${candidates.length ? 'No candidates match the current filters.' : 'No Teacher CVs uploaded yet. Drop PDF or Photo resumes above to extract &amp; bifurcate them automatically!'}
+    </div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(c => {
+    const tierCls = c.matchTier === 'Top Match (Green)' ? 'tier-green' : (c.matchTier === 'Good Potential (Yellow)' ? 'tier-yellow' : 'tier-gray');
+    const tierBadgeCls = c.matchTier === 'Top Match (Green)' ? 't-green' : (c.matchTier === 'Good Potential (Yellow)' ? 't-yellow' : 't-gray');
+    const dupeBadge = c.duplicateCheck === 'Possible Duplicate' ? `<span class="tag t-red">Possible Duplicate</span>` : '';
+
+    const inviteMsg = `Hi ${c.name}, thank you for sharing your CV with Hugs and Giggles® Pre-Primary School & Day Care! We would like to invite you for a short in-person interview at Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad. Please share your available time slot.`;
+    const demoMsg = `Hi ${c.name}, we loved speaking with you! For your next step at Hugs and Giggles®, we'd like to schedule a 10-minute Demo Class (one short rhyme + one playful story/activity for 3–4 yr olds). When are you comfortable to visit Kasindra Gate campus?`;
+    const backupMsg = `Hi ${c.name}, thank you for applying to Hugs and Giggles® Pre-Primary School, Kasindra. We have kept your profile in our Priority Talent Pool for our upcoming 2027–28 batches and will reach out as our classes expand. Also, admissions are now open with FLAT ₹2,000/- Early-Bird OFF!`;
+
+    const inviteLink = waUrl(c.phone, inviteMsg);
+    const demoLink = waUrl(c.phone, demoMsg);
+    const backupLink = waUrl(c.phone, backupMsg);
+
+    const stages = ['New CV', 'Shortlisted', 'Call Done', 'Demo Scheduled', 'Selected', 'Backup Pool', 'Not Suitable'];
+    const stageOptions = stages.map(s => `<option value="${s}" ${c.hiringStage === s ? 'selected' : ''}>${s}</option>`).join('');
+    const scoreOpts = ['', '5', '4', '3', '2', '1'].map(s => `<option value="${s}" ${String(c.interviewScore || '') === s ? 'selected' : ''}>${s ? s + ' ★' : 'Score (1-5)'}</option>`).join('');
+
+    return `
+      <div class="cv-card ${tierCls}">
+        <div class="cv-head">
+          <div>
+            <div class="cv-name">${escapeHtml(c.name)} <span style="font-size:12px; font-weight:600; color:#64748B;">(${escapeHtml(c.candidateId)})</span></div>
+            <div class="cv-sub">📞 ${escapeHtml(c.phone || 'No Phone')} &nbsp;|&nbsp; 📍 ${escapeHtml(c.area || 'Area Unknown')} &nbsp;|&nbsp; 📅 ${escapeHtml(c.submittedDate || '')}</div>
+          </div>
+          <div class="tag-row">
+            <span class="tag ${tierBadgeCls}">${escapeHtml(c.matchTier)}</span>
+            <span class="tag t-navy">${escapeHtml(c.bestFitRole)}</span>
+            <span class="tag t-orange">${escapeHtml(c.distanceBand)}</span>
+            ${dupeBadge}
+          </div>
+        </div>
+
+        <div class="cv-details">
+          <div><span>Qualification &amp; Training</span><strong>${escapeHtml(c.qualification)} • ${escapeHtml(c.preschoolTraining)}</strong></div>
+          <div><span>Experience &amp; Program Fit</span><strong>${escapeHtml(c.experienceYears)} • ${escapeHtml(c.programFit)}</strong></div>
+          <div><span>Languages &amp; English</span><strong>${escapeHtml(c.languages)} (${escapeHtml(c.englishFluency)})</strong></div>
+          <div><span>Shift &amp; Expected Salary</span><strong>${escapeHtml(c.shiftFit)} • ${escapeHtml(c.expectedSalary)}</strong></div>
+        </div>
+
+        ${c.previousSchools || c.notes ? `<div style="font-size:12.5px; color:#334155;">${c.previousSchools ? `<strong>Experience:</strong> ${escapeHtml(c.previousSchools)}<br>` : ''}${c.notes ? `<strong>AI / HR Notes:</strong> ${escapeHtml(c.notes)}` : ''}</div>` : ''}
+
+        <div class="cv-actions">
+          <div class="inline-controls">
+            <select onchange="quickUpdate('${c.candidateId}', 'hiringStage', this.value)" title="Hiring Stage">${stageOptions}</select>
+            <select onchange="quickUpdate('${c.candidateId}', 'interviewScore', this.value)" title="Interview Score">${scoreOpts}</select>
+            <select onchange="quickUpdate('${c.candidateId}', 'knowsLocalParents', this.value)" title="Knows Local Parents?">
+              <option value="To Ask" ${c.knowsLocalParents === 'To Ask' ? 'selected' : ''}>Local Reach: To Ask</option>
+              <option value="Yes" ${c.knowsLocalParents === 'Yes' ? 'selected' : ''}>Local Reach: Yes</option>
+              <option value="No" ${c.knowsLocalParents === 'No' ? 'selected' : ''}>Local Reach: No</option>
+            </select>
+          </div>
+
+          <div class="inline-controls">
+            ${inviteLink ? `<a class="btn btn-green btn-sm" href="${inviteLink}" target="_blank">💬 Interview</a>` : ''}
+            ${demoLink ? `<a class="btn btn-navy btn-sm" href="${demoLink}" target="_blank">🎭 Demo</a>` : ''}
+            ${backupLink ? `<a class="btn btn-light btn-sm" href="${backupLink}" target="_blank">💛 Backup</a>` : ''}
+            ${c.cvLink ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(c.cvLink.split(' | ')[0])}" target="_blank">📄 View CV</a>` : ''}
+            <button class="btn btn-outline btn-sm" onclick="openEditModal('${c.candidateId}')">✏ Edit / Notes</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function exportCsv() {
+  if (!candidates.length) {
+    showToast('No candidates to export yet.');
+    return;
+  }
+  const cols = [
+    'candidateId', 'submittedDate', 'name', 'phone', 'email', 'area', 'distanceBand',
+    'bestFitRole', 'programFit', 'qualification', 'preschoolTraining', 'experienceYears',
+    'previousSchools', 'languages', 'englishFluency', 'shiftFit', 'expectedSalary',
+    'matchTier', 'hiringStage', 'interviewScore', 'knowsLocalParents', 'notes', 'cvLink', 'duplicateCheck'
+  ];
+  const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [cols.join(',')].concat(candidates.map(c => cols.map(k => esc(c[k])).join(',')));
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Hugs_and_Giggles_Teacher_CVs.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('Downloaded CSV file!');
+}
+
+function resetFilters() {
+  activeTierFilter = 'all';
+  document.querySelectorAll('#tierPills .pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+  document.getElementById('searchBox').value = '';
+  document.getElementById('filterRole').value = 'all';
+  document.getElementById('filterDist').value = 'all';
+  document.getElementById('filterStage').value = 'all';
+  document.getElementById('filterShift').value = 'all';
+  render();
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function escapeHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+document.getElementById('tierPills').addEventListener('click', e => {
+  if (!e.target.classList.contains('pill')) return;
+  document.querySelectorAll('#tierPills .pill').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  activeTierFilter = e.target.dataset.tier;
+  render();
+});
+
+['searchBox', 'filterRole', 'filterDist', 'filterStage', 'filterShift'].forEach(id => {
+  document.getElementById(id).addEventListener('input', render);
+  document.getElementById(id).addEventListener('change', render);
+});
+
+render();
+</script>
+</body>
+</html>

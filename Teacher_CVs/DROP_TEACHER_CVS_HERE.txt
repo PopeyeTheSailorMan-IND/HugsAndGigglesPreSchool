@@ -1,0 +1,9 @@
+Hugs and Giggles® — Teacher CV Drop Folder
+==========================================
+
+How to use this folder for your Right-Now Batch:
+1. Copy & paste all Teacher Resume files you already received (PDF, JPG, PNG, or WhatsApp screenshots) into this folder.
+2. Then tell Antigravity in chat: "Process all CVs in Teacher_CVs"
+3. Antigravity will read every PDF & Photo, extract all candidate details, bifurcate them by Role / Area / Qualification / Match Score, and load them into your Master Google Sheet & Visual Hiring Dashboard.
+
+Tip: You can keep subfolders or simple filenames like "Priya_Patel_Resume.pdf" or WhatsApp image names — both work fine!

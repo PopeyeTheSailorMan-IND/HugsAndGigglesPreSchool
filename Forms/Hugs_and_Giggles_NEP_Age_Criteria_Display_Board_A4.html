@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hugs and Giggles® — NEP 2020 Age Criteria Display Board (A4 Vertical)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2B6B;
+    --navy-soft: #EEF4FF;
+    --orange: #F97316;
+    --orange-soft: #FFF7ED;
+    --yellow: #FACC15;
+    --yellow-soft: #FEFCE8;
+    --green: #16A34A;
+    --green-soft: #F0FDF4;
+    --sky: #0EA5E9;
+    --sky-soft: #F0F9FF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #CBD5E1;
+  }
+
+  @page {
+    size: 210mm 297mm;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: 'Nunito', 'Noto Sans Gujarati', 'Nirmala UI', 'Segoe UI', Arial, sans-serif;
+    color: var(--text);
+    background: #E2E8F0;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: #FFFFFF;
+    padding: 6.5mm 8.5mm;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  .frame-wrap {
+    flex: 1;
+    border: 0.7mm solid var(--navy);
+    border-radius: 3.6mm;
+    padding: 3.6mm 4.6mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+  }
+
+  .color-strip {
+    height: 2.4mm;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-radius: 1.2mm;
+    overflow: hidden;
+    margin-bottom: 2.4mm;
+  }
+  .c-navy { background: var(--navy); }
+  .c-orange { background: var(--orange); }
+  .c-yellow { background: var(--yellow); }
+  .c-green { background: var(--green); }
+
+  /* Header */
+  .header-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    padding-bottom: 2.2mm;
+    border-bottom: 0.45mm dashed #CBD5E1;
+    margin-bottom: 2.4mm;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+
+  .brand-left img {
+    height: 17mm;
+    width: auto;
+    display: block;
+  }
+
+  .school-name {
+    font-size: 13pt;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  .school-sub {
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 0.4mm;
+    white-space: nowrap;
+  }
+
+  .motto-tag {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: var(--orange);
+    margin-top: 0.7mm;
+    letter-spacing: 0.3px;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .ay-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 8.1pt;
+    font-weight: 900;
+    padding: 0.8mm 3mm;
+    border-radius: 20mm;
+    margin-bottom: 1.1mm;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .board-title {
+    font-size: 13.5pt;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+  }
+
+  .board-title-guj {
+    font-size: 9.6pt;
+    font-weight: 700;
+    color: var(--orange);
+    margin-top: 0.6mm;
+  }
+
+  /* Cut-Off Banner */
+  .cutoff-banner {
+    background: linear-gradient(90deg, var(--navy) 0%, #153E90 100%);
+    color: #FFFFFF;
+    border-radius: 2.8mm;
+    padding: 2.4mm 4mm;
+    border-bottom: 1mm solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    margin-bottom: 2.6mm;
+  }
+
+  .cutoff-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6mm;
+  }
+
+  .cutoff-en {
+    font-size: 9.6pt;
+    font-weight: 800;
+    letter-spacing: 0.25px;
+  }
+
+  .cutoff-guj {
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #FDE68A;
+  }
+
+  .cutoff-date-pill {
+    background: var(--yellow);
+    color: var(--navy);
+    font-size: 12pt;
+    font-weight: 900;
+    padding: 1.5mm 4mm;
+    border-radius: 2mm;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 0.8mm 0 rgba(0,0,0,0.18);
+  }
+  .cutoff-date-pill span {
+    display: block;
+    font-size: 8.2pt;
+    font-weight: 800;
+    color: #9A3412;
+  }
+
+  /* Main Age Criteria Table */
+  .table-section-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.5mm;
+  }
+
+  .table-section-title h2 {
+    font-size: 9.8pt;
+    font-weight: 900;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .table-section-title span {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .criteria-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 1.7mm;
+    margin-bottom: 1.4mm;
+  }
+
+  .criteria-table thead th {
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-size: 8.4pt;
+    font-weight: 900;
+    padding: 1.8mm 2.8mm;
+    text-align: left;
+    border-top: 0.4mm solid var(--navy);
+    border-bottom: 0.4mm solid var(--navy);
+  }
+
+  .criteria-table thead th:first-child {
+    border-left: 0.4mm solid var(--navy);
+    border-radius: 2mm 0 0 2mm;
+    width: 34%;
+  }
+  .criteria-table thead th:nth-child(2) {
+    width: 28%;
+    text-align: center;
+  }
+  .criteria-table thead th:last-child {
+    border-right: 0.4mm solid var(--navy);
+    border-radius: 0 2mm 2mm 0;
+    width: 38%;
+    text-align: center;
+  }
+
+  .criteria-table thead th .th-guj {
+    display: block;
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: #334155;
+    margin-top: 0.2mm;
+  }
+
+  .prog-row td {
+    padding: 2.2mm 3mm;
+    vertical-align: middle;
+    border-top: 0.35mm solid var(--border);
+    border-bottom: 0.35mm solid var(--border);
+    background: #FFFFFF;
+  }
+
+  .prog-row td:first-child {
+    border-left: 1.8mm solid var(--navy);
+    border-radius: 2.2mm 0 0 2.2mm;
+  }
+  .prog-row td:nth-child(2) {
+    text-align: center;
+  }
+  .prog-row td:last-child {
+    border-right: 0.35mm solid var(--border);
+    border-radius: 0 2.2mm 2.2mm 0;
+    text-align: center;
+  }
+
+  /* Color coding per class */
+  .row-pg td { background: var(--sky-soft); border-color: #BAE6FD; }
+  .row-pg td:first-child { border-left-color: var(--sky); }
+
+  .row-nur td { background: var(--green-soft); border-color: #BBF7D0; }
+  .row-nur td:first-child { border-left-color: var(--green); }
+
+  .row-jr td { background: var(--orange-soft); border-color: #FED7AA; }
+  .row-jr td:first-child { border-left-color: var(--orange); }
+
+  .row-sr td { background: var(--navy-soft); border-color: #BFDBFE; }
+  .row-sr td:first-child { border-left-color: var(--navy); }
+
+  .prog-name {
+    font-size: 11.2pt;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.12;
+  }
+
+  .prog-guj {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #1E293B;
+    margin-top: 0.3mm;
+  }
+
+  .nep-tag {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: 800;
+    padding: 0.3mm 1.8mm;
+    border-radius: 10mm;
+    margin-top: 0.7mm;
+    background: #FFFFFF;
+    color: var(--muted);
+    border: 0.25mm solid #CBD5E1;
+  }
+
+  .age-main {
+    font-size: 11.5pt;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  .age-guj {
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #334155;
+    margin-top: 0.3mm;
+  }
+
+  .dob-pill {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 0.4mm solid #94A3B8;
+    border-radius: 1.8mm;
+    padding: 1.2mm 2.4mm;
+    font-size: 9.2pt;
+    font-weight: 900;
+    color: #0F172A;
+    line-height: 1.2;
+  }
+
+  .dob-sub {
+    display: block;
+    font-size: 7.2pt;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 0.5mm;
+  }
+
+  /* NEP Info Box */
+  .nep-note-box {
+    background: var(--yellow-soft);
+    border: 0.4mm solid #EAB308;
+    border-left: 1.5mm solid var(--orange);
+    border-radius: 2.2mm;
+    padding: 2.1mm 3.2mm;
+    margin-bottom: 2.3mm;
+  }
+
+  .nep-note-en {
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.32;
+  }
+
+  .nep-note-guj {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.35;
+    margin-top: 0.7mm;
+  }
+
+  /* Day Care + Timings Two-Column Strip */
+  .mid-split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3mm;
+    margin-bottom: 2.3mm;
+  }
+
+  .info-card {
+    border-radius: 2.4mm;
+    padding: 2.1mm 3mm;
+    border: 0.4mm solid var(--border);
+  }
+
+  .daycare-card {
+    background: var(--green-soft);
+    border-color: #86EFAC;
+  }
+
+  .timing-card {
+    background: var(--navy-soft);
+    border-color: #93C5FD;
+  }
+
+  .card-title {
+    font-size: 9pt;
+    font-weight: 900;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.35mm dashed #94A3B8;
+    padding-bottom: 0.9mm;
+    margin-bottom: 1.2mm;
+  }
+
+  .card-title-guj {
+    font-size: 8pt;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .timing-card .card-title-guj {
+    color: var(--orange);
+  }
+
+  .card-line {
+    font-size: 8.1pt;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.38;
+  }
+
+  .highlight-red {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 0.35mm solid var(--green);
+    color: #15803D;
+    font-weight: 900;
+    padding: 0.2mm 1.8mm;
+    border-radius: 1.2mm;
+    font-size: 8.1pt;
+  }
+
+  /* Documents Checklist Card */
+  .docs-card {
+    border: 0.45mm solid var(--navy);
+    border-radius: 2.4mm;
+    overflow: hidden;
+    margin-bottom: 2.3mm;
+  }
+
+  .docs-head {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 1.6mm 3.2mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .docs-head-en {
+    font-size: 8.9pt;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+  }
+
+  .docs-head-guj {
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #FACC15;
+  }
+
+  .docs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6mm 3.5mm;
+    padding: 2.1mm 3.2mm;
+    background: #FFFFFF;
+  }
+
+  .doc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.8mm;
+  }
+
+  .doc-num {
+    flex-shrink: 0;
+    width: 4.3mm;
+    height: 4.3mm;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #FFFFFF;
+    font-size: 7pt;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.3mm;
+  }
+
+  .doc-text-en {
+    font-size: 8pt;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.22;
+  }
+
+  .doc-text-guj {
+    font-size: 7.4pt;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.25;
+  }
+
+  /* Footer */
+  .footer-bar {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 2.4mm;
+    padding: 2mm 3.2mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+  }
+
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5mm;
+  }
+
+  .footer-call-title {
+    font-size: 9pt;
+    font-weight: 900;
+    color: var(--yellow);
+  }
+
+  .footer-call-guj {
+    font-size: 7.9pt;
+    font-weight: 600;
+    color: #E2E8F0;
+  }
+
+  .footer-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+    margin-top: 0.4mm;
+  }
+
+  .phone-pill {
+    background: var(--orange);
+    color: #FFFFFF;
+    font-size: 9.2pt;
+    font-weight: 900;
+    padding: 0.6mm 2.6mm;
+    border-radius: 1.5mm;
+    letter-spacing: 0.3px;
+  }
+
+  .email-txt {
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: #DBEAFE;
+  }
+
+  .footer-qr-box {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    background: #FFFFFF;
+    color: var(--navy);
+    padding: 1mm 2mm;
+    border-radius: 1.8mm;
+  }
+
+  .footer-qr-box img {
+    width: 12.5mm;
+    height: 12.5mm;
+    display: block;
+  }
+
+  .qr-caption {
+    font-size: 7pt;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: left;
+  }
+  .qr-caption span {
+    display: block;
+    color: var(--green);
+    font-size: 6.5pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="frame-wrap">
+    <div>
+      <!-- Top Brand Strip -->
+      <div class="color-strip">
+        <div class="c-navy"></div>
+        <div class="c-orange"></div>
+        <div class="c-yellow"></div>
+        <div class="c-green"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="header-card">
+        <div class="brand-left">
+          <img src="../Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png" alt="Hugs and Giggles®">
+          <div>
+            <div class="school-name">Hugs and Giggles®</div>
+            <div class="school-sub">Pre-Primary School &amp; Day Care Facility</div>
+            <div class="motto-tag">Play • Learn • Explore • Grow</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="ay-badge">ACADEMIC YEAR 2027–28 • શૈક્ષણિક વર્ષ ૨૦૨૭–૨૮</div>
+          <div class="board-title">ADMISSION AGE CRITERIA</div>
+          <div class="board-title-guj">પ્રવેશ માટે ઉંમરના નિયમો (NEP 2020 મુજબ)</div>
+        </div>
+      </div>
+
+      <!-- Official Cut-off Date Banner -->
+      <div class="cutoff-banner">
+        <div class="cutoff-left">
+          <div class="cutoff-en">AGE CALCULATION CUT-OFF DATE (AS PER NEP 2020 / GUJARAT NORMS)</div>
+          <div class="cutoff-guj">બાળકની ઉંમર ગણવા માટેની સત્તાવાર કટ-ઓફ તારીખ:</div>
+        </div>
+        <div class="cutoff-date-pill">
+          1st June, 2027
+          <span>1 જૂન, 2027</span>
+        </div>
+      </div>
+
+      <!-- Class-Wise Eligibility Table -->
+      <div class="table-section-title">
+        <h2>Class-Wise Age &amp; Birth Date Eligibility</h2>
+        <span>તમારા બાળક માટે યોગ્ય વર્ગ અહીં તપાસો</span>
+      </div>
+
+      <table class="criteria-table">
+        <thead>
+          <tr>
+            <th>Program / Class <span class="th-guj">વર્ગ / વિભાગ</span></th>
+            <th>Age (As on 1 June 2027) <span class="th-guj">1 જૂન, 2027 મુજબ ઉંમર</span></th>
+            <th>Eligible Date of Birth Range <span class="th-guj">માન્ય જન્મ તારીખની મર્યાદા</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="prog-row row-pg">
+            <td>
+              <div class="prog-name">Playgroup</div>
+              <div class="prog-guj">પ્લેગ્રુપ</div>
+              <span class="nep-tag">Pre-Nursery Foundation</span>
+            </td>
+            <td>
+              <div class="age-main">2 to 3 Years</div>
+              <div class="age-guj">2 થી 3 વર્ષ</div>
+            </td>
+            <td>
+              <div class="dob-pill">02 June 2024 – 01 June 2025</div>
+              <span class="dob-sub">૦૨ જૂન ૨૦૨૪ થી ૦૧ જૂન ૨૦૨૫</span>
+            </td>
+          </tr>
+
+          <tr class="prog-row row-nur">
+            <td>
+              <div class="prog-name">Nursery</div>
+              <div class="prog-guj">નર્સરી</div>
+              <span class="nep-tag">NEP Stage: Balvatika 1 (બાલવાટિકા ૧)</span>
+            </td>
+            <td>
+              <div class="age-main">3 to 4 Years</div>
+              <div class="age-guj">3 થી 4 વર્ષ</div>
+            </td>
+            <td>
+              <div class="dob-pill">02 June 2023 – 01 June 2024</div>
+              <span class="dob-sub">૦૨ જૂન ૨૦૨૩ થી ૦૧ જૂન ૨૦૨૪</span>
+            </td>
+          </tr>
+
+          <tr class="prog-row row-jr">
+            <td>
+              <div class="prog-name">Junior KG</div>
+              <div class="prog-guj">જુનિયર કે.જી.</div>
+              <span class="nep-tag">NEP Stage: Balvatika 2 (બાલવાટિકા ૨)</span>
+            </td>
+            <td>
+              <div class="age-main">4 to 5 Years</div>
+              <div class="age-guj">4 થી 5 વર્ષ</div>
+            </td>
+            <td>
+              <div class="dob-pill">02 June 2022 – 01 June 2023</div>
+              <span class="dob-sub">૦૨ જૂન ૨૦૨૨ થી ૦૧ જૂન ૨૦૨૩</span>
+            </td>
+          </tr>
+
+          <tr class="prog-row row-sr">
+            <td>
+              <div class="prog-name">Senior KG</div>
+              <div class="prog-guj">સીનિયર કે.જી.</div>
+              <span class="nep-tag">NEP Stage: Balvatika 3 (બાલવાટિકા ૩)</span>
+            </td>
+            <td>
+              <div class="age-main">5 to 6 Years</div>
+              <div class="age-guj">5 થી 6 વર્ષ</div>
+            </td>
+            <td>
+              <div class="dob-pill">02 June 2021 – 01 June 2022</div>
+              <span class="dob-sub">૦૨ જૂન ૨૦૨૧ થી ૦૧ જૂન ૨૦૨૨</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- NEP 2020 Important Note -->
+      <div class="nep-note-box">
+        <div class="nep-note-en">
+          ★ NEP 2020 Std. 1 Rule: Under Gujarat Government &amp; NEP 2020 guidelines, a child must complete <strong>6+ Years on or before 1st June</strong> for admission into <strong>Standard 1 (Class 1)</strong>. Choosing the right pre-primary class ensures smooth progression.
+        </div>
+        <div class="nep-note-guj">
+          ★ <strong>મહત્વની નોંધ:</strong> NEP 2020 અને ગુજરાત સરકારના નિયમ મુજબ <strong>ધોરણ-1 (Std. 1)</strong> માં પ્રવેશ માટે 1 જૂનના રોજ બાળકના <strong>6 વર્ષ પૂર્ણ</strong> હોવા ફરજિયાત છે. યોગ્ય વર્ગમાં પ્રવેશ લેવાથી આગળના ધોરણમાં કોઈ અડચણ આવશે નહીં.
+        </div>
+      </div>
+
+      <!-- Day Care + Timings Strip -->
+      <div class="mid-split">
+        <div class="info-card daycare-card">
+          <div class="card-title">
+            <span>Day Care Facility</span>
+            <span class="card-title-guj">ડે કેર સુવિધા</span>
+          </div>
+          <div class="card-line">
+            • <strong>Age Limit:</strong> <span class="highlight-red">2+ Years (Not below 2 years)</span><br>
+            • <strong>ઉંમર મર્યાદા:</strong> ૨ વર્ષથી વધુ (૨ વર્ષથી નાના બાળકો માટે નથી)<br>
+            • <strong>Day Care Timings:</strong> 8:30 AM – 6:30 PM <em>(Full / Half Day)</em>
+          </div>
+        </div>
+
+        <div class="info-card timing-card">
+          <div class="card-title">
+            <span>School Timings</span>
+            <span class="card-title-guj">શાળાનો સમય</span>
+          </div>
+          <div class="card-line">
+            • <strong>Pre-Primary:</strong> 8:30 AM – 12:30 PM<br>
+            • <strong>Programs:</strong> Playgroup to Senior KG<br>
+            • <strong>વર્ગો:</strong> પ્લેગ્રુપ થી સીનિયર કે.જી.
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents Required Checklist -->
+      <div class="docs-card">
+        <div class="docs-head">
+          <span class="docs-head-en">DOCUMENTS REQUIRED FOR ADMISSION</span>
+          <span class="docs-head-guj">પ્રવેશ માટે જરૂરી દસ્તાવેજો</span>
+        </div>
+        <div class="docs-grid">
+          <div class="doc-item">
+            <div class="doc-num">1</div>
+            <div>
+              <div class="doc-text-en">Birth Certificate Copy (Mandatory)</div>
+              <div class="doc-text-guj">બાળકના જન્મ પ્રમાણપત્રની નકલ (ફરજિયાત)</div>
+            </div>
+          </div>
+
+          <div class="doc-item">
+            <div class="doc-num">2</div>
+            <div>
+              <div class="doc-text-en">Child's Passport Size Photos (3 Nos.)</div>
+              <div class="doc-text-guj">બાળકના પાસપોર્ટ સાઈઝ ફોટા (૩ નંગ)</div>
+            </div>
+          </div>
+
+          <div class="doc-item">
+            <div class="doc-num">3</div>
+            <div>
+              <div class="doc-text-en">Father's &amp; Mother's Photos (1 Each)</div>
+              <div class="doc-text-guj">માતા અને પિતાના પાસપોર્ટ ફોટા (૧-૧ નંગ)</div>
+            </div>
+          </div>
+
+          <div class="doc-item">
+            <div class="doc-num">4</div>
+            <div>
+              <div class="doc-text-en">Parent's Aadhaar Card / ID Proof Copy</div>
+              <div class="doc-text-guj">માતા-પિતાના આધાર કાર્ડની નકલ</div>
+            </div>
+          </div>
+
+          <div class="doc-item">
+            <div class="doc-num">5</div>
+            <div>
+              <div class="doc-text-en">Child's Aadhaar Card Copy (If available)</div>
+              <div class="doc-text-guj">બાળકના આધાર કાર્ડની નકલ (જો ઉપલબ્ધ હોય તો)</div>
+            </div>
+          </div>
+
+          <div class="doc-item">
+            <div class="doc-num">6</div>
+            <div>
+              <div class="doc-text-en">Previous School TC / Report (If any)</div>
+              <div class="doc-text-guj">અગાઉની શાળાનું LC / રિપોર્ટ (લાગુ પડતું હોય તો)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer (No Address as requested) -->
+    <div class="footer-bar">
+      <div class="footer-left">
+        <div class="footer-call-title">Need Help Checking Eligibility? Ask at Reception Desk!</div>
+        <div class="footer-call-guj">ઉંમર કે પ્રવેશ અંગે કોઈ પણ પ્રશ્ન હોય તો ઓફિસમાં પૂછપરછ કરો.</div>
+        <div class="footer-contact-row">
+          <span class="phone-pill">📞 +91 85117 41151</span>
+          <span class="email-txt">✉ hugsandgigglesahmd@gmail.com</span>
+        </div>
+      </div>
+      <div class="footer-qr-box">
+        <img id="qrImg" src="data:image/png;base64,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" alt="WhatsApp QR">
+        <div class="qr-caption">
+          WhatsApp<br>Enquiry
+          <span>Scan Me</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
