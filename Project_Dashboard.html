@@ -624,6 +624,7 @@
           <a class="q-link" href="Designing/Early_Bird_Offer_Pack/Early_Bird_GenZ_Sticker_IG_1080x1350.png" target="_blank"><span>🏷 Gen Z Sticker IG Poster (1080×1350)</span><span>↗</span></a>
           <a class="q-link" href="Poster_Maker.html" target="_blank"><span>🖼 DIY 1-Click Poster Maker</span><span>↗</span></a>
           <a class="q-link" href="Teacher_Hiring/Teacher_CV_Uploader.html" target="_blank"><span>👩‍🏫 Teacher CV AI Collector &amp; Hiring Hub</span><span>↗</span></a>
+          <a class="q-link" href="Admissions/H&G_Staff_Inquiry_Desk.html" target="_blank"><span>📝 Staff Inquiry &amp; Follow-Up Desk (PIN + Sheet)</span><span>↗</span></a>
           <a class="q-link" href="Admissions/H&G_Admission_Assistant.html" target="_blank"><span>🤖 24/7 AI Receptionist &amp; Admission Form</span><span>↗</span></a>
           <a class="q-link" href="Admissions/WhatsApp_Business_Templates.md" target="_blank"><span>💬 WhatsApp Business Greeting &amp; Quick Replies</span><span>↗</span></a>
           <a class="q-link" href="Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png" target="_blank"><span>✨ Transparent Logo PNG</span><span>↗</span></a>
@@ -648,6 +649,8 @@
         <div class="log-item"><span class="log-date">10 Dec:</span> Built <strong>Teacher CV AI Auto-Extractor &amp; Hiring Hub</strong> (<code>Teacher_Hiring/Teacher_CV_Uploader.html</code> + Google Apps Script + Gemini AI + <code>Teacher_CVs/</code> batch drop folder).</div>
         <div class="log-item"><span class="log-date">10 Dec:</span> Extracted <strong>2 CVs</strong> from <code>Teacher_CVs/</code> (<strong>Nirali Prajapati</strong> — Kasindra local, <strong>Kajal Agrawal</strong> — B.Com fresher) into <code>Extracted_Teacher_CVs.csv</code> &amp; pre-loaded <code>Teacher_CV_Uploader.html</code>.</div>
         <div class="log-item"><span class="log-date">10 Dec:</span> Built <strong>24/7 Bilingual AI School Receptionist &amp; Admission Form</strong> (<code>Admissions/H&G_Admission_Assistant.html</code>), <strong>3-Tab Google Sheet Apps Script</strong>, and <strong>WhatsApp Business Templates</strong> (EN + ગુજરાતી).</div>
+        <div class="log-item"><span class="log-date">11 Dec:</span> Built <strong>Staff-Only Inquiry &amp; Follow-Up Desk</strong> (<code>Admissions/H&amp;G_Staff_Inquiry_Desk.html</code>) + upgraded <code>Admissions_Google_Apps_Script.gs</code> with <strong>Staff PIN</strong>, Google Sheet + Offline Excel/CSV sync, Follow-Up 1/2/3 &amp; Outcome tracker, Print/Save Filled PDF, and Visit/Early-Bird/Fee Quote fields.</div>
+        <div class="log-item"><span class="log-date">11 Dec:</span> Locked <strong>Custom Free H&amp;G ERP (₹0/mo)</strong> + <strong>Telegram Bot &amp; Email Owner Alerts</strong> for Receptionist + Center Head model (Cash/Fee anti-leakage, Follow-ups, Day Care safety, Petty cash, Instalments); moved <strong>Parent Mobile App</strong> to <strong>Future Projects</strong>.</div>
       </div>
     </div>
   </div>
@@ -679,8 +682,8 @@ const TASKS = [
   { id: 't23', phase: 'Phase 1', status: 'done', owner: 'Done', title: 'Early-Bird Offer Poster Pack — Gen Z Bento & Sticker Editions', desc: 'Modern Instagram (1080×1350) & WhatsApp Status (1080×1920) designs in Bento Grid & Minimalist Sticker Editorial styles (₹2,000/- OFF till 28 Feb 2027, Hall 2, 2nd Floor & QR).', file: 'Designing/Early_Bird_Offer_Pack/Early_Bird_GenZ_Sticker_IG_1080x1350.png' },
 
   // Active / Phase 1 Remaining
-  { id: 't7', phase: 'Phase 1', category: 'ai', status: 'progress', owner: 'You (5-Min Setup)', title: 'Deploy Google Sheet (3 Tabs + Apps Script) for Admissions', desc: 'Script built! Create H&G Admissions 2027-28 Sheet under hugsandgigglesahmd@gmail.com, paste Admissions_Google_Apps_Script.gs, run setupSheets & deploy Web App URL.', file: 'Admissions/SETUP_GUIDE_ADMISSIONS.md' },
-  { id: 't8', phase: 'Phase 1', category: 'ai', status: 'done', owner: 'Done', title: 'Build Mobile-First Branded H&G Admission Form + 24/7 AI Receptionist', desc: 'Bilingual (EN + ગુજરાતી) form + interactive NEP 2020 Age/Fee Checker + 24/7 AI Receptionist + Transport/Day Care options + 1-tap WhatsApp confirmation built.', file: 'Admissions/H&G_Admission_Assistant.html' },
+  { id: 't7', phase: 'Phase 1', category: 'ai', status: 'progress', owner: 'You (5-Min Setup)', title: 'Deploy Google Sheet + Staff PIN & Host Staff Inquiry Desk', desc: 'Paste upgraded Admissions_Google_Apps_Script.gs in H&G Admissions 2027-28 Sheet, set STAFF_PIN, deploy Web App URL, and enable GitHub Pages via Upload_to_GitHub.bat.', file: 'Admissions/SETUP_GUIDE_ADMISSIONS.md' },
+  { id: 't8', phase: 'Phase 1', category: 'ai', status: 'done', owner: 'Done', title: 'Build Staff-Only Inquiry & Follow-Up Desk (Sheet + Offline + PDF)', desc: 'Staff Inquiry Desk with paper form parity, Visit/Early-Bird/Fee Quote options, Follow-Up 1/2/3, Print Filled PDF, Excel/CSV export & PIN-protected Google Sheet sync.', file: 'Admissions/H&G_Staff_Inquiry_Desk.html' },
   { id: 't9', phase: 'Phase 1', status: 'pending', owner: 'Antigravity + You', title: 'Test Form & Generate Admission QR Code', desc: 'Submit test entries, verify Google Sheet rows, and generate printable QR code for flyers, standees, and desk.', file: '' },
   { id: 't10', phase: 'Phase 1', status: 'pending', owner: 'Antigravity', title: 'Regenerate Launch Posters & Print PDFs with "Hall 2, 2nd Floor"', desc: 'Update Admissions Open, Day Care Poster/Status, A5 Print Flyer, and 2×5ft Gate Standee before printing.', file: 'Designing/Launch_Poster_Pack_Antigravity/Hugs_and_Giggles_Print_Flyer_A5.pdf' },
   { id: 't11', phase: 'Phase 1', category: 'ai', status: 'pending', owner: 'Antigravity', title: 'Build School Website v1 (Mobile-First + 2nd-Floor Safety Highlights)', desc: 'Programs, Day Care & 2nd-Floor safety/CCTV trust block, Kasindra Google Map, interactive Age Checker, WhatsApp CTA, and embedded Admission Form.', file: '' },
@@ -699,9 +702,10 @@ const TASKS = [
   { id: 't30', phase: 'Phase 2', category: 'growth', status: 'pending', owner: 'Antigravity + You', title: 'Local Facebook Parent Groups & Ahmedabad Mom-Blogger Collab', desc: 'Share helpful posts in Kasindra / Sarkhej / South Ahmedabad community groups & invite 1–2 local nano mom-bloggers once campus is photo-ready.', file: '' },
 
   // Phase 3
-  { id: 't16', phase: 'Phase 3', category: 'ai', status: 'pending', owner: 'Antigravity', title: 'Branded H&G School App (PWA Parent + Admin Panel)', desc: 'Daily feed, 30-sec attendance, batch photos, fee summary synced to Google Sheets.', file: '' },
+  { id: 't16', phase: 'Phase 3', category: 'ai', status: 'pending', owner: 'Antigravity', title: 'Custom Free H&G School ERP & Owner Control Tower (₹0/mo)', desc: 'Role-based Receptionist, Center Head & Remote Owner app synced to Google Sheets: Auto-Numbered Fee Receipts, 3-Instalment Dues, Day Care Pickup/Drop Safety, Petty Cash & Staff Check-In.', file: '' },
+  { id: 't32', phase: 'Phase 3', category: 'ai', status: 'pending', owner: 'Antigravity + You', title: 'Free Instant Owner Mobile Alerts (Telegram Bot + Email)', desc: 'Real-time fee/cash/edit/Day Care safety alerts + 9:30 AM Morning Pulse & 7:00 PM Daily Closing Report sent straight to Owner phone at ₹0/month.', file: '' },
   { id: 't31', phase: 'Phase 3', category: 'ai', status: 'pending', owner: 'Antigravity + You', title: '24/7 Smart AI Inquiry & Automated Follow-Up Upgrade', desc: 'Upgrade website/WhatsApp assistant with automated FAQ answers, visit-slot booking, and 2-day/7-day follow-up alerts inside Google Sheets.', file: '' },
-  { id: 't17', phase: 'Phase 3', status: 'pending', owner: 'Optional / Later', title: 'Google Play Store Release & Teacher Dry Run', desc: 'Optional Android Play Store wrapper & staff training before March 2027 classes.', file: '' }
+  { id: 't17', phase: 'Phase 3', status: 'pending', owner: 'Future Project (Deferred)', title: 'Future Project: Parent Mobile App / Parent Experience (Discuss Later)', desc: 'Deferred per 11 Dec decision: Parent PWA / Play Store wrapper for daily photos, attendance notifications & fee receipts.', file: '' }
 ];
 
 let activeFilter = 'all';

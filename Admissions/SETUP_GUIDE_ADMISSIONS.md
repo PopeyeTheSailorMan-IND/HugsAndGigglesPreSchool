@@ -1,6 +1,6 @@
-# Hugs and Giggles® — 24/7 AI Receptionist & Digital Admission Form Setup Guide (5 Minutes)
+# Hugs and Giggles® — Staff Inquiry Desk & Google Sheet Setup Guide (5 Minutes)
 
-Follow these simple steps under **`hugsandgigglesahmd@gmail.com`** to connect your Digital Admission Form + 24/7 AI Receptionist (`H&G_Admission_Assistant.html`) to Google Sheets!
+Follow these steps under **`hugsandgigglesahmd@gmail.com`** to connect your **Staff Inquiry & Follow-Up Desk** ([H&G_Staff_Inquiry_Desk.html](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/H&G_Staff_Inquiry_Desk.html)) to Google Sheets and access it from **any PC or phone**!
 
 ---
 
@@ -11,30 +11,33 @@ Follow these simple steps under **`hugsandgigglesahmd@gmail.com`** to connect yo
 
 ---
 
-## Step 2: Paste the Script & Optional Free Gemini AI Key (2 Minutes)
+## Step 2: Paste the Script & Set Your Staff PIN (2 Minutes)
 1. Delete the default empty function and paste all code from [`Admissions_Google_Apps_Script.gs`](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/Admissions_Google_Apps_Script.gs). Click **Save** (`Ctrl + S`).
-2. *(Optional — enables open-ended AI chat answers in English & ગુજરાતી; even without it, the form has a built-in instant FAQ engine!)*
+2. Set your private **Staff PIN** (so only you/staff can unlock the dashboard from any PC):
    - In Apps Script left sidebar → **Project Settings (gear ⚙️) → Script Properties → Add script property**:
-     - **Property:** `GEMINI_API_KEY`
-     - **Value:** *(paste your free key from https://aistudio.google.com/apikey — you can reuse the exact same key from Teacher Hiring!)*
+     - **Property:** `STAFF_PIN`
+     - **Value:** *(choose a 4–6 digit PIN, e.g. `4829` — if skipped, default is `2027`)*
+   - *(Optional — if using the parent AI assistant later, you can also add `GEMINI_API_KEY` here.)*
 3. Go back to **Editor (`< >`)**, select **`setupSheets`** in the top toolbar dropdown, and click **Run** (approve permissions once).
-   - Check your Google Sheet: you will now see **`Admissions_Data`**, **`Summary_Dashboard`**, and **`Launch_Checklist`** tabs created automatically!
+   - Check your Google Sheet: **`Admissions_Data`**, **`Summary_Dashboard`**, and **`Launch_Checklist`** tabs are created automatically with all Inquiry + Follow-Up 1/2/3 columns!
 
 ---
 
 ## Step 3: Deploy as Web App (1 Minute)
 1. Click **Deploy → New deployment → Type: Web app**.
-2. Set **Execute as:** `Me (hugsandgigglesahmd@gmail.com)` and **Who has access:** `Anyone`.
+2. Set **Execute as:** `Me (hugsandgigglesahmd@gmail.com)` and **Who has access:** `Anyone` *(your `STAFF_PIN` protects all data inside the script)*.
 3. Click **Deploy** and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
 
 ---
 
-## Step 4: Connect URL & Host Online for Parents (2 Minutes)
-1. Open [`H&G_Admission_Assistant.html`](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/H&G_Admission_Assistant.html) in Chrome/Edge, OR add `?setup=1` at the end of the URL (or click the tiny **Owner Setup & QR** link in the footer).
-2. Paste your Web App URL and click **Save & Test**.
-   - **Pro Tip for Sharing With Parents Everywhere:** Tell Antigravity `"Lock my Admission Apps Script URL into H&G_Admission_Assistant.html"` once you copy your URL — I will bake it directly into the HTML file so every parent opening your hosted link automatically connects to your Google Sheet with zero setup!
-3. To give parents a public `https://...` link (for WhatsApp Auto-Greeting, Instagram Bio, Meta Ads & QR Codes):
-   - Push this repo using your existing `Upload_to_GitHub.bat` and turn on **GitHub Pages** in repository Settings (free!), **OR** drag the `Admissions/` folder onto https://app.netlify.com/drop (takes 20 seconds, free!).
-4. Paste your live public URL into:
-   - Your **WhatsApp Business Greeting & Quick Replies** ([WhatsApp_Business_Templates.md](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/WhatsApp_Business_Templates.md))
-   - The **Printable QR Code Generator** inside `H&G_Admission_Assistant.html?setup=1` (to download your QR PNG for flyers & standees!).
+## Step 4: Connect & Host So It Works From Any PC or Phone (2 Minutes)
+1. Open [`H&G_Staff_Inquiry_Desk.html`](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/H&G_Staff_Inquiry_Desk.html) in Chrome/Edge.
+2. Click **⚙️ Connect**, paste your **Web App URL** + your **Staff PIN**, and click **Save, Verify PIN & Sync**.
+3. **To open from ANY PC or Phone (Bookmark Link):**
+   - **Pro Tip:** Tell Antigravity `"Lock my Admission Apps Script URL into H&G_Staff_Inquiry_Desk.html"` once you copy your Web App URL — I will embed the URL directly into the file (without your PIN!).
+   - Double-click **`Upload_to_GitHub.bat`** to sync to GitHub.
+   - In your GitHub repo (`PopeyeTheSailorMan-IND/HugsAndGigglesPreSchool`) → **Settings → Pages → Branch: `main` / `/ (root)` → Save**.
+   - Your private Staff Desk link will be live at:
+     `https://popeyethesailorman-ind.github.io/HugsAndGigglesPreSchool/Admissions/H%26G_Staff_Inquiry_Desk.html`
+   - Bookmark it on your **office PC, home laptop, and mobile phone**! Every device asks for your **Staff PIN** and syncs to the exact same **`H&G Admissions 2027-28`** Google Sheet.
+4. **Offline Safety on Office PC:** Even without internet, opening the local `H&G_Staff_Inquiry_Desk.html` file lets you enter enquiries, save locally, download **Excel/CSV**, and click **🔄 Sync** once back online.

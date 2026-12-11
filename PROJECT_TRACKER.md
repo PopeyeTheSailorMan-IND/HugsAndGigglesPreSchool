@@ -1,14 +1,14 @@
 # Hugs and Giggles® — Master Project Tracker
 
 > **Single Source of Truth:** Updated automatically whenever decisions change, files are created, or milestones are completed.  
-> **Last Updated:** 10 Dec 2026  
+> **Last Updated:** 11 Dec 2026  
 > **Current Phase:** Phase 1 — Launch Sprint (Target: Ready for 15 Dec 2026 Admissions Push)
 
 ---
 
 ## 1. Quick Snapshot (Read This First!)
 - **What is done:** Brand Guide, 3-Phase Scope of Work, Transparent Logo & WhatsApp DP, DIY `Poster_Maker.html`, Launch Poster Pack (needs `Hall 2, 2nd Floor` text update before printing), Project Tracker setup, **Parent Inquiry Form PDF**, **Parent Admission Form PDF**, **Fees Receipt PDF**, **NEP 2020 Age Criteria Office Display Board PDF**, and **Early-Bird Offer Poster Pack (4 PNGs: Illustrated & Graphic Styles × IG & WhatsApp Status)**.
-- **What we are doing right now:** Processed first **2 Teacher CVs** from `Teacher_CVs/` (`Nirali Prajapati` & `Kajal Agrawal`) into `Teacher_Hiring/` dashboard + CSV/JSON. Preparing **Option A Digital Admission Form + Google Sheet**, updating Launch Poster Pack to **`Hall 2, 2nd Floor`**, and getting ready for the **15 Dec 2026 Admissions Push**.
+- **What we are doing right now:** Processed first **2 Teacher CVs** from `Teacher_CVs/` (`Nirali Prajapati` & `Kajal Agrawal`) into `Teacher_Hiring/` dashboard + CSV/JSON. Built **Staff-Only H&G Inquiry & Follow-Up Desk** (`Admissions/H&G_Staff_Inquiry_Desk.html`) + upgraded `Admissions_Google_Apps_Script.gs` (Staff PIN protected, Google Sheet + Offline CSV/Local Backup + Follow-Up 1/2/3 + Print Filled PDF). Next: deploy Google Sheet Web App URL & host via GitHub Pages, update Launch Poster Pack to **`Hall 2, 2nd Floor`**, and prepare for **15 Dec 2026 Admissions Push**.
 - **Important recent change (10 Dec 2026):** Campus address updated to **`Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210`** across all workspace files & forms.
 
 ---
@@ -26,6 +26,7 @@
 | **Annual Fee Structure** | **Play Group:** ₹25,000 (`10k / 8k / 7k`) • **Nursery:** ₹27,000 (`10k / 8k / 9k`) • **Junior KG:** ₹28,000 (`10k / 8k / 10k`) • **Senior KG:** ₹30,000 (`10k / 8k / 12k`) *(Includes Admission Fee, Kit, Uniform, Bag, Stationery & Field Trips; Day Care separate)* |
 | **Early-Bird Offer** | **FLAT ₹2,000/- OFF per Admission** on Pre-Primary programs (`Playgroup, Nursery, Jr. KG, Sr. KG`) only • **Valid Till:** `28th Feb 2027` *(locked 10 Dec 2026)* |
 | **Admission Form Architecture** | **Option A:** Mobile-First Branded H&G Web Form → Google Apps Script → Google Sheet + Instant Email/WhatsApp Alert |
+| **School ERP & Owner Alerts Strategy** | **Custom Free H&G ERP (₹0/month)** on Google Sheets + Web/PWA Apps • **Campus Ops:** 1 Receptionist + 1 Center Head (from March 2027) • **Owner Mobile Alerts:** Free Instant **Telegram Bot + Email** alerts & daily summaries • **Top Priorities:** Cash/Fee anti-leakage, Enquiry follow-ups, Day Care pickup/drop safety, Petty cash tracking, Pending instalment reminders *(locked 11 Dec 2026)* |
 | **Physical Print Stationery** | **Inquiry Form** (2-up Upper & Lower A5 Landscape on A4, double-sided, `Academic Year: 2027–28`, separate Father's & Mother's Name lines) • **Admission Form** (A4 both sides, `Academic Year: 2027–28`, 3 photos, safety/rules/checklist) • **Fees Receipt** (2-up A4 carbon-paper format, `Academic Year: 2027–28`, 3 instalments + Day Care, Cash/UPI/Cheque, manual receipt no.) |
 | **Project Tracking Method** | `PROJECT_TRACKER.md` (single source of truth) + `Launch_Checklist` tab in the School Google Sheet |
 | **Key Dates** | Admissions Push: After 15 Dec 2026 \| Classes Start: ~March 2027 (AY 2027–28) |
@@ -78,11 +79,11 @@
 - [x] **Fees Receipt (Print PDF — 2 per A4, Carbon-Paper Format)** → Completed in `Forms/Hugs_and_Giggles_Fees_Receipt_A4_2Up.pdf`
 - [x] **NEP 2020 Age Criteria Office Display Board (Print PDF — A4 Vertical, English + ગુજરાતી)** → Completed in `Forms/Hugs_and_Giggles_NEP_Age_Criteria_Display_Board_A4.pdf`
 
-### Priority 1B — Digital Admission Form + 24/7 AI Receptionist + Google Worksheet (Built — Ready to Deploy)
-- [x] **Step 1 (Script Built):** `Admissions/Admissions_Google_Apps_Script.gs` auto-creates Google Sheet `H&G Admissions 2027-28` (`hugsandgigglesahmd@gmail.com`) with all 3 tabs (`Admissions_Data`, `Summary_Dashboard`, `Launch_Checklist`) + Gemini AI Q&A endpoint (`SETUP_GUIDE_ADMISSIONS.md`). *(User to paste & deploy Web App URL)*
-- [x] **Step 2 (Form + 24/7 AI Built):** Mobile-First Bilingual (English + ગુજરાતી) `Admissions/H&G_Admission_Assistant.html` with interactive **NEP 2020 Age & Fee Checker**, **24/7 AI School Receptionist**, Transport/Day Care fields, and consent checkbox.
-- [x] **Step 3 (WhatsApp Templates Ready):** Ready-to-copy bilingual **WhatsApp Business Greeting, Away Message & 5 Quick Replies** (`/fees`, `/age`, `/daycare`, `/visit`, `/teacher`) in `Admissions/WhatsApp_Business_Templates.md` + 1-tap WhatsApp confirmation (`+91 85117 41151`).
-- [ ] **Step 4:** Deploy Google Sheet Web App URL (`hugsandgigglesahmd@gmail.com`), host `H&G_Admission_Assistant.html`, test with sample entry & download printable QR code (`?setup=1`).
+### Priority 1B — Staff Inquiry & Follow-Up Desk + Google Worksheet (Built — Ready to Deploy)
+- [x] **Step 1 (Script Built & Upgraded):** `Admissions/Admissions_Google_Apps_Script.gs` auto-creates Google Sheet `H&G Admissions 2027-28` (`hugsandgigglesahmd@gmail.com`) with 3 tabs (`Admissions_Data` with full Inquiry Form + Follow-Up 1/2/3 + Outcome schema, `Summary_Dashboard`, `Launch_Checklist`) + `STAFF_PIN` protection (`SETUP_GUIDE_ADMISSIONS.md`). *(User to paste & deploy Web App URL)*
+- [x] **Step 2 (Staff Inquiry Desk Built):** `Admissions/H&G_Staff_Inquiry_Desk.html` — Staff-only PIN-protected web & offline desk matching the printed Inquiry Form 1-to-1 + Preferred Visit Date/Time, Early-Bird ₹2,000 OFF discussed?, Fee Quote Given, Follow-Up 1/2/3 & Outcome tracker, 1-Tap WhatsApp, Print/Save Filled PDF, and Excel/CSV export. *(Parent-facing `Admissions/H&G_Admission_Assistant.html` kept aside untouched for now.)*
+- [x] **Step 3 (WhatsApp Templates Ready):** Ready-to-copy bilingual **WhatsApp Business Greeting, Away Message & 5 Quick Replies** (`/fees`, `/age`, `/daycare`, `/visit`, `/teacher`) in `Admissions/WhatsApp_Business_Templates.md`.
+- [ ] **Step 4:** Deploy Google Sheet Web App URL (`hugsandgigglesahmd@gmail.com`), set `STAFF_PIN`, push via `Upload_to_GitHub.bat` & turn on GitHub Pages so `H&G_Staff_Inquiry_Desk.html` works from any PC/phone!
 
 ### Priority 2 — Fix "Hall 2, 2nd Floor" Address in Printed/Visual Assets (Before Printing!)
 - [ ] Regenerate Launch Poster Pack PNGs & PDFs (`Admissions_Open_Detailed_1080x1350.png`, `Day_Care_Facility_Poster_1080x1350.png`, `Day_Care_Facility_Status_1080x1920.png`, `Hugs_and_Giggles_Print_Flyer_A5.pdf`, `Hugs_and_Giggles_Gate_Standee_2x5ft.pdf`) with **`Hall 2, 2nd Floor, Parthiv Prime`** (and embed the new Admission Form QR code if desired)
@@ -105,11 +106,14 @@
 - [ ] **24-Hour Follow-Up, Founding Batch & Referral Loop:** Invite every enquiry for a 10-min campus visit within 24 hrs, tag first 15–20 enrollments as Founding Batch, and run friend/neighbour referral reminders
 - [ ] **Local Facebook Groups & Ahmedabad Mom-Blogger Collab:** Post in Kasindra / Sarkhej / South Ahmedabad parent communities & invite 1–2 nano mom-bloggers once campus is photo-ready
 
-### Phase 3 — School App, AI Automation & Operations (Jan – Feb 2027)
-- [ ] Branded H&G School App (PWA Web App: Parent view + Simple Admin/Teacher Panel synced with Google Sheets)
+### Phase 3 — School ERP, Owner Mobile Control & Operations (Jan – Feb 2027)
+- [ ] **Custom Free H&G Internal ERP + Owner Control Tower (₹0/mo):** Role-based Web/PWA Desk for Receptionist, Center Head & Remote Owner synced to Google Sheets (`Admissions`, `Students`, `Auto-Numbered Fee Receipts & Instalments`, `Day Care Check-In/Out Safety`, `Petty Cash & Expenses`)
+- [ ] **Owner Mobile Alerts (Telegram Bot + Email):** Instant red-flag & fee alerts + 9:30 AM Morning Pulse & 7:00 PM Daily Cash/Safety Closing Report
 - [ ] **24/7 Smart AI Inquiry & Follow-Up Upgrade:** Automated FAQ helper, campus visit slot booking, and 2-day/7-day follow-up alerts in Google Sheets
-- [ ] Optional Google Play Store Android wrapper
-- [ ] Dry run & training with teachers before March 2027 launch
+- [ ] Dry run & training with Receptionist, Center Head & teachers before March 2027 launch
+
+### Future Projects (Deferred — Discuss Later)
+- [ ] **Parent Experience / Parent Mobile App:** Dedicated Parent PWA / Google Play Store Android wrapper for daily batch photos, attendance notifications, and digital fee receipts *(deferred on 11 Dec 2026 — discuss post-launch)*
 
 ---
 
@@ -138,3 +142,5 @@
 - **10 Dec 2026:** Built the **Teacher CV AI Auto-Extractor & Hiring Hub** (`Teacher_Hiring/Teacher_CV_Uploader.html`, `Teacher_Hiring/Teacher_CV_Google_Apps_Script.gs`, `Teacher_Hiring/SETUP_GUIDE_NON_CODER.md`) + created `Teacher_CVs/` drop folder for batch CV extraction.
 - **10 Dec 2026:** Extracted **2 CVs** from `Teacher_CVs/` (`Nirali Prajapati.pdf` & `Resume – Kajal Agrawal.pdf`) into `Teacher_Hiring/Extracted_Teacher_CVs.csv`, `Extracted_Teacher_CVs.json`, and pre-loaded `Teacher_CV_Uploader.html`.
 - **10 Dec 2026:** Built the **24/7 Bilingual H&G AI School Receptionist & Mobile Admission Form** (`Admissions/H&G_Admission_Assistant.html`), **Google Sheet 3-Tab + Gemini Apps Script** (`Admissions/Admissions_Google_Apps_Script.gs`), **5-Min Setup Guide** (`Admissions/SETUP_GUIDE_ADMISSIONS.md`), and **WhatsApp Business Greeting / Away / 5 Quick Replies** (`Admissions/WhatsApp_Business_Templates.md`).
+- **11 Dec 2026:** Decided to focus on a **Staff-Only Inquiry & Follow-Up Desk** (leaving `H&G_Admission_Assistant.html` aside untouched). Built `Admissions/H&G_Staff_Inquiry_Desk.html` + upgraded `Admissions/Admissions_Google_Apps_Script.gs` with `STAFF_PIN` protection, full paper Inquiry Form parity + Preferred Visit / Early-Bird ₹2,000 OFF / Fee Quote fields, Follow-Up 1/2/3 & Outcome tracker, Print/Save Filled PDF, Offline Local PC + Excel/CSV export + Google Sheet sync, and GitHub Pages anywhere-access instructions in `Admissions/SETUP_GUIDE_ADMISSIONS.md`.
+- **11 Dec 2026:** Locked **Custom Free H&G School ERP Strategy (₹0/month)** for Receptionist + Center Head campus model with **Free Instant Telegram Bot + Email Owner Alerts** covering Cash/Fee anti-leakage, Enquiry follow-ups, Day Care pickup/drop safety, Petty cash tracking, and Pending fee instalments. Deferred **Parent Mobile App / Parent Experience** to **Future Projects** (to discuss later).
