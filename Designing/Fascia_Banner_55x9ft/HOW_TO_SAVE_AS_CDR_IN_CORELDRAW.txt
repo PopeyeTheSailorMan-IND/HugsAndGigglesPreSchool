@@ -1,0 +1,48 @@
+====================================================================
+HUGS AND GIGGLES (R) — 55 ft x 9 ft FASCIA BANNER
+HOW TO SAVE AS .CDR IN CORELDRAW (SIMPLE 5-STEP GUIDE)
+====================================================================
+
+FILES IN THIS FOLDER:
+1. Hugs_and_Giggles_Banner_55x9ft_PRINT_1to10.pdf
+   -> Best file to import into CorelDRAW! (66 in x 10.8 in = 1:10 scale)
+2. Hugs_and_Giggles_Banner_55x9ft.svg
+   -> Editable vector SVG (66 in x 10.8 in = 1:10 scale)
+3. Hugs_and_Giggles_Banner_55x9ft_PRINT_300DPI.jpg
+   -> Ultra-high-resolution JPEG (19,800 x 3,240 px, 300 DPI at 1:10 scale)
+4. Hugs_and_Giggles_Banner_55x9ft_PREVIEW.jpg
+   -> Quick preview JPEG for WhatsApp / mobile viewing
+
+--------------------------------------------------------------------
+STEP-BY-STEP IN CORELDRAW (TAKES 1 MINUTE):
+--------------------------------------------------------------------
+1. Open CorelDRAW -> Create a New Document:
+   - Page Units: Feet (or Inches)
+   - Width:  55 ft  (660 inches)
+   - Height:  9 ft  (108 inches)
+   - Color Mode: CMYK (300 dpi rendering resolution)
+
+2. Press Ctrl + I (File -> Import) and select:
+   "Hugs_and_Giggles_Banner_55x9ft_PRINT_1to10.pdf"
+
+3. When CorelDRAW asks "Import text as Text or Curves?":
+   -> Choose **CURVES**
+   (This keeps the exact Fredoka & Inter fonts 100% locked!)
+
+4. Click on the page to place the artwork, then set its size in the
+   top toolbar:
+   - Width:  660 in (55 ft)
+   - Height: 108 in (9 ft)
+   - Press 'P' to center it cleanly on the 55 x 9 ft page.
+
+5. Compare visually with "Hugs_and_Giggles_Banner_55x9ft_PREVIEW.jpg"
+   to verify everything looks sharp, then press Ctrl + S (Save As) ->
+   choose .CDR format and send that .CDR file to your printer!
+
+--------------------------------------------------------------------
+NOTE FOR THE PRINTING GUY:
+- Artwork is seamless (no door handles, no black divider lines).
+- Scale: Print at exact 55 ft x 9 ft (660 in x 108 in) on solid vinyl.
+- If printer prints directly from PDF or 300 DPI JPEG, scale 1:10 file
+  by 1000% (10x) -> 55 ft x 9 ft.
+====================================================================

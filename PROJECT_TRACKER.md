@@ -1,7 +1,7 @@
 # Hugs and Giggles® — Master Project Tracker
 
 > **Single Source of Truth:** Updated automatically whenever decisions change, files are created, or milestones are completed.  
-> **Last Updated:** 11 Dec 2026  
+> **Last Updated:** 14 Dec 2026  
 > **Current Phase:** Phase 1 — Launch Sprint (Target: Ready for 15 Dec 2026 Admissions Push)
 
 ---
@@ -17,6 +17,7 @@
 | Item | Confirmed Value |
 | :--- | :--- |
 | **School Name** | Hugs and Giggles® (H&G) — Pre-Primary School & Day Care Facility |
+| **Official Motto** | `Play • Learn • Explore • Grow` *(locked across all materials)* |
 | **Programs** | Playgroup • Nursery • Junior KG • Senior KG • Day Care |
 | **Age Criteria (AY 2027–28)** | **Cut-off Date:** `1st June, 2027` (NEP 2020 / Gujarat) • **Playgroup:** `2–3 yrs` (`02 Jun 2024 – 01 Jun 2025`) • **Nursery:** `3–4 yrs` (`02 Jun 2023 – 01 Jun 2024`) • **Jr. KG:** `4–5 yrs` (`02 Jun 2022 – 01 Jun 2023`) • **Sr. KG:** `5–6 yrs` (`02 Jun 2021 – 01 Jun 2022`) • **Day Care:** `2+ yrs` *(not below 2 years)* |
 | **Timings** | School: `8:30 AM – 12:30 PM` \| Day Care: `8:30 AM – 6:30 PM` |
@@ -68,6 +69,7 @@
   - `Early_Bird_GenZ_Bento_Status_1080x1920.png` *(Gen Z Bento Grid — WhatsApp Status)*
   - `Early_Bird_GenZ_Sticker_IG_1080x1350.png` *(Gen Z Minimalist Sticker Editorial — Instagram)*
   - `Early_Bird_GenZ_Sticker_Status_1080x1920.png` *(Gen Z Minimalist Sticker Editorial — WhatsApp Status)*
+- [x] **55 × 9 ft Solid Vinyl Fascia Banner (Print Pack Ready):** `Designing/Fascia_Banner_55x9ft/` — CorelDRAW-ready `1:10` Vector PDF (`Hugs_and_Giggles_Banner_55x9ft_PRINT_1to10.pdf`, `66 × 10.8 in`), Editable SVG (`Hugs_and_Giggles_Banner_55x9ft.svg`), `300 DPI` Print JPEG (`Hugs_and_Giggles_Banner_55x9ft_PRINT_300DPI.jpg`, `19,800 × 3,240 px`), Preview JPEG, and `HOW_TO_SAVE_AS_CDR_IN_CORELDRAW.txt`
 
 ---
 
@@ -144,3 +146,4 @@
 - **10 Dec 2026:** Built the **24/7 Bilingual H&G AI School Receptionist & Mobile Admission Form** (`Admissions/H&G_Admission_Assistant.html`), **Google Sheet 3-Tab + Gemini Apps Script** (`Admissions/Admissions_Google_Apps_Script.gs`), **5-Min Setup Guide** (`Admissions/SETUP_GUIDE_ADMISSIONS.md`), and **WhatsApp Business Greeting / Away / 5 Quick Replies** (`Admissions/WhatsApp_Business_Templates.md`).
 - **11 Dec 2026:** Decided to focus on a **Staff-Only Inquiry & Follow-Up Desk** (leaving `H&G_Admission_Assistant.html` aside untouched). Built `Admissions/H&G_Staff_Inquiry_Desk.html` + upgraded `Admissions/Admissions_Google_Apps_Script.gs` with `STAFF_PIN` protection, full paper Inquiry Form parity + Preferred Visit / Early-Bird ₹2,000 OFF / Fee Quote fields, Follow-Up 1/2/3 & Outcome tracker, Print/Save Filled PDF, Offline Local PC + Excel/CSV export + Google Sheet sync, and GitHub Pages anywhere-access instructions in `Admissions/SETUP_GUIDE_ADMISSIONS.md`.
 - **11 Dec 2026:** Locked **Custom Free H&G School ERP Strategy (₹0/month)** for Receptionist + Center Head campus model with **Free Instant Telegram Bot + Email Owner Alerts** covering Cash/Fee anti-leakage, Enquiry follow-ups, Day Care pickup/drop safety, Petty cash tracking, and Pending fee instalments. Deferred **Parent Mobile App / Parent Experience** to **Future Projects** (to discuss later).
+- **14 Dec 2026:** Locked permanent motto **`Play • Learn • Explore • Grow`** everywhere (cleaned leftover "Together" in `Forms/Hugs_and_Giggles_Parent_Admission_Form.html` & regenerated PDF). Completed **`55 × 9 ft` Solid Vinyl Fascia Banner Print Pack** in `Designing/Fascia_Banner_55x9ft/` (`Hugs_and_Giggles_Banner_55x9ft_PRINT_1to10.pdf`, `Hugs_and_Giggles_Banner_55x9ft.svg`, `Hugs_and_Giggles_Banner_55x9ft_PRINT_300DPI.jpg`, Preview JPEG, and `HOW_TO_SAVE_AS_CDR_IN_CORELDRAW.txt`) with transparent official logo (`PRE-PRIMARY SCHOOL` only), 3+3 `Inter`-font side feature badges, original mascots from `Main Poster.png`, `Day Care Facility Available`, `OUR PROGRAMMES`, `+91 85117 41151`, full address, and solid-black WhatsApp QR code (zero door handles / vertical lines).
