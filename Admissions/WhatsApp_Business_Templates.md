@@ -24,7 +24,7 @@ Or reply with a number below & our team will assist you right away:
 4️⃣ *Campus Address & Visit Timings*
 5️⃣ *Teacher / Staff Job Application*
 
-📍 Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
+📍 Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
 ```
 
 ---
@@ -105,7 +105,7 @@ Would you like to visit our campus and see the facility personally? 😊
 We would love to welcome you and your little one for a campus visit! 🏫🌈
 
 📍 *Address:*
-Hall 2, 2nd Floor, Parthiv Prime,
+Hall 2, 2nd Floor, Parthvi Prime,
 Opp. Kasindra Gate, Kasindra,
 Ahmedabad – 382210
 

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hugs and Giggles — Software User Manual (AY 2027–28)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 9mm 11mm 10mm 11mm;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: #0F172A;
+    font-size: 9pt;
+    line-height: 1.38;
+    background: #fff;
+  }
+  .page-break { page-break-before: always; }
+  .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+
+  /* HEADER BANNER */
+  .cover-banner {
+    background: linear-gradient(110deg, #081D4A 0%, #0D2B6B 65%, #1D4ED8 100%);
+    color: #fff;
+    border-radius: 11px;
+    padding: 13px 16px;
+    border-bottom: 4px solid #F97316;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .logo-box {
+    background: #fff; padding: 5px 10px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-box img { height: 36px; width: auto; display: block; }
+  .cover-banner h1 { font-size: 15.5pt; font-weight: 900; line-height: 1.15; }
+  .cover-banner h1 span { color: #FACC15; }
+  .cover-banner p { font-size: 8.6pt; color: #DBEAFE; margin-top: 2px; font-weight: 500; }
+
+  h2.sec-title {
+    font-size: 11.2pt; font-weight: 900; color: #0D2B6B;
+    border-left: 5px solid #F97316; padding: 4px 10px;
+    background: #EEF4FF; border-radius: 0 7px 7px 0;
+    margin: 9px 0 6px;
+    page-break-after: avoid;
+  }
+  h3.sub-title {
+    font-size: 10.3pt; font-weight: 800; color: #0D2B6B;
+    margin: 9px 0 5px;
+  }
+  p { margin-bottom: 6px; }
+  ul, ol { padding-left: 17px; margin-bottom: 7px; }
+  li { margin-bottom: 3px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+
+  .box {
+    border: 1px solid #CBD5E1; border-radius: 8px; padding: 8px 10px; background: #FAFBFD;
+  }
+  .box.navy { border-top: 3px solid #0D2B6B; }
+  .box.orange { border-top: 3px solid #F97316; background: #FFFBEB; }
+  .box.green { border-top: 3px solid #16A34A; background: #F0FDF4; }
+  .box.sky { border-top: 3px solid #0EA5E9; background: #F0F9FF; }
+  .box.purple { border-top: 3px solid #7C3AED; background: #FAF5FF; }
+  .box h4 { font-size: 9.2pt; font-weight: 800; color: #0D2B6B; margin-bottom: 3px; }
+
+  .rule-callout {
+    background: #FEFCE8; border: 1.5px solid #FACC15; border-left: 5px solid #F97316;
+    border-radius: 8px; padding: 8px 11px; margin: 7px 0;
+  }
+  .rule-callout strong { color: #9A3412; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 8px; font-size: 8.3pt; }
+  th {
+    background: #0D2B6B; color: #fff; font-weight: 800; text-align: left;
+    padding: 5px 7px; border: 1px solid #0D2B6B;
+  }
+  td { padding: 4.5px 7px; border: 1px solid #CBD5E1; vertical-align: top; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  .badge {
+    display: inline-block; padding: 1.5px 6px; border-radius: 4px;
+    font-size: 8pt; font-weight: 800; background: #EEF4FF; color: #0D2B6B;
+  }
+  .badge.orange { background: #FFEDD5; color: #9A3412; }
+  .badge.green { background: #DCFCE7; color: #166534; }
+  .badge.purple { background: #F3E8FF; color: #5B21B6; }
+  .badge.sky { background: #E0F2FE; color: #075985; }
+
+  .example-card {
+    border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 10px 12px;
+    margin-bottom: 10px; background: #fff;
+  }
+  .example-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1.5px solid #E2E8F0; padding-bottom: 5px; margin-bottom: 7px;
+  }
+  .example-head strong { font-size: 10.3pt; color: #0D2B6B; }
+  .field-table th { background: #EEF4FF; color: #0D2B6B; border: 1px solid #CBD5E1; width: 30%; }
+  .field-table td { background: #fff !important; }
+
+  .footer-bar {
+    margin-top: 10px; padding: 7px 12px; background: #0D2B6B; color: #fff;
+    border-radius: 7px; font-size: 8.2pt; display: flex; justify-content: space-between;
+    border-top: 3px solid #FACC15;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: COVER, OVERVIEW & GOLDEN RULES ==================== -->
+<div class="cover-banner">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <div class="logo-box">
+      <img src="../Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png" alt="Hugs and Giggles">
+    </div>
+    <div>
+      <h1>Hugs and Giggles <span>• Software User Manual</span></h1>
+      <p>All-in-One Finance, Accounting, Fees, Vendor Advances &amp; Admissions Guide (AY 2027–28)</p>
+    </div>
+  </div>
+  <div style="text-align:right; font-size:8.4pt; line-height:1.35;">
+    <strong>Zero-Cost Suite (₹0/mo)</strong><br>
+    File: <code>H&amp;G_Finance_Suite.html</code><br>
+    Default PIN: <strong>2027</strong>
+  </div>
+</div>
+
+<p>Welcome! This manual is written in plain everyday language so anyone on your team can manage <strong>Inquiries, Student Admissions, Custom Discounts, 3-Instalment Fees, Receipts, Pre-Launch Expenses, Vendor Advances, Staff Salaries, Owner Capital, and CA-Ready Accounting</strong> in one single software — without any coding or accounting background.</p>
+
+<div class="grid-3 avoid-break">
+  <div class="box navy">
+    <h4>1. How to Open &amp; Unlock</h4>
+    <ul>
+      <li>Double-click <strong>H&amp;G_Finance_Suite.html</strong> in Chrome or Edge (or open your GitHub Pages bookmark on mobile).</li>
+      <li>Enter Founder PIN: <strong>2027</strong> (you can change this anytime in <strong>Accounting &amp; Setup</strong>).</li>
+      <li>Works <strong>100% offline</strong> on your PC immediately, and syncs across phone + laptop when linked to Google Sheets.</li>
+    </ul>
+  </div>
+  <div class="box green">
+    <h4>2. Locked Fee &amp; NEP Rules</h4>
+    <ul>
+      <li><strong>Playgroup:</strong> ₹25,000 (10k / 8k / 7k)</li>
+      <li><strong>Nursery:</strong> ₹27,000 (10k / 8k / 9k)</li>
+      <li><strong>Junior KG:</strong> ₹28,000 (10k / 8k / 10k)</li>
+      <li><strong>Senior KG:</strong> ₹30,000 (10k / 8k / 12k)</li>
+      <li><strong>Early-Bird:</strong> ₹2,000 OFF till 28 Feb 2027 + Custom Discount option.</li>
+    </ul>
+  </div>
+  <div class="box orange">
+    <h4>3. School Entity &amp; Tax</h4>
+    <ul>
+      <li><strong>Entity:</strong> Proprietorship right now — Partnership-ready Capital &amp; Partner ledger already built in.</li>
+      <li><strong>GST:</strong> Turned OFF by default (no GST clutter today). One switch in Settings turns GST fields ON whenever needed later.</li>
+      <li><strong>CA Handover:</strong> Filter by Financial Year (Apr–Mar) &amp; click <strong>Complete Accounts (.xlsx)</strong> or <strong>Complete PDF Pack</strong>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="rule-callout avoid-break">
+  <strong>THE 3 GOLDEN RULES (READ ONCE — PREVENTS 99% OF MISTAKES):</strong>
+  <ol style="margin-top:4px; margin-bottom:0;">
+    <li><strong>Enter only the ACTUAL money paid or received today:</strong> If a carpenter quotes ₹40,000 and you pay ₹15,000 advance today, type <code>15000</code> in <em>Amount Paid</em> and <code>40000</code> in <em>Total Agreed Quote</em>. Never type ₹40,000 until all ₹40,000 leaves your bank/cash.</li>
+    <li><strong>Always pick the exact Payment Source / Mode:</strong> Choose <code>School Bank</code>, <code>School UPI</code>, <code>Cash Box</code>, or <code>Founder Personal</code> honestly. That guarantees your Dashboard's <strong>Cash in Drawer</strong> and <strong>Bank Balance</strong> match your real cash box and bank passbook to the exact rupee!</li>
+    <li><strong>Never delete old financial entries — use <code>Void</code> or <code>Refund</code>:</strong> If a cheque bounces, a parent cancels, or a vendor returns an advance, click <strong>Void</strong> or <strong>Refund</strong>. Your audit trail stays 100% accurate for your CA.</li>
+  </ol>
+</div>
+
+<h2 class="sec-title">Screen Tour — Understanding Your Software Workspace</h2>
+<div class="grid-2 avoid-break">
+  <div class="box sky">
+    <h4>Left Dark Sidebar (7 Modules)</h4>
+    <ul>
+      <li><strong>Dashboard:</strong> Live Cash Drawer, Bank/UPI Balance, Fees Collected/Pending, Interactive Monthly Chart, and clickable "Needs Attention" alerts.</li>
+      <li><strong>Admissions:</strong> Parent inquiry pipeline + NEP age check + 1-click <em>Admit &amp; Fees</em>.</li>
+      <li><strong>Student Fees:</strong> Fee cards, Early-Bird + Custom Discounts, instalment progress bars. Click any student's name to open their full Ledger Drawer.</li>
+      <li><strong>Fee Receipts:</strong> Auto-numbered receipts (<code>HG-2728-001</code>), print &amp; 1-tap WhatsApp.</li>
+      <li><strong>Expenses &amp; Advances:</strong> Pre-Launch &amp; Operating bills + dedicated <strong>Vendor Advance Tracker</strong>.</li>
+      <li><strong>Salaries &amp; Capital:</strong> Staff Roster, monthly payroll, Capital, Drawings &amp; Reimbursements.</li>
+      <li><strong>Accounting &amp; Setup:</strong> P&amp;L, Cash/Bank Reconciliation, CA CSV Export, Entity/GST/PIN, Cloud Sync &amp; JSON Backup.</li>
+    </ul>
+  </div>
+  <div class="box navy">
+    <h4>Top Command Bar &amp; Smart Shortcuts</h4>
+    <ul>
+      <li><strong>Quick Find (<code>Ctrl + K</code>):</strong> Type any child's name, mobile number, receipt number, or vendor name in the top search bar to jump directly to their record!</li>
+      <li><strong>Quick Buttons (<code>+ Fee</code>, <code>+ Expense</code>, <code>+ Inquiry</code>):</strong> Log a transaction from any screen in 1 click without switching tabs first.</li>
+      <li><strong>Clickable KPI Cards:</strong> On the Dashboard, clicking <em>Fees Collected / Due</em> jumps straight to students with pending dues; clicking <em>Spend &amp; Advances</em> opens your Vendor Advance Tracker!</li>
+      <li><strong>Backup &amp; Excel:</strong> Click <strong>Backup</strong> weekly for a <code>.json</code> safety file. Click <strong>Complete Accounts (.xlsx)</strong> for one 10-sheet Excel file!</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: MASTER CHEAT-SHEET TABLE ==================== -->
+<div class="page-break"></div>
+<h2 class="sec-title">Master Cheat-Sheet: "Where Should I Enter This Transaction?"</h2>
+<p>Keep this 1-page lookup table handy. Every single day-to-day school or setup transaction fits cleanly into one of these 15 rows:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%;">Real-Life Situation</th>
+      <th style="width:19%;">Sidebar Module</th>
+      <th style="width:18%;">Button &amp; Type</th>
+      <th style="width:39%;">Exact Figures &amp; Options to Select</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Putting your own starting money into school</strong></td>
+      <td>Salaries &amp; Capital</td>
+      <td><span class="badge purple">+ Capital Entry</span></td>
+      <td>Person: <code>Harsha Lakhani</code> • Type: <code>Capital Introduced</code> • Mode: <code>School Bank</code> or <code>Cash Box</code> • Amount: actual ₹ put in.</td>
+    </tr>
+    <tr>
+      <td><strong>2. Paying Hall Rent Security Deposit (Refundable)</strong></td>
+      <td>Salaries &amp; Capital <em>(or Expenses)</em></td>
+      <td><span class="badge purple">+ Capital Entry</span></td>
+      <td>Type: <code>Security Deposit Paid</code> • Mode: <code>School Bank</code> • Notes: <code>Parthvi Prime Hall 2 Deposit</code> (keeps deposit separate from expenses!).</td>
+    </tr>
+    <tr>
+      <td><strong>3. Approving a Vendor Quotation &amp; paying against it</strong></td>
+      <td>Expenses &amp; Advances → <em>Vendor Quotations</em></td>
+      <td><span class="badge">+ Add Quotation</span></td>
+      <td>Enter Quoted Value (₹0 paid yet) • Pay via <strong>💳 Pay</strong> button • Once <strong>Final Settlement / ✓ Complete</strong>, software shows exact <strong>Discount Saved</strong>!</td>
+    </tr>
+    <tr>
+      <td><strong>4. Paying Advance / Part / Final Balance to a Vendor</strong></td>
+      <td>Expenses &amp; Advances → <em>Vendor Advances</em></td>
+      <td><span class="badge orange">+ Add Expense / 💳 Pay Next</span></td>
+      <td>Stage: <code>Advance Paid</code> (only ₹ paid today) • Click <strong>Pay Next</strong> later for remaining balance.</td>
+    </tr>
+    <tr>
+      <td><strong>5. Vendor cancels order &amp; returns your advance</strong></td>
+      <td>Expenses &amp; Advances → <em>Vendor Advances</em></td>
+      <td><span class="badge sky">↩️ Refund</span></td>
+      <td>Click <strong>Refund</strong> on that vendor row → enter ₹ returned &amp; account it landed in (<code>School Bank</code> / <code>Cash Box</code>). Adds money back automatically!</td>
+    </tr>
+    <tr>
+      <td><strong>6. Paying a school bill from your personal UPI/cash</strong></td>
+      <td>Expenses &amp; Advances</td>
+      <td><span class="badge orange">+ Add Expense</span></td>
+      <td>Payment Source: <code>Founder Personal (Reimbursable)</code> • Paid By: <code>Harsha Lakhani</code> • Software marks it <em>Reimb. Pending</em>.</td>
+    </tr>
+    <tr>
+      <td><strong>7. School bank repays you for personal bills</strong></td>
+      <td>Expenses &amp; Advances</td>
+      <td><span class="badge purple">💸 Reimburse</span></td>
+      <td>Click <strong>Reimburse</strong> on that expense row → choose <code>School Bank</code> or <code>Cash Box</code>. Clears your due &amp; updates bank/cash balance!</td>
+    </tr>
+    <tr>
+      <td><strong>8. New parent walk-in or WhatsApp inquiry</strong></td>
+      <td>Admissions</td>
+      <td><span class="badge">+ Add New Inquiry</span></td>
+      <td>Enter Child Name, DOB (auto-checks NEP program), Parent names, WhatsApp no. &amp; Follow-up date.</td>
+    </tr>
+    <tr>
+      <td><strong>9. Parent confirms admission (with Custom Discount)</strong></td>
+      <td>Admissions <em>(or Student Fees)</em></td>
+      <td><span class="badge">🎓 Admit &amp; Fees</span></td>
+      <td>Program auto-fills annual fee • Select Early-Bird (<code>₹2,000</code>) • Enter <strong>Custom Discount ₹ + Reason</strong> (e.g., <code>1000</code> Sibling) • Save &amp; Collect Fee.</td>
+    </tr>
+    <tr>
+      <td><strong>10. Collecting Token, Inst 1/2/3, or Day Care fee</strong></td>
+      <td>Student Fees <em>or Top Bar</em></td>
+      <td><span class="badge green">+ Fee / 💳 Collect</span></td>
+      <td>Select Student • Choose Head (e.g., <code>Admission + Instalment 1</code>) • Mode: <code>UPI</code> / <code>School Bank</code> / <code>Cash Box</code> / <code>Cheque</code> • Print or send on WhatsApp.</td>
+    </tr>
+    <tr>
+      <td><strong>11. Wrong receipt or bounced cheque</strong></td>
+      <td>Fee Receipts</td>
+      <td><span class="badge orange">Void</span></td>
+      <td>Click <strong>Void</strong> on that receipt. Student's pending balance automatically goes back up and Cash/Bank reduces cleanly.</td>
+    </tr>
+    <tr>
+      <td><strong>12. Monthly Rent, Electricity, Snacks, Craft supplies</strong></td>
+      <td>Expenses &amp; Advances</td>
+      <td><span class="badge orange">+ Add Expense</span></td>
+      <td>Phase: <code>Monthly Operations</code> • Pick Category (e.g., <code>Campus Rent</code>) • Pick Source (<code>School Bank</code> / <code>School UPI</code> / <code>Cash Box</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>13. Paying Teacher / Caretaker Monthly Salary</strong></td>
+      <td>Salaries &amp; Capital</td>
+      <td><span class="badge sky">+ Pay Salary</span></td>
+      <td>Pick staff from Roster → verify Month, Base, Bonus, Deduction/Advance → Net Paid auto-calculates → select Bank/UPI/Cash.</td>
+    </tr>
+    <tr>
+      <td><strong>14. Owner withdrawing money for personal use</strong></td>
+      <td>Salaries &amp; Capital</td>
+      <td><span class="badge purple">+ Capital / Loan</span></td>
+      <td>Type: <code>Partner Drawing</code> • Mode: <code>School Bank</code> or <code>Cash Box</code> • Keeps drawings separate from school business expenses!</td>
+    </tr>
+    <tr>
+      <td><strong>15. Taking a Project Loan or repaying it back</strong></td>
+      <td>Salaries &amp; Capital</td>
+      <td><span class="badge sky">+ Capital / Loan</span></td>
+      <td>Type: <code>Project Loan Received</code> (or <code>Loan Repayment</code>) • Lender: type person/bank name • Mode: <code>School Bank</code> / <code>Cash Box</code> • Tracks loan balance separately from Owner Capital!</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== PAGE 3: WORKED EXAMPLES A & B ==================== -->
+<div class="page-break"></div>
+<h2 class="sec-title">Detailed Worked Examples — Step-by-Step With Exact Numbers</h2>
+
+<div class="example-card avoid-break">
+  <div class="example-head">
+    <strong>Example A: Starting Capital &amp; Vendor Advance Lifecycle (Pre-Launch Setup)</strong>
+    <span class="badge orange">Most Common Before March 2027</span>
+  </div>
+  <p><strong>Story:</strong> On 16 Dec 2026, Harsha puts <strong>₹2,00,000</strong> into the school bank account. That same day, she hires <strong>Ramesh Carpenter</strong> for reception &amp; classroom woodwork quoted at <strong>₹40,000</strong> and pays <strong>₹15,000 advance</strong> via School Bank. On 22 Dec, work finishes and she pays the remaining <strong>₹25,000</strong> via School UPI.</p>
+
+  <table class="field-table">
+    <tr><th>Step 1 — Log Capital</th><td>Go to <strong>Salaries &amp; Capital → + Capital Entry</strong> → Person: <code>Harsha Lakhani</code> | Type: <code>Capital Introduced</code> | Mode: <code>School Bank</code> | Amount: <code>200000</code>.<br><em>Result:</em> Dashboard <strong>School Bank / UPI</strong> immediately shows <strong>₹2,00,000</strong>.</td></tr>
+    <tr><th>Step 2 — Log Advance Paid (16 Dec)</th><td>Click <strong>+ Expense</strong> → Phase: <code>Pre-Launch Setup</code> | Category: <code>Interior, Carpentry &amp; Painting</code> | Payment Stage: <code>Advance Paid (Pending Work/Bill)</code> | Description: <code>Reception &amp; Hall 2 Woodwork Advance</code> | Vendor: <code>Ramesh Carpenter</code> | Source: <code>School Bank</code> | Amount Paid: <code>15000</code> | Total Agreed Quote: <code>40000</code>.<br><em>Result:</em> School Bank becomes <strong>₹1,85,000</strong>. In <strong>Expenses → Vendor Advance Tracker</strong>, <code>Ramesh Carpenter</code> shows <strong>Advance Open • Quote ₹40,000 • Paid ₹15,000 • Est. Balance ₹25,000</strong>.</td></tr>
+    <tr><th>Step 3 — Final Payment (22 Dec)</th><td>Open <strong>Expenses → Vendor Advance Tracker</strong> → click <strong>💳 Pay Next</strong> on <code>Ramesh Carpenter</code>. It auto-fills Vendor, Category, Quote <code>40000</code>, Stage <code>Final Settlement</code>, and Amount <code>25000</code>! Switch Payment Source to <code>School UPI</code> → Save.<br><em>Result:</em> School Bank/UPI becomes <strong>₹1,60,000</strong>. Vendor status flips to <strong>Settled ✓</strong> with Est. Balance <strong>₹0</strong>.</td></tr>
+    <tr><th>What if Vendor Refunds?</th><td>If a vendor cancels instead of finishing work, click <strong>↩️ Refund</strong> on their row in <strong>Vendor Advance Tracker</strong>, enter the amount returned (e.g., <code>15000</code>), and select where the refund landed (<code>School Bank</code> or <code>Cash Box</code>). Your Cash/Bank balance automatically increases!</td></tr>
+  </table>
+</div>
+
+<div class="example-card avoid-break">
+  <div class="example-head">
+    <strong>Example B: Paying a Bill From Personal Wallet / UPI &amp; Getting Reimbursed</strong>
+    <span class="badge purple">Proprietorship &amp; Partnership Ready</span>
+  </div>
+  <p><strong>Story:</strong> On 17 Dec, Harsha buys sample craft stationery &amp; locks worth <strong>₹1,800</strong> using her <strong>personal GPay</strong> because she didn't carry the school cheque/UPI. Later on 25 Dec, the school transfers ₹1,800 back to her personal account.</p>
+
+  <table class="field-table">
+    <tr><th>Step 1 — Log Personal Spend</th><td>Click <strong>+ Expense</strong> → Phase: <code>Pre-Launch Setup</code> | Category: <code>Initial Printing / Misc</code> | Payment Stage: <code>Full / Final Bill</code> | Source: <code>Founder Personal (Reimbursable)</code> | Paid By: <code>Harsha Lakhani</code> | Amount: <code>1800</code>.<br><em>Result:</em> School Bank &amp; Cash Box do <strong>not</strong> drop yet (because school didn't pay yet!). Dashboard shows <strong>Reimb. Due to Harsha Lakhani: ₹1,800</strong>.</td></tr>
+    <tr><th>Step 2 — Reimburse Later</th><td>When school repays her ₹1,800 from School Bank, open <strong>Expenses</strong> → click <strong>💸 Reimburse</strong> next to that row → confirm <code>School Bank</code>.<br><em>Result:</em> School Bank drops by ₹1,800, Expense flips to <strong>Reimbursed ✓</strong>, and Reimb. Due returns to <strong>₹0</strong>!</td></tr>
+  </table>
+</div>
+
+<!-- ==================== PAGE 4: WORKED EXAMPLES C & D ==================== -->
+<div class="page-break"></div>
+
+<div class="example-card avoid-break">
+  <div class="example-head">
+    <strong>Example C: Parent Inquiry → Admission → Custom Discount → 3-Instalment Fee &amp; Receipt</strong>
+    <span class="badge green">Admissions + Fees Under One Roof</span>
+  </div>
+  <p><strong>Story:</strong> Parent visits on 18 Dec for child <strong>Aarav Patel</strong> (DOB <code>10-08-2024</code> → Playgroup, Annual Fee ₹25,000). They confirm admission on 20 Dec. Early-Bird ₹2,000 OFF applies, plus Harsha approves a <strong>₹1,000 Custom Discount</strong> (Founding Batch Special). Parent pays <strong>₹10,000 today via School UPI</strong>.</p>
+
+  <table class="field-table">
+    <tr><th>Step 1 — Log Inquiry</th><td>Click <strong>+ Inquiry</strong> → enter Child Name <code>Aarav Patel</code>, DOB <code>2024-08-10</code> (NEP Eligible auto-shows <code>Playgroup (2–3 yrs)</code>), Parents' names, WhatsApp no. <code>98XXXXXXXX</code>, Early-Bird Discussed: <code>Yes - Interested</code> → Save.</td></tr>
+    <tr><th>Step 2 — Convert to Student &amp; Custom Discount</th><td>In <strong>Admissions</strong>, click <strong>🎓 Admit &amp; Fees</strong> next to <code>Aarav Patel</code>:<br>• Program: <code>Playgroup (₹25,000)</code> | Day Care: <code>0</code> | Extra: <code>0</code><br>• Early-Bird Offer: <code>Apply ₹2,000 OFF</code><br>• <strong>Custom Discount (₹):</strong> <code>1000</code> | <strong>Custom Discount Reason:</strong> <code>Founding Batch Special</code><br>• <strong>Net Payable auto-calculates: ₹22,000</strong>, split across Instalments: <code>10,000</code> / <code>8,000</code> / <code>4,000</code>.<br>• Click <strong>💳 Save &amp; Collect Fee</strong>.</td></tr>
+    <tr><th>Step 3 — Issue Receipt &amp; WhatsApp</th><td>In Collect Fee popup: Head = <code>Admission + Instalment 1</code> | Amount = <code>10000</code> | Mode = <code>UPI</code> | Ref = UPI Transaction ID → click <strong>✅ Save &amp; Issue Receipt</strong>.<br><em>Result:</em> Receipt <strong>HG-2728-001</strong> opens in Preview! Print/Save PDF or click <strong>💬</strong> in Fee Receipts to send the formatted WhatsApp receipt. Aarav's balance now shows <strong>₹12,000 due</strong> (45% paid).</td></tr>
+    <tr><th>Day Care Add-on?</th><td>If a student also opts for Day Care (say ₹12,000 annual or monthly), either add it in <em>Day Care Add-on (₹)</em> on their Student Card or collect monthly using Head = <code>Day Care Monthly Fee</code>.</td></tr>
+  </table>
+</div>
+
+<div class="example-card avoid-break">
+  <div class="example-head">
+    <strong>Example D: Staff Roster &amp; Monthly Salary Payout</strong>
+    <span class="badge sky">Zero Re-Typing Every Month</span>
+  </div>
+  <p><strong>Story:</strong> Teacher <strong>Nirali Prajapati</strong> joins as Lead Teacher at <strong>₹12,000/month</strong>. In March 2027, she gets a ₹500 attendance bonus and had taken ₹1,000 mid-month advance earlier.</p>
+
+  <table class="field-table">
+    <tr><th>Step 1 — Save in Roster (Once)</th><td>Go to <strong>Salaries &amp; Capital → 👥 Roster</strong> → Name: <code>Nirali Prajapati</code> | Role: <code>Lead Teacher</code> | Monthly Salary: <code>12000</code> → click <strong>+ Add to Roster</strong>.</td></tr>
+    <tr><th>Step 2 — Pay Monthly Salary</th><td>Click <strong>💸 + Pay Salary</strong> → pick <code>Nirali Prajapati</code> from the Quick-Pick dropdown (Name, Role &amp; ₹12,000 auto-fill!) → Bonus: <code>500</code> | Deduction/Advance: <code>1000</code> → <strong>Net Salary Paid auto-calculates ₹11,500</strong> → Source: <code>School Bank</code> → Save.</td></tr>
+  </table>
+</div>
+
+<!-- ==================== PAGE 5: FUTURE UPGRADES, BACKUP & CLOUD SYNC ==================== -->
+<div class="page-break"></div>
+<h2 class="sec-title">Cash Box Control, CA Handover, Future Partnership/GST &amp; Cloud Sync</h2>
+
+<div class="grid-2 avoid-break">
+  <div class="box green">
+    <h4>1. How Cash &amp; Bank Control Works</h4>
+    <ul>
+      <li>Every time you collect cash fees, <strong>Cash in Drawer</strong> goes up.</li>
+      <li>Every time you log a <code>Cash Box</code> expense or cash salary, <strong>Cash in Drawer</strong> goes down.</li>
+      <li>At the end of the day, count the real physical cash in your drawer — it should match the Dashboard's <strong>Cash in Drawer</strong> figure to the exact rupee!</li>
+      <li>Go to <strong>Accounting &amp; Setup</strong> anytime to view the full <strong>P&amp;L</strong> (Operating Surplus vs. Overall Surplus including Pre-Launch setup) and print an <strong>A4 Accounting Report</strong>.</li>
+    </ul>
+  </div>
+  <div class="box navy">
+    <h4>2. Complete Accounts Download (Excel &amp; PDF)</h4>
+    <ul>
+      <li>Choose <strong>All Time</strong>, <strong>FY 2026–27</strong>, <strong>FY 2027–28</strong>, a Month, or a <strong>Custom Date Range</strong> in <strong>Accounting &amp; Setup</strong>.</li>
+      <li>Click <strong>Download Complete Accounts (.xlsx)</strong> (or top bar) to get <strong>ONE Excel file with 10 worksheets</strong>: <em>Summary P&amp;L</em>, <em>Chronological Daybook</em>, <em>Student Fees &amp; Pending</em>, <em>Fee Receipts</em>, <em>Expenses</em>, <em>Vendor Quotations</em>, <em>Vendor Advances</em>, <em>Salaries</em>, <em>Capital &amp; Loans</em>, and <em>Admissions</em>.</li>
+      <li>Click <strong>Complete PDF Accounts Pack</strong> to print/save Summary + Daybook + Pending Fees + Open Vendor Advances in one PDF!</li>
+    </ul>
+  </div>
+</div>
+
+<div class="grid-2 avoid-break">
+  <div class="box purple">
+    <h4>3. Shifting to Partnership or Adding GST Later</h4>
+    <p>Go to <strong>Accounting &amp; Setup → Entity, Partnership &amp; Tax Settings</strong>:</p>
+    <ul>
+      <li><strong>Shift to Partnership:</strong> Change <em>Business Entity Type</em> to <code>Partnership</code> and type partner names comma-separated (e.g., <code>Harsha Lakhani, Partner 2</code>). Every Capital, Drawing, and Personal Expense entry will track each partner separately.</li>
+      <li><strong>Enable GST Later:</strong> Change <em>GST Status</em> to <code>GST Enabled</code> and type your <code>GSTIN</code>. Optional GST % / GST Amount boxes immediately unlock on new receipts and expenses without disturbing old data.</li>
+    </ul>
+  </div>
+  <div class="box orange">
+    <h4>4. Safety Backups &amp; Multi-Device Cloud Sync</h4>
+    <ul>
+      <li><strong>Weekly PC Backup (10 sec):</strong> Click <strong>💾 Backup</strong> in the top bar to save a <code>.json</code> file in your Downloads/Google Drive. You can restore it anytime under <strong>Accounting &amp; Setup → Restore Backup</strong>.</li>
+      <li><strong>Phone + Laptop Sync (₹0/mo, 5 mins):</strong> Follow <code>SETUP_GUIDE_FINANCE_ERP.md</code> under <code>hugsandgigglesahmd@gmail.com</code>:
+        <ol style="margin-top:3px;">
+          <li>Create Google Sheet <code>H&amp;G Admissions &amp; Finance 2027-28</code>.</li>
+          <li>Paste <code>Finance_Google_Apps_Script.gs</code>, set <code>FOUNDER_PIN</code>, run <code>setupAllSheets</code>.</li>
+          <li>Deploy as Web App → paste the URL in <strong>Settings → Save &amp; Sync</strong>.</li>
+          <li>Run <code>Upload_to_GitHub.bat</code> to open the app on your mobile browser!</li>
+        </ol>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="rule-callout avoid-break">
+  <strong>Quick Checklist for Monthly Closing (5 Minutes Every Month-End):</strong><br>
+  1. Check <strong>Vendor Advance Tracker</strong> → settle or update any finished vendor work. &nbsp;•&nbsp;
+  2. Check <strong>Student Fees → Pending Dues Only</strong> → send 1-tap WhatsApp reminders. &nbsp;•&nbsp;
+  3. Match <strong>Cash in Drawer</strong> &amp; <strong>School Bank / UPI</strong> balances on <strong>Accounting &amp; Setup</strong> against your real cash box and bank statement. &nbsp;•&nbsp;
+  4. Click <strong>💾 Backup</strong> (and <strong>🔄 Sync</strong> if using Google Sheets).
+</div>
+
+<div class="footer-bar">
+  <span><strong>Hugs and Giggles</strong> — Pre-Primary School &amp; Day Care Facility • Play • Learn • Explore • Grow</span>
+  <span>Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210 &nbsp;|&nbsp; +91 85117 41151</span>
+</div>
+
+</body>
+</html>

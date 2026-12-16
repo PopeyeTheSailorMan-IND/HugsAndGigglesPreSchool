@@ -2,7 +2,7 @@
  * Hugs and Giggles® — Staff Inquiry Desk & Admissions Google Apps Script
  * ----------------------------------------------------------------------
  * School: Hugs and Giggles® Pre-Primary School & Day Care Facility
- * Address: Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
+ * Address: Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
  * Phone / WhatsApp: +91 85117 41151 | Email: hugsandgigglesahmd@gmail.com
  *
  * SETUP (5 Minutes under hugsandgigglesahmd@gmail.com):
@@ -374,7 +374,7 @@ function handleAskAI_(body) {
     'You are the warm, helpful 24/7 AI Admission Counselor for "Hugs and Giggles® Pre-Primary School & Day Care Facility".',
     'ONLY state verified facts below. Never invent facilities, discounts, or policies not listed.',
     '- Motto: Play • Learn • Explore • Grow',
-    '- Campus Address: Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210',
+    '- Campus Address: Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210',
     '- Phone / WhatsApp: +91 85117 41151 | Official Email: hugsandgigglesahmd@gmail.com',
     '- School Timings: 8:30 AM – 12:30 PM | Day Care Timings: 8:30 AM – 6:30 PM',
     '- NEP 2020 / Gujarat Cut-off (AY 2027–28): 1st June, 2027:',
@@ -508,7 +508,7 @@ function ensureChecklistSheet_(ss) {
       ['Phase 1', 'Deploy Google Sheet + Staff Inquiry Desk (PIN Protected)', 'You + Antigravity', 'In Progress'],
       ['Phase 1', 'Host Staff Inquiry Desk on GitHub Pages for Anywhere Access', 'You + Antigravity', 'Pending'],
       ['Phase 1', 'Regenerate Launch Posters & Gate Standee with Hall 2, 2nd Floor', 'Antigravity', 'Pending'],
-      ['Phase 1', 'Google Business Profile Pin at Parthiv Prime, Opp. Kasindra Gate', 'You', 'Pending'],
+      ['Phase 1', 'Google Business Profile Pin at Parthvi Prime, Opp. Kasindra Gate', 'You', 'Pending'],
       ['Phase 1', 'WhatsApp Business Greeting, Away Message & 5 Quick Replies (+91 85117 41151)', 'You', 'Pending'],
       ['Phase 1', 'Teacher CV Screening & Hire ECCEd/NTT Lead Teacher', 'You + Antigravity', 'In Progress'],
       ['Phase 1', 'Place 2×5 ft Gate Standee & Distribute Kasindra Newspaper/Clinic Flyers', 'You', 'Pending'],

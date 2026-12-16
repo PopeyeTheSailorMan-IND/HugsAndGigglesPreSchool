@@ -11,7 +11,7 @@ This guide stores all official details for **Hugs and Giggles® Pre-Primary Scho
 - **Programs:** Playgroup • Nursery • Junior KG • Senior KG • Day Care
 - **School Timings:** 8:30 AM – 12:30 PM (Morning)
 - **Day Care Timings:** 8:30 AM – 6:30 PM
-- **Address:** Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
+- **Address:** Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
 - **Phone / WhatsApp:** +91 85117 41151 (`8511741151`)
 - **Official School Email:** `hugsandgigglesahmd@gmail.com`
 - **WhatsApp Direct Link (for QR codes & buttons):**
@@ -53,4 +53,13 @@ This guide stores all official details for **Hugs and Giggles® Pre-Primary Scho
 
 ## 5. Manager Notes
 - **Non-Coder Friendly Workflow:** Always keep admin panels, enquiry forms, and tools zero-code (Google Sheets + WhatsApp + simple visual UI).
-- **Mandatory Footer Elements on Posters:** Contact/WhatsApp `+91 85117 41151`, Address (`Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, 382210`), and WhatsApp QR code whenever space permits.
+- **Mandatory Footer Elements on Posters:** Contact/WhatsApp `+91 85117 41151`, Address (`Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, 382210`), and WhatsApp QR code whenever space permits.
+
+---
+
+## 6. Social Media Post Design Standard (Pure Social Style — Locked 16 Dec 2026)
+- **NEVER create "letterpad / pamphlet" style social posts:** Avoid white outer page borders, boxed top letterhead strips, stacked 2-column checklist cards, or heavy full-width navy corporate footer blocks on Instagram/Facebook/WhatsApp Status creatives.
+- **Pure Modern Social-Media Format:** Always use full-bleed edge-to-edge backgrounds, a strong 60%+ visual hero, giant scroll-stopping display typography, playful angled sticker tags, and a slim, compact floating social contact pill with `+91 85117 41151`, address, and a compact scannable WhatsApp QR.
+- **Official Font Family (`Inter` Mandatory):** Always use **`Inter`** across all designs (`Inter` 400–900).
+- **Standard Mascots & `ADMISSION OPEN` Priority:** When using child mascots, always use our standard Boy & Girl from `Main Poster.png` (`orig_boy_clean.png` & `orig_girl_clean.png`), and highlight **`ADMISSION OPEN`** with larger display typography on admission posts.
+- **Temporary Trademark Note (16 Dec 2026):** Omit `®` on new creatives until trademark registration is completed.

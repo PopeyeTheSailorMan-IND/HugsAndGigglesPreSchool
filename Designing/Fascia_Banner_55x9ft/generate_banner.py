@@ -447,7 +447,7 @@ def build_svg() -> str:
     <path d="M0,-25 C-14,-25 -23,-15 -23,-2 C-23,14 0,29 0,29 C0,29 23,14 23,-2 C23,-15 14,-25 0,-25 Z" fill="#0D2B6B"/>
     <circle cx="0" cy="-3" r="8.5" fill="#FACC15"/>
     <text x="72" y="-10" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="800" font-size="62" fill="#FACC15" letter-spacing="-0.5">
-      Hall 2, 2nd Floor, Parthiv Prime,
+      Hall 2, 2nd Floor, Parthvi Prime,
     </text>
     <text x="72" y="48" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="56" fill="#FFFFFF" letter-spacing="-0.5">
       Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210

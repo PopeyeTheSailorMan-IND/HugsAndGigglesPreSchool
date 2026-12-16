@@ -1,0 +1,2965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugs and Giggles — Finance, Accounting, Fees &amp; Admissions Software (AY 2027–28)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2B6B;
+    --navy-dark: #071940;
+    --navy-rail: #0A2257;
+    --navy-soft: #EEF4FF;
+    --orange: #F97316;
+    --orange-soft: #FFF7ED;
+    --yellow: #FACC15;
+    --yellow-soft: #FEFCE8;
+    --green: #16A34A;
+    --green-soft: #DCFCE7;
+    --sky: #0EA5E9;
+    --sky-soft: #E0F2FE;
+    --purple: #7C3AED;
+    --purple-soft: #F3E8FF;
+    --danger: #DC2626;
+    --danger-soft: #FEE2E2;
+    --bg: #F3F6FA;
+    --surface: #FFFFFF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --sidebar-w: 256px;
+    --topbar-h: 60px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.42;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font-family: inherit; }
+
+  /* ================= PIN LOCK OVERLAY ================= */
+  .pin-overlay {
+    position: fixed; inset: 0; z-index: 3000;
+    background: radial-gradient(circle at 20% 20%, #163E96 0%, var(--navy-dark) 75%);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .pin-overlay.hidden { display: none; }
+  .pin-card {
+    background: #fff; border-radius: 18px; width: 100%; max-width: 410px;
+    padding: 30px 26px; text-align: center;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.42);
+    border-top: 5px solid var(--orange);
+  }
+  .pin-card img { height: 50px; width: auto; margin-bottom: 10px; }
+  .pin-card h2 { font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -0.3px; }
+  .pin-card p { font-size: 12.5px; color: var(--muted); margin: 4px 0 18px; }
+  .pin-input {
+    width: 100%; padding: 12px 14px; font-size: 21px; font-weight: 800;
+    letter-spacing: 7px; text-align: center; border: 1.5px solid var(--border-strong);
+    border-radius: 10px; margin-bottom: 10px; outline: none; background: #F8FAFC;
+  }
+  .pin-input:focus { border-color: var(--navy); background: #fff; box-shadow: 0 0 0 3px rgba(13,43,107,0.12); }
+  .pin-err { color: var(--danger); font-size: 12px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+
+  /* ================= SAAS APP SHELL ================= */
+  .app-shell {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* LEFT SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-rail) 100%);
+    color: #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    z-index: 200;
+    transition: transform 0.2s ease;
+  }
+  .sb-brand {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sb-logo {
+    background: #fff; border-radius: 9px; padding: 4px 8px;
+    display: flex; align-items: center; justify-content: center; min-height: 38px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+  }
+  .sb-logo img { height: 30px; width: auto; display: block; }
+  .sb-title { min-width: 0; }
+  .sb-title strong { display: block; font-size: 13.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-title span { display: inline-block; font-size: 10.5px; font-weight: 700; color: var(--yellow); letter-spacing: 0.2px; }
+
+  .sb-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px;
+  }
+  .sb-group-label {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px;
+    color: #93C5FD; opacity: 0.72; padding: 10px 10px 5px;
+  }
+  .nav-item {
+    width: 100%; border: none; background: transparent; color: #CBD5E1;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 11px; border-radius: 9px; font-size: 12.8px; font-weight: 600;
+    cursor: pointer; text-align: left; margin-bottom: 2px;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.09); color: #fff; }
+  .nav-item.active {
+    background: linear-gradient(90deg, var(--orange) 0%, #EA580C 100%);
+    color: #fff; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(249,115,22,0.32);
+  }
+  .nav-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .nav-ico { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.9; }
+  .nav-badge {
+    font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); color: #fff;
+  }
+  .nav-item.active .nav-badge { background: rgba(0,0,0,0.22); }
+
+  .sb-footer {
+    padding: 12px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.18);
+  }
+  .sync-chip {
+    width: 100%; border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.07); color: #fff;
+    border-radius: 9px; padding: 7px 10px; font-size: 11.5px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    margin-bottom: 9px;
+  }
+  .sync-chip.online { border-color: rgba(74,222,128,0.5); background: rgba(22,163,74,0.22); color: #DCFCE7; }
+  .sync-chip.offline { border-color: rgba(253,186,116,0.45); background: rgba(249,115,22,0.16); color: #FFEDD5; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+
+  .sb-user {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .sb-avatar {
+    width: 32px; height: 32px; border-radius: 9px; background: var(--yellow); color: var(--navy-dark);
+    font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sb-user-meta { flex: 1; min-width: 0; }
+  .sb-user-meta strong { display: block; font-size: 12px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-user-meta span { display: block; font-size: 10.5px; color: #93C5FD; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-lock-btn {
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+    color: #fff; border-radius: 8px; padding: 6px 8px; font-size: 12px; cursor: pointer;
+  }
+  .sb-lock-btn:hover { background: rgba(255,255,255,0.18); }
+
+  /* RIGHT WORKSPACE */
+  .workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* TOP COMMAND BAR */
+  .cmd-bar {
+    height: var(--topbar-h);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cmd-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .burger-btn {
+    display: none; border: 1px solid var(--border); background: #fff;
+    border-radius: 8px; padding: 6px 9px; font-size: 16px; cursor: pointer; color: var(--navy);
+  }
+  .page-crumb { min-width: 0; }
+  .page-crumb h1 { font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .page-crumb span { font-size: 11px; color: var(--muted); font-weight: 600; display: block; }
+
+  .global-search-wrap {
+    position: relative; flex: 1; max-width: 360px;
+  }
+  .global-search {
+    width: 100%; padding: 7px 54px 7px 32px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: #F8FAFC; font-size: 12.5px; outline: none;
+  }
+  .global-search:focus { border-color: var(--navy); background: #fff; box-shadow: 0 0 0 3px rgba(13,43,107,0.08); }
+  .gs-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--muted); pointer-events: none; }
+  .gs-kbd {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    font-size: 10px; font-weight: 700; color: var(--muted); background: #E2E8F0;
+    padding: 1px 6px; border-radius: 5px; pointer-events: none;
+  }
+  .gs-dropdown {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+    background: #fff; border: 1px solid var(--border-strong); border-radius: 11px;
+    box-shadow: 0 14px 36px rgba(15,23,42,0.16); max-height: 320px; overflow-y: auto;
+    z-index: 400; display: none;
+  }
+  .gs-dropdown.open { display: block; }
+  .gs-item {
+    padding: 9px 12px; border-bottom: 1px solid #F1F5F9; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px;
+  }
+  .gs-item:hover { background: var(--navy-soft); }
+
+  .cmd-actions { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
+
+  /* SCROLLABLE WORKSPACE BODY */
+  .work-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 38px;
+  }
+  .panel { display: none; animation: fadeIn 0.14s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* MOBILE SIDEBAR */
+  .sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 190; }
+  @media (max-width: 960px) {
+    .burger-btn { display: inline-flex; }
+    .global-search-wrap { display: none; }
+    .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .sb-backdrop.open { display: block; }
+    .cmd-actions .hide-sm { display: none; }
+  }
+
+  /* ================= SOFTWARE CARDS, KPI & GRIDS ================= */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; box-shadow: 0 1px 4px rgba(15,23,42,0.03); margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .card-head h2 { font-size: 14.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.1px; }
+  .card-head small { color: var(--muted); font-weight: 500; font-size: 12px; display: block; margin-top: 2px; }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+  .kpi-card {
+    background: var(--surface); border-radius: 12px; padding: 14px 16px;
+    border: 1px solid var(--border); border-top: 3px solid var(--navy);
+    cursor: pointer; transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.07); }
+  .kpi-card.green { border-top-color: var(--green); }
+  .kpi-card.sky { border-top-color: var(--sky); }
+  .kpi-card.orange { border-top-color: var(--orange); }
+  .kpi-card.purple { border-top-color: var(--purple); }
+  .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+  .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.45px; }
+  .kpi-arrow { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: var(--navy); margin: 5px 0 3px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 900px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 11.5px; font-weight: 700; color: var(--navy); }
+  .req { color: var(--orange); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 8px 10px; border: 1.5px solid var(--border-strong);
+    border-radius: 8px; font-size: 12.8px; color: var(--text); background: #fff; outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--navy); box-shadow: 0 0 0 3px rgba(13,43,107,0.09);
+  }
+  .hint { font-size: 11px; color: var(--muted); }
+
+  /* ================= BUTTONS & BADGES ================= */
+  .btn {
+    border: none; cursor: pointer; font-weight: 700; font-size: 12px;
+    padding: 8px 13px; border-radius: 8px; display: inline-flex; align-items: center;
+    gap: 5px; transition: all 0.1s ease; text-decoration: none; white-space: nowrap;
+  }
+  .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+  .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 6px; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-sky { background: var(--sky); color: #fff; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-light { background: #F1F5F9; color: var(--text); border: 1px solid var(--border-strong); }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #FCA5A5; }
+  .btn-wa { background: #16A34A; color: #fff; }
+
+  .badge {
+    display: inline-block; padding: 2.5px 8px; border-radius: 999px;
+    font-size: 10.8px; font-weight: 700; white-space: nowrap;
+  }
+  .b-navy { background: var(--navy-soft); color: var(--navy); }
+  .b-green { background: var(--green-soft); color: #166534; }
+  .b-orange { background: var(--orange-soft); color: #9A3412; }
+  .b-yellow { background: #FEF9C3; color: #854D0E; }
+  .b-sky { background: var(--sky-soft); color: #075985; }
+  .b-purple { background: var(--purple-soft); color: #5B21B6; }
+  .b-red { background: var(--danger-soft); color: var(--danger); }
+  .b-muted { background: #F1F5F9; color: #475569; }
+
+  /* ================= TABLES ================= */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; max-height: 480px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    position: sticky; top: 0; z-index: 2;
+    background: #F8FAFC; color: var(--navy); font-weight: 800; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.3px;
+    text-align: left; padding: 9px 11px; border-bottom: 1.5px solid var(--border-strong); white-space: nowrap;
+  }
+  td { padding: 9px 11px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+  tbody tr:nth-child(even) td { background: #FAFBFD; }
+  tbody tr:hover td { background: #EEF4FF; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .click-link { color: var(--navy); font-weight: 800; cursor: pointer; text-decoration: none; border-bottom: 1px dashed #93C5FD; }
+  .click-link:hover { color: var(--orange); border-bottom-color: var(--orange); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .toolbar-left, .toolbar-right { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .search-inp { padding: 7px 11px; border: 1.5px solid var(--border-strong); border-radius: 8px; font-size: 12.5px; min-width: 210px; outline: none; }
+  .search-inp:focus { border-color: var(--navy); }
+  .filter-sel { padding: 7px 10px; border: 1.5px solid var(--border-strong); border-radius: 8px; font-size: 12px; font-weight: 600; background: #fff; }
+
+  /* ================= SUB-TABS & WIDGETS ================= */
+  .seg-tabs {
+    display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 9px;
+    border: 1px solid var(--border); gap: 3px;
+  }
+  .seg-btn {
+    border: none; background: transparent; padding: 6px 12px; border-radius: 7px;
+    font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
+  }
+  .seg-btn.active { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+  .attn-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: #FAFBFD; margin-bottom: 8px; cursor: pointer; font-size: 12.5px;
+  }
+  .attn-item:hover { background: var(--navy-soft); border-color: #93C5FD; }
+
+  .prog-track { height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .prog-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 0.25s ease; }
+
+  .bar-row { margin-bottom: 9px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .bar-track { height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--orange); }
+  .bar-fill.sky { background: var(--sky); }
+
+  .info-box {
+    background: var(--yellow-soft); border: 1px solid #FDE047;
+    border-left: 4px solid var(--orange); border-radius: 9px;
+    padding: 10px 13px; font-size: 12px; margin-bottom: 12px;
+  }
+  .calc-box { background: var(--navy-soft); border: 1px solid #BFDBFE; border-radius: 9px; padding: 11px 13px; margin: 10px 0; }
+  .calc-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 2px 0; }
+  .calc-row.total { border-top: 1.5px solid var(--navy); margin-top: 5px; padding-top: 6px; font-size: 15px; font-weight: 900; color: var(--navy); }
+
+  /* ================= MODALS & SLIDE DRAWER ================= */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.62);
+    display: none; align-items: center; justify-content: center;
+    padding: 14px; z-index: 1000; overflow-y: auto;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 14px; width: 100%; max-width: 780px;
+    max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    border-top: 4px solid var(--navy);
+  }
+  .modal-head {
+    padding: 13px 18px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; background: #fff; z-index: 3;
+  }
+  .modal-head h3 { font-size: 15px; font-weight: 800; color: var(--navy); }
+  .modal-close { border: none; background: #F1F5F9; width: 28px; height: 28px; border-radius: 7px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .modal-body { padding: 16px 18px; }
+
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 3500;
+    background: var(--navy-dark); color: #fff; padding: 10px 15px; border-radius: 9px;
+    font-size: 12.5px; font-weight: 700; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    border-left: 4px solid var(--yellow); display: none;
+  }
+  .toast.show { display: block; }
+
+  /* ================= PRINT AREA ================= */
+  .print-only { display: none; }
+  @media print {
+    .app-shell, .pin-overlay, .modal-backdrop, .toast { display: none !important; }
+    .print-only { display: block !important; }
+    body { background: #fff !important; height: auto !important; overflow: visible !important; }
+  }
+  .receipt-sheet {
+    max-width: 760px; margin: 0 auto; border: 2px solid var(--navy);
+    border-radius: 10px; padding: 18px 22px; background: #fff;
+  }
+  .receipt-top {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 3px solid var(--orange); padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .receipt-top img { height: 46px; width: auto; }
+  .receipt-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+  .receipt-table th, .receipt-table td { border: 1px solid #CBD5E1; padding: 7px 10px; }
+  .receipt-table th { background: #EEF4FF; color: var(--navy); width: 26%; text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PIN LOCK OVERLAY ==================== -->
+<div id="pinOverlay" class="pin-overlay">
+  <div class="pin-card">
+    <img src="../Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png" alt="Hugs and Giggles" onerror="this.style.display='none';">
+    <h2>Hugs and Giggles</h2>
+    <p>Finance, Accounting, Fees &amp; Admissions Software<br><strong>Founder Control Tower • AY 2027–28</strong></p>
+    <input id="pinEntryInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••"
+           onkeydown="if(event.key==='Enter') unlockApp()">
+    <div id="pinErr" class="pin-err"></div>
+    <button class="btn btn-navy" style="width:100%; justify-content:center; padding:11px; font-size:13.5px;" onclick="unlockApp()">🔓 Unlock Workspace</button>
+    <div style="margin-top:10px; font-size:11.5px; color:#64748B;">Default Founder PIN: <strong>2027</strong> (change anytime in Settings)</div>
+  </div>
+</div>
+
+<!-- ==================== DESKTOP SAAS APP SHELL ==================== -->
+<div class="app-shell">
+  <div id="sbBackdrop" class="sb-backdrop" onclick="toggleSidebar(false)"></div>
+
+  <!-- LEFT NAVIGATION RAIL -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo">
+        <img src="../Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png" alt="H&G"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none; font-weight:900; color:#0D2B6B; font-size:13px;">H&amp;G</span>
+      </div>
+      <div class="sb-title">
+        <strong>Hugs &amp; Giggles</strong>
+        <span>FINANCE &amp; ERP • 2027–28</span>
+      </div>
+    </div>
+
+    <div class="sb-nav">
+      <div class="sb-group-label">Overview</div>
+      <button class="nav-item active" id="nav_tabOverview" onclick="openTab('tabOverview')">
+        <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</span>
+      </button>
+
+      <div class="sb-group-label">Admissions &amp; Fees</div>
+      <button class="nav-item" id="nav_tabAdmissions" onclick="openTab('tabAdmissions')">
+        <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Admissions</span>
+        <span class="nav-badge" id="cntInq">0</span>
+      </button>
+      <button class="nav-item" id="nav_tabFees" onclick="openTab('tabFees')">
+        <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Student Fees</span>
+        <span class="nav-badge" id="cntStu">0</span>
+      </button>
+      <button class="nav-item" id="nav_tabReceipts" onclick="openTab('tabReceipts')">
+        <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Fee Receipts</span>
+        <span class="nav-badge" id="cntRcp">0</span>
+      </button>
+
+      <div class="sb-group-label">Expenses &amp; Accounts</div>
+      <button class="nav-item" id="nav_tabExpenses" onclick="openTab('tabExpenses')">
+        <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Expenses &amp; Advances</span>
+        <span class="nav-badge" id="cntExp">0</span>
+      </button>
+      <button class="nav-item" id="nav_tabSalCap" onclick="openTab('tabSalCap')">
+        <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Salaries &amp; Capital</span>
+      </button>
+      <button class="nav-item" id="nav_tabAccounting" onclick="openTab('tabAccounting')">
+        <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Accounting &amp; Setup</span>
+      </button>
+
+      <div class="sb-group-label">Help &amp; Training</div>
+      <a class="nav-item" href="Hugs_and_Giggles_Software_User_Manual.pdf" target="_blank" style="text-decoration:none;">
+        <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>User Manual (PDF)</span>
+        <span class="nav-badge">↗</span>
+      </a>
+    </div>
+
+    <div class="sb-footer">
+      <button id="syncStatusPill" class="sync-chip offline" onclick="syncWithCloud(true)" title="Click to sync with Google Sheet">
+        <span style="display:flex; align-items:center; gap:6px;"><span class="dot"></span><span id="syncStatusText">Local PC Mode</span></span>
+        <span>🔄</span>
+      </button>
+      <div class="sb-user">
+        <div class="sb-avatar">HL</div>
+        <div class="sb-user-meta">
+          <strong id="sbUserName">Harsha Lakhani</strong>
+          <span id="sbEntityMeta">Proprietorship • No GST</span>
+        </div>
+        <button class="sb-lock-btn" onclick="lockApp()" title="Lock Software">🔒</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT WORKSPACE -->
+  <div class="workspace">
+    <!-- TOP COMMAND BAR -->
+    <header class="cmd-bar">
+      <div class="cmd-left">
+        <button class="burger-btn" onclick="toggleSidebar(true)">☰</button>
+        <div class="page-crumb">
+          <h1 id="pageTitle">Executive Dashboard</h1>
+          <span id="pageSub">Cash, Bank, Fees, Pre-Launch Setup &amp; Accounting Overview</span>
+        </div>
+      </div>
+
+      <div class="global-search-wrap">
+        <span class="gs-ico">🔍</span>
+        <input id="globalSearchInput" class="global-search" placeholder="Quick find student, receipt, vendor, expense..." oninput="runGlobalSearch()" onfocus="runGlobalSearch()">
+        <span class="gs-kbd">Ctrl+K</span>
+        <div id="globalSearchDrop" class="gs-dropdown"></div>
+      </div>
+
+      <div class="cmd-actions">
+        <button class="btn btn-green btn-sm" onclick="openCollectFeeModal()">+ Fee</button>
+        <button class="btn btn-orange btn-sm" onclick="openExpenseModal()">+ Expense</button>
+        <button class="btn btn-navy btn-sm hide-sm" onclick="openInquiryModal()">+ Inquiry</button>
+        <button class="btn btn-light btn-sm hide-sm" onclick="downloadJsonBackup()" title="Download full JSON backup">💾 Backup</button>
+        <button class="btn btn-green btn-sm hide-sm" onclick="exportCompleteExcel()" title="Download 1 single Excel (.xlsx) workbook with all 9 sheets">📥 Complete Accounts (.xlsx)</button>
+        <a class="btn btn-light btn-sm" href="Hugs_and_Giggles_Software_User_Manual.pdf" target="_blank" title="Open Full PDF User Manual">📘 Manual</a>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE WORK BODY -->
+    <div class="work-body">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tabOverview" class="panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card green" onclick="openTab('tabAccounting')" title="Click to view Cash & Bank Reconciliation">
+            <div class="kpi-top"><span class="kpi-label">💵 Cash in Drawer</span><span class="kpi-arrow">View ↗</span></div>
+            <div class="kpi-val" id="kpiCash">₹0</div>
+            <div class="kpi-sub" id="kpiCashSub">In ₹0 • Out ₹0</div>
+          </div>
+          <div class="kpi-card sky" onclick="openTab('tabAccounting')" title="Click to view Bank & UPI Reconciliation">
+            <div class="kpi-top"><span class="kpi-label">🏦 School Bank / UPI</span><span class="kpi-arrow">View ↗</span></div>
+            <div class="kpi-val" id="kpiBank">₹0</div>
+            <div class="kpi-sub" id="kpiBankSub">In ₹0 • Out ₹0</div>
+          </div>
+          <div class="kpi-card" onclick="jumpToPendingFees()" title="Click to filter students with pending fees">
+            <div class="kpi-top"><span class="kpi-label">🎓 Fees Collected / Due</span><span class="kpi-arrow">Filter Dues ↗</span></div>
+            <div class="kpi-val" id="kpiFees">₹0</div>
+            <div class="kpi-sub" id="kpiFeesSub">Pending ₹0 across 0 students</div>
+          </div>
+          <div class="kpi-card orange" onclick="jumpToVendorAdvances()" title="Click to open Vendor Advances & Expenses">
+            <div class="kpi-top"><span class="kpi-label">🏗️ Spend &amp; Advances</span><span class="kpi-arrow">Details ↗</span></div>
+            <div class="kpi-val" id="kpiSpend">₹0</div>
+            <div class="kpi-sub" id="kpiSpendSub">Setup ₹0 • Ops ₹0 • Sal ₹0</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- INTERACTIVE SVG CASHFLOW CHART -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Monthly Income vs. Expenses &amp; Salaries</h2>
+                <small>Hover bars to inspect monthly cashflow • Auto-updates with every entry</small>
+              </div>
+            </div>
+            <div id="ovChartBox" style="min-height:190px;"></div>
+          </div>
+
+          <!-- ACTIONABLE ALERTS / ATTENTION NEEDED -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Needs Attention &amp; Quick Shortcuts</h2>
+                <small>Click any item below to jump straight to that record</small>
+              </div>
+            </div>
+            <div id="ovAttentionBox"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Top Expense Categories</h2><small>Pre-Launch Setup, Monthly Ops &amp; Staff Salaries</small></div>
+            </div>
+            <div id="ovExpenseBars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Owner / Partner Standing</h2><small id="ovEntityDesc">Proprietorship (Partnership-Ready)</small></div>
+              <button class="btn btn-sm btn-purple" onclick="openTab('tabSalCap')">Manage Capital</button>
+            </div>
+            <div id="ovPartnerStanding"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>Recent Ledger Activity</h2><small>Latest Fee Receipts, Expenses, Vendor Advances, Salaries &amp; Capital</small></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Module</th><th>Description</th><th>Mode / Account</th><th class="num">Amount</th></tr></thead>
+              <tbody id="ovActivityBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ADMISSIONS ==================== -->
+      <section id="tabAdmissions" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Admissions &amp; Inquiry Pipeline</h2>
+              <small>NEP 2020 Cut-off: 1 June 2027 • Convert any inquiry into a Student Fee Card in 1 click</small>
+            </div>
+            <button class="btn btn-navy" onclick="openInquiryModal()">📝 + Add New Inquiry</button>
+          </div>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="inqSearch" class="search-inp" placeholder="Search child, parent, phone..." oninput="renderAdmissions()">
+              <select id="inqStatusFilter" class="filter-sel" onchange="renderAdmissions()">
+                <option value="">All Statuses</option>
+                <option>New Inquiry</option><option>Follow-Up Needed</option><option>Campus Visit Scheduled</option>
+                <option>Visited Campus</option><option>Admission Confirmed</option><option>Not Interested</option>
+              </select>
+            </div>
+            <div class="toolbar-right" id="inqSummaryPills"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Inq No.</th><th>Date</th><th>Child &amp; Program</th><th>Parents &amp; Phone</th><th>Early-Bird / Source</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="inqTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: STUDENT FEES ==================== -->
+      <section id="tabFees" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Student Fee Cards &amp; Instalments</h2>
+              <small>Click any student's name to open their complete Fee Ledger, Instalment Progress &amp; Receipt History</small>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button class="btn btn-navy" onclick="openStudentModal()">🎓 + Enroll Student (Custom Discount)</button>
+              <button class="btn btn-green" onclick="openCollectFeeModal()">💳 + Collect Fee</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="stuSearch" class="search-inp" placeholder="Search student, parent, phone..." oninput="renderFees()">
+              <select id="stuFilter" class="filter-sel" onchange="renderFees()">
+                <option value="all">All Students</option>
+                <option value="pending">Pending Dues Only</option>
+                <option value="paid">Fully Paid</option>
+              </select>
+            </div>
+            <div class="toolbar-right" id="feeTotalsBar"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID &amp; Date</th><th>Student &amp; Program</th><th class="num">Gross Fee</th>
+                  <th class="num">Discounts</th><th class="num">Net Payable</th><th class="num">Paid &amp; Progress</th>
+                  <th class="num">Balance Due</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="stuTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: FEE RECEIPTS ==================== -->
+      <section id="tabReceipts" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Fee Receipts Register (Auto-Numbered)</h2>
+              <small>Print branded PDF receipts or send 1-tap WhatsApp confirmation to parents</small>
+            </div>
+            <button class="btn btn-green" onclick="openCollectFeeModal()">💳 + Collect Fee &amp; Issue Receipt</button>
+          </div>
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="rcpSearch" class="search-inp" placeholder="Search receipt no., child, ref..." oninput="renderReceipts()">
+              <select id="rcpModeFilter" class="filter-sel" onchange="renderReceipts()">
+                <option value="">All Payment Modes</option>
+                <option>UPI</option><option>School Bank Transfer</option><option>Cash Box</option><option>Cheque</option>
+              </select>
+            </div>
+            <div class="toolbar-right" id="rcpTotalsBar"></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Receipt No.</th><th>Date</th><th>Student &amp; Program</th><th>Payment For</th><th>Mode &amp; Ref</th><th class="num">Amount</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="rcpTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: EXPENSES & VENDOR ADVANCES ==================== -->
+      <section id="tabExpenses" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Expenses, Vendor Quotations &amp; Advances</h2>
+              <small>Compare Vendor Quotations vs. Actual Paid Savings, Track Advances &amp; Log Bills</small>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <div class="seg-tabs">
+                <button class="seg-btn active" id="segExpAll" onclick="switchExpenseView('all')">🧾 All Bills</button>
+                <button class="seg-btn" id="segExpQuotes" onclick="switchExpenseView('quotes')">📋 Vendor Quotations</button>
+                <button class="seg-btn" id="segExpVendor" onclick="switchExpenseView('vendors')">🏗️ Vendor Advances</button>
+              </div>
+              <button class="btn btn-navy btn-sm" onclick="openQuotationModal()">📋 + Add Quotation</button>
+              <button class="btn btn-orange" onclick="openExpenseModal()">+ Add Expense / Payment</button>
+            </div>
+          </div>
+
+          <div id="expListView">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <input id="expSearch" class="search-inp" placeholder="Search item, vendor, bill no..." oninput="renderExpenses()">
+                <select id="expPhaseFilter" class="filter-sel" onchange="renderExpenses()">
+                  <option value="">All Phases</option><option>Pre-Launch Setup</option><option>Monthly Operations</option>
+                </select>
+                <select id="expStageFilter" class="filter-sel" onchange="renderExpenses()">
+                  <option value="">All Payment Stages</option>
+                  <option value="OPEN">Open Advances / Part Payments</option>
+                  <option value="Advance Paid">Advance Paid Only</option>
+                  <option value="Part Payment">Part Payment</option>
+                  <option value="Final Settlement">Final Settlement</option>
+                  <option value="Full / Final Bill">Full / Final Bill</option>
+                  <option value="Advance Refunded">Advance Refunded</option>
+                </select>
+                <select id="expSourceFilter" class="filter-sel" onchange="renderExpenses()">
+                  <option value="">All Payment Sources</option>
+                  <option>School Bank</option><option>School UPI</option><option>Cash Box</option><option>Founder Personal</option>
+                </select>
+                <select id="expMonthFilter" class="filter-sel" onchange="renderExpenses()"><option value="">All Months</option></select>
+              </div>
+              <div class="toolbar-right" id="expSummaryBar"></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>No. &amp; Date</th><th>Phase &amp; Stage</th><th>Category, Item &amp; Vendor</th><th>Source &amp; Paid By</th><th class="num">Amount</th><th>Reimb.</th><th>Actions</th></tr></thead>
+                <tbody id="expTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="expQuotesView" style="display:none;">
+            <div class="toolbar">
+              <div class="toolbar-left" id="quoteSummaryBadges"></div>
+              <div class="toolbar-right">
+                <select id="quoteStatusFilter" class="filter-sel" onchange="renderQuotations()">
+                  <option value="">All Approved &amp; Completed</option>
+                  <option value="Approved">Approved (Open)</option>
+                  <option value="Completed">Completed (Savings Locked)</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Quote No. &amp; Date</th><th>Vendor &amp; Work Scope</th><th>Status</th><th class="num">Quoted Value</th><th class="num">Actual Paid</th><th class="num">Pending / Discount Saved</th><th>Quick Actions</th></tr></thead>
+                <tbody id="quoteTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="expVendorView" style="display:none;">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <span id="vendorAdvSummaryBadges"></span>
+              </div>
+              <div class="toolbar-right">
+                <select id="vendorLedgerFilter" class="filter-sel" onchange="renderVendorLedger()">
+                  <option value="open">Open Advances Only</option>
+                  <option value="all">All Vendors</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Vendor / Payee</th><th>Category &amp; Last Date</th><th>Status</th><th class="num">Agreed Quote</th><th class="num">Paid (Net)</th><th class="num">Est. Balance</th><th>Quick Actions</th></tr></thead>
+                <tbody id="vendorLedgerBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: SALARIES & CAPITAL ==================== -->
+      <section id="tabSalCap" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Staff Roster &amp; Salary Payouts</h2><small>Save staff once &amp; log monthly payouts</small></div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-light" onclick="openRosterModal()">👥 Roster</button>
+                <button class="btn btn-sm btn-sky" onclick="openSalaryModal()">💸 + Pay Salary</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Month &amp; Date</th><th>Staff &amp; Role</th><th>Source</th><th class="num">Net Paid</th><th>Actions</th></tr></thead>
+                <tbody id="salTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Capital, Loans, Drawings &amp; Partner Ledger</h2><small>Owner Capital, Project Loans &amp; Repayments • Partnership-ready</small></div>
+              <button class="btn btn-sm btn-purple" onclick="openCapitalModal()">🏦 + Capital / Loan</button>
+            </div>
+            <div id="capStandingTable" style="margin-bottom:12px;"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date &amp; ID</th><th>Person / Lender &amp; Type</th><th>Mode</th><th class="num">Amount</th><th>Actions</th></tr></thead>
+                <tbody id="capTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: ACCOUNTING & SETTINGS ==================== -->
+      <section id="tabAccounting" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Accounting Statement, Daybook, Reconciliation &amp; Exports</h2>
+              <small>Filter by Financial Year (Apr–Mar), Month, or Custom Date Range for Reports, Excel (.xlsx) &amp; Complete PDF Pack</small>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+              <select id="accPeriodFilter" class="filter-sel" onchange="onAccPeriodChange()"><option value="all">All Time</option></select>
+              <input type="date" id="accFromDate" class="filter-sel" style="display:none;" onchange="renderAccounting()">
+              <input type="date" id="accToDate" class="filter-sel" style="display:none;" onchange="renderAccounting()">
+              <button class="btn btn-green" onclick="exportCompleteExcel()">📥 Download Complete Accounts (.xlsx)</button>
+              <button class="btn btn-navy" onclick="printCompleteAccountsPack()">🖨️ Complete PDF Accounts Pack</button>
+              <button class="btn btn-light" onclick="printAccountingReport()">🖨️ Summary PDF</button>
+              <button class="btn btn-light" onclick="exportCAPack()">CSV Pack</button>
+            </div>
+          </div>
+          <div id="accountingReportArea"></div>
+          <div style="margin-top:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3 style="font-size:13.5px; color:var(--navy);">📒 Chronological Daybook (Cash &amp; Bank Running Balance)</h3>
+              <span class="hint" id="daybookCountBadge"></span>
+            </div>
+            <div class="table-wrap" style="max-height:340px;">
+              <table>
+                <thead><tr><th>Date</th><th>Voucher</th><th>Module &amp; Particulars</th><th>Account</th><th class="num">Money In</th><th class="num">Money Out</th><th class="num">Cash Bal</th><th class="num">Bank/UPI Bal</th></tr></thead>
+                <tbody id="daybookTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Entity, Partnership &amp; Tax (GST) Settings</h2><small>Switch Proprietorship → Partnership or enable GST anytime</small></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Business Entity Type</label>
+                <select id="setEntityType"><option value="Proprietorship">Proprietorship (Current)</option><option value="Partnership">Partnership (Future / Active)</option></select>
+              </div>
+              <div class="field"><label>Owners / Partners (comma-separated)</label><input id="setPartners" placeholder="Harsha Lakhani"></div>
+              <div class="field"><label>GST Status</label>
+                <select id="setGstEnabled"><option value="false">No GST Right Now (Default)</option><option value="true">GST Enabled (Show GST % fields)</option></select>
+              </div>
+              <div class="field"><label>GSTIN (Optional)</label><input id="setGstin" placeholder="24XXXXXXXXXX1Z5"></div>
+              <div class="field"><label>Software PIN (Default: 2027)</label><input id="setLocalPin" type="password" placeholder="2027"></div>
+              <div class="field"><label>Require PIN on Startup?</label>
+                <select id="setPinRequired"><option value="true">Yes — Protect with PIN</option><option value="false">No — Open Directly</option></select>
+              </div>
+            </div>
+            <div style="margin-top:12px;"><button class="btn btn-navy" onclick="saveEntitySettings()">💾 Save Settings</button></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Google Sheet Cloud Sync &amp; Local Backup</h2><small>₹0/month Google Sheet under hugsandgigglesahmd@gmail.com</small></div>
+            </div>
+            <div class="field" style="margin-bottom:9px;"><label>Google Apps Script Web App URL</label><input id="setScriptUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+            <div class="field" style="margin-bottom:11px;"><label>Google Sheet Sync PIN (matches FOUNDER_PIN)</label><input id="setCloudPin" type="password" placeholder="2027"></div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px;">
+              <button class="btn btn-navy" onclick="saveCloudConfigAndSync()">🔗 Save &amp; Sync with Sheet</button>
+              <button class="btn btn-light" onclick="pullFromCloudOnly()">⬇️ Pull Latest from Sheet</button>
+            </div>
+            <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;">
+            <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+              <button class="btn btn-orange" onclick="downloadJsonBackup()">💾 Download Backup (.json)</button>
+              <label class="btn btn-light" style="cursor:pointer;">📂 Restore Backup (.json)<input type="file" accept=".json" style="display:none;" onchange="restoreJsonBackup(event)"></label>
+              <a class="btn btn-light" href="Hugs_and_Giggles_Software_User_Manual.pdf" target="_blank">📘 User Manual (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /work-body -->
+  </div><!-- /workspace -->
+</div><!-- /app-shell -->
+
+<!-- ==================== PRINTABLE AREA ==================== -->
+<div id="printArea" class="print-only"></div>
+
+<!-- ==================== MODAL: STUDENT LEDGER DETAIL ==================== -->
+<div id="modalStudentDetail" class="modal-backdrop">
+  <div class="modal-box" style="max-width:740px;">
+    <div class="modal-head">
+      <h3 id="sdTitle">Student Fee Ledger</h3>
+      <button class="modal-close" onclick="closeModal('modalStudentDetail')">✕</button>
+    </div>
+    <div class="modal-body" id="sdBody"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: RECEIPT PREVIEW ==================== -->
+<div id="modalReceiptPreview" class="modal-backdrop">
+  <div class="modal-box" style="max-width:780px;">
+    <div class="modal-head">
+      <h3 id="rpTitle">Fee Receipt Preview</h3>
+      <button class="modal-close" onclick="closeModal('modalReceiptPreview')">✕</button>
+    </div>
+    <div class="modal-body" id="rpBody"></div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: INQUIRY ==================== -->
+<div id="modalInquiry" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="inqModalTitle">New Parent Inquiry</h3>
+      <button class="modal-close" onclick="closeModal('modalInquiry')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="inqSyncKey"><input type="hidden" id="inqNo">
+      <div class="grid-3">
+        <div class="field"><label>Inquiry Date</label><input type="date" id="inqDate"></div>
+        <div class="field"><label>Child Name <span class="req">*</span></label><input id="inqChildName" placeholder="Full Name"></div>
+        <div class="field"><label>Child DOB</label><input type="date" id="inqDob" onchange="autoCalcNep()"></div>
+        <div class="field"><label>NEP Eligible Program</label><input id="inqEligible" readonly style="background:#F8FAFC;"></div>
+        <div class="field"><label>Program Opted</label>
+          <select id="inqProgram"><option>Playgroup</option><option>Nursery</option><option>Junior KG</option><option>Senior KG</option><option>Day Care</option><option>Playgroup + Day Care</option><option>Nursery + Day Care</option></select>
+        </div>
+        <div class="field"><label>Lead Status</label>
+          <select id="inqStatus"><option>New Inquiry</option><option>Follow-Up Needed</option><option>Campus Visit Scheduled</option><option>Visited Campus</option><option>Admission Confirmed</option><option>Not Interested</option></select>
+        </div>
+        <div class="field"><label>Father Name</label><input id="inqFather"></div>
+        <div class="field"><label>Mother Name</label><input id="inqMother"></div>
+        <div class="field"><label>Primary / WhatsApp No. <span class="req">*</span></label><input id="inqPhone" placeholder="10-digit mobile"></div>
+        <div class="field"><label>Lead Source</label>
+          <select id="inqSource"><option>Walk-in</option><option>WhatsApp</option><option>Instagram</option><option>Facebook</option><option>Banner / Standee</option><option>Referral</option><option>Google Maps</option></select>
+        </div>
+        <div class="field"><label>Early-Bird ₹2,000 OFF Discussed?</label>
+          <select id="inqEarlyBird"><option>Yes - Interested</option><option>Not Yet</option><option>Not Applicable</option></select>
+        </div>
+        <div class="field"><label>Next Follow-Up Date</label><input type="date" id="inqNextFu"></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field"><label>Address / Area</label><input id="inqAddress" placeholder="Kasindra / Society"></div>
+        <div class="field"><label>Fee Quote / Notes</label><input id="inqNotes" placeholder="Notes, visit slot, transport..."></div>
+      </div>
+      <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-light" onclick="closeModal('modalInquiry')">Cancel</button>
+        <button class="btn btn-navy" onclick="saveInquiryForm()">💾 Save Inquiry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: ENROLL STUDENT ==================== -->
+<div id="modalStudent" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="stuModalTitle">Enroll Student &amp; Set Fee Plan</h3>
+      <button class="modal-close" onclick="closeModal('modalStudent')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="stuSyncKey"><input type="hidden" id="stuId"><input type="hidden" id="stuLinkedInq">
+      <div class="grid-3">
+        <div class="field"><label>Admission Date</label><input type="date" id="stuAdmDate" onchange="recalcStudentFee()"></div>
+        <div class="field"><label>Child Name <span class="req">*</span></label><input id="stuChildName" placeholder="Student Full Name"></div>
+        <div class="field"><label>Program <span class="req">*</span></label>
+          <select id="stuProgram" onchange="onProgramChange()">
+            <option value="Playgroup">Playgroup (₹25,000)</option><option value="Nursery">Nursery (₹27,000)</option>
+            <option value="Junior KG">Junior KG (₹28,000)</option><option value="Senior KG">Senior KG (₹30,000)</option>
+            <option value="Day Care Only">Day Care Only (₹0 base)</option>
+          </select>
+        </div>
+        <div class="field"><label>Father Name</label><input id="stuFather"></div>
+        <div class="field"><label>Mother Name</label><input id="stuMother"></div>
+        <div class="field"><label>Primary / WhatsApp No. <span class="req">*</span></label><input id="stuPhone" placeholder="10-digit mobile"></div>
+      </div>
+      <div class="grid-4" style="margin-top:11px;">
+        <div class="field"><label>Annual Program Fee (₹)</label><input type="number" id="stuBaseFee" value="25000" oninput="recalcStudentFee()"></div>
+        <div class="field"><label>Day Care Add-on (₹)</label><input type="number" id="stuDayCare" value="0" oninput="recalcStudentFee()"></div>
+        <div class="field"><label>Transport / Extra (₹)</label><input type="number" id="stuExtra" value="0" oninput="recalcStudentFee()"></div>
+        <div class="field"><label>Early-Bird Offer</label>
+          <select id="stuEarlyBird" onchange="recalcStudentFee()"><option value="2000">Apply ₹2,000 OFF</option><option value="0">No Early-Bird (₹0)</option></select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:11px;">
+        <div class="field"><label>Custom Discount (₹)</label><input type="number" id="stuCustomDisc" value="0" oninput="recalcStudentFee()"></div>
+        <div class="field"><label>Custom Discount Reason</label><input id="stuCustomReason" placeholder="e.g., Sibling Discount / Founding Batch"></div>
+      </div>
+      <div class="calc-box">
+        <div class="calc-row"><span>Gross Total:</span><strong id="calcGross">₹25,000</strong></div>
+        <div class="calc-row"><span>Less: Early-Bird + Custom Discount:</span><strong id="calcDisc" style="color:var(--green);">- ₹2,000</strong></div>
+        <div class="calc-row total"><span>Net Payable Fee:</span><span id="calcNet">₹23,000</span></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>Instalment 1 (₹)</label><input type="number" id="inst1Amt"></div>
+        <div class="field"><label>Instalment 2 (₹)</label><input type="number" id="inst2Amt"></div>
+        <div class="field"><label>Instalment 3 (₹)</label><input type="number" id="inst3Amt"></div>
+      </div>
+      <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-light" onclick="closeModal('modalStudent')">Cancel</button>
+        <button class="btn btn-navy" onclick="saveStudentForm(false)">💾 Save Student Card</button>
+        <button class="btn btn-green" onclick="saveStudentForm(true)">💳 Save &amp; Collect Fee</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: COLLECT FEE RECEIPT ==================== -->
+<div id="modalReceipt" class="modal-backdrop">
+  <div class="modal-box" style="max-width:600px;">
+    <div class="modal-head">
+      <h3>Collect Fee &amp; Issue Receipt</h3>
+      <button class="modal-close" onclick="closeModal('modalReceipt')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="field" style="grid-column:span 2;"><label>Select Student <span class="req">*</span></label><select id="rcpStudentSel" onchange="onReceiptStudentSelect()"></select></div>
+        <div class="field"><label>Receipt Date</label><input type="date" id="rcpDate"></div>
+        <div class="field"><label>Payment For / Head</label>
+          <select id="rcpHead"><option>Admission + Instalment 1</option><option>Instalment 1</option><option>Instalment 2</option><option>Instalment 3</option><option>Admission Token / Booking</option><option>Day Care Monthly Fee</option><option>Transport / Uniform / Kit</option><option>Full Annual Payment</option></select>
+        </div>
+        <div class="field"><label>Amount Received (₹) <span class="req">*</span></label><input type="number" id="rcpAmount"></div>
+        <div class="field"><label>Payment Mode <span class="req">*</span></label>
+          <select id="rcpMode"><option value="UPI">UPI (School QR / GPay)</option><option value="School Bank Transfer">School Bank Transfer</option><option value="Cash Box">Cash Box (Drawer)</option><option value="Cheque">Cheque</option></select>
+        </div>
+        <div class="field"><label>Txn / UPI / Cheque Ref</label><input id="rcpRef" placeholder="Optional reference"></div>
+        <div class="field" id="rcpGstWrap" style="display:none;"><label>GST % (Optional)</label><input type="number" id="rcpGst" value="0"></div>
+        <div class="field" style="grid-column:span 2;"><label>Remarks</label><input id="rcpRemarks" placeholder="Any notes..."></div>
+      </div>
+      <div id="rcpStudentBalHint" class="info-box" style="margin-top:11px; display:none;"></div>
+      <div style="margin-top:13px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-light" onclick="closeModal('modalReceipt')">Cancel</button>
+        <button class="btn btn-green" onclick="saveReceiptForm()">✅ Save &amp; Issue Receipt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: EXPENSE & VENDOR ADVANCE ==================== -->
+<div id="modalExpense" class="modal-backdrop">
+  <div class="modal-box" style="max-width:700px;">
+    <div class="modal-head">
+      <h3 id="expModalTitle">Log Expense / Vendor Advance</h3>
+      <button class="modal-close" onclick="closeModal('modalExpense')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="expSyncKey"><input type="hidden" id="expNo">
+      <div class="grid-3">
+        <div class="field"><label>Expense Date</label><input type="date" id="expDate"></div>
+        <div class="field"><label>Expense Phase <span class="req">*</span></label>
+          <select id="expPhase" onchange="populateExpenseCategories()"><option value="Pre-Launch Setup">Pre-Launch Setup</option><option value="Monthly Operations">Monthly Operations</option></select>
+        </div>
+        <div class="field"><label>Category <span class="req">*</span></label><select id="expCategory"></select></div>
+      </div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div class="field"><label>Payment Stage</label>
+          <select id="expStage" onchange="onExpenseStageChange()">
+            <option value="Full / Final Bill">Full / Final Bill</option>
+            <option value="Advance Paid">Advance Paid (Pending Work/Bill)</option>
+            <option value="Part Payment">Part Payment</option>
+            <option value="Final Settlement">Final Settlement (Closes Advance)</option>
+            <option value="Advance Refunded">Advance Refunded (Money Received Back)</option>
+          </select>
+        </div>
+        <div class="field"><label>Description / Item <span class="req">*</span></label><input id="expDesc" placeholder="e.g., Carpenter Advance / Banner"></div>
+        <div class="field"><label>Vendor / Payee</label><input id="expVendor" placeholder="Shop / Person name"></div>
+      </div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div class="field"><label>Payment Source <span class="req">*</span></label>
+          <select id="expSource"><option value="School Bank">School Bank</option><option value="School UPI">School UPI</option><option value="Cash Box">Cash Box (Drawer)</option><option value="Founder Personal">Founder Personal (Reimbursable)</option></select>
+        </div>
+        <div class="field"><label>Paid By (Owner/Partner)</label><select id="expPaidBy"></select></div>
+        <div class="field"><label id="expAmountLabel">Amount Paid (₹) <span class="req">*</span></label><input type="number" id="expAmount"></div>
+      </div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div class="field"><label>Link to Quotation (Optional)</label><select id="expLinkedQuote" onchange="onExpQuotePick()"><option value="">-- Not linked to a Quotation --</option></select></div>
+        <div class="field"><label>Total Agreed Quote (₹, Optional)</label><input type="number" id="expQuote" placeholder="e.g., 40000 (for advances)"></div>
+        <div class="field"><label>Bill / Invoice Ref &amp; Notes</label><input id="expBillRef" placeholder="Bill # or Drive note"></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field" id="expGstWrap" style="display:none;"><label>GST Amount Included (₹)</label><input type="number" id="expGst" value="0"></div>
+      </div>
+      <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-light" onclick="closeModal('modalExpense')">Cancel</button>
+        <button class="btn btn-orange" onclick="saveExpenseForm()">💾 Save Entry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: VENDOR QUOTATION ==================== -->
+<div id="modalQuotation" class="modal-backdrop">
+  <div class="modal-box" style="max-width:640px;">
+    <div class="modal-head">
+      <h3 id="qtnModalTitle">Add Approved Vendor Quotation</h3>
+      <button class="modal-close" onclick="closeModal('modalQuotation')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="qtnSyncKey"><input type="hidden" id="qtnNo">
+      <div class="grid-3">
+        <div class="field"><label>Quote Date</label><input type="date" id="qtnDate"></div>
+        <div class="field"><label>Phase <span class="req">*</span></label>
+          <select id="qtnPhase" onchange="populateQuotationCategories()"><option value="Pre-Launch Setup">Pre-Launch Setup</option><option value="Monthly Operations">Monthly Operations</option></select>
+        </div>
+        <div class="field"><label>Category <span class="req">*</span></label><select id="qtnCategory"></select></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field"><label>Vendor Name <span class="req">*</span></label><input id="qtnVendor" placeholder="e.g., Shreeji Carpenter"></div>
+        <div class="field"><label>Vendor Phone</label><input id="qtnPhone" placeholder="10-digit mobile"></div>
+      </div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div class="field" style="grid-column:span 2;"><label>Work / Item Scope <span class="req">*</span></label><input id="qtnScope" placeholder="e.g., Reception desk, shoe racks & classroom cubbies"></div>
+        <div class="field"><label>Quoted Amount (₹) <span class="req">*</span></label><input type="number" id="qtnAmount" placeholder="55000"></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field"><label>Quotation Status</label>
+          <select id="qtnStatus">
+            <option value="Approved">Approved (Open — Work/Payments Ongoing)</option>
+            <option value="Completed">Completed (Final Paid — Lock Discount/Savings)</option>
+          </select>
+        </div>
+        <div class="field"><label>Terms / Delivery Notes</label><input id="qtnNotes" placeholder="e.g., Includes sunmica & installation"></div>
+      </div>
+      <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-light" onclick="closeModal('modalQuotation')">Cancel</button>
+        <button class="btn btn-navy" onclick="saveQuotationForm()">💾 Save Quotation</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: SALARY ==================== -->
+<div id="modalSalary" class="modal-backdrop">
+  <div class="modal-box" style="max-width:600px;">
+    <div class="modal-head"><h3>Record Staff Salary Payout</h3><button class="modal-close" onclick="closeModal('modalSalary')">✕</button></div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="field" style="grid-column:span 2;"><label>Quick-Pick from Staff Roster (Optional)</label><select id="salRosterPick" onchange="applyRosterToSalary()"><option value="">-- Enter manually or select staff --</option></select></div>
+        <div class="field"><label>Salary Month <span class="req">*</span></label><input type="month" id="salMonth"></div>
+        <div class="field"><label>Paid Date</label><input type="date" id="salDate"></div>
+        <div class="field"><label>Staff Name <span class="req">*</span></label><input id="salName" placeholder="Teacher / Staff Name"></div>
+        <div class="field"><label>Role</label><input id="salRole" placeholder="Lead Teacher / Caretaker"></div>
+        <div class="field"><label>Base Salary (₹)</label><input type="number" id="salBase" value="0" oninput="calcNetSalary()"></div>
+        <div class="field"><label>Bonus / Extra (₹)</label><input type="number" id="salBonus" value="0" oninput="calcNetSalary()"></div>
+        <div class="field"><label>Deduction / Advance (₹)</label><input type="number" id="salDed" value="0" oninput="calcNetSalary()"></div>
+        <div class="field"><label>Payment Source</label><select id="salSource"><option>School Bank</option><option>School UPI</option><option>Cash Box</option></select></div>
+      </div>
+      <div class="calc-box"><div class="calc-row total"><span>Net Salary Paid:</span><span id="salNetPreview">₹0</span></div></div>
+      <div class="field"><label>Notes</label><input id="salNotes" placeholder="Leave/attendance notes..."></div>
+      <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-light" onclick="closeModal('modalSalary')">Cancel</button>
+        <button class="btn btn-sky" onclick="saveSalaryForm()">💾 Save Salary Payout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: ROSTER ==================== -->
+<div id="modalRoster" class="modal-backdrop">
+  <div class="modal-box" style="max-width:560px;">
+    <div class="modal-head"><h3>Manage Staff Roster</h3><button class="modal-close" onclick="closeModal('modalRoster')">✕</button></div>
+    <div class="modal-body">
+      <div class="grid-3">
+        <div class="field"><label>Name</label><input id="rosName" placeholder="e.g., Nirali Prajapati"></div>
+        <div class="field"><label>Role</label><input id="rosRole" placeholder="Lead Teacher"></div>
+        <div class="field"><label>Monthly Salary (₹)</label><input type="number" id="rosBase" placeholder="12000"></div>
+      </div>
+      <button class="btn btn-navy btn-sm" style="margin-top:8px;" onclick="addRosterStaff()">+ Add to Roster</button>
+      <div id="rosterListWrap" style="margin-top:14px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CAPITAL & LOANS ==================== -->
+<div id="modalCapital" class="modal-backdrop">
+  <div class="modal-box" style="max-width:580px;">
+    <div class="modal-head"><h3>Add Capital / Project Loan / Drawing</h3><button class="modal-close" onclick="closeModal('modalCapital')">✕</button></div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="field"><label>Date</label><input type="date" id="capDate"></div>
+        <div class="field"><label>Entry Type <span class="req">*</span></label>
+          <select id="capType" onchange="onCapTypeChange()">
+            <option value="Capital Introduced">Capital Introduced (+ Owner Money In)</option>
+            <option value="Loan Received">Project Loan Received (+ Lender Money In)</option>
+            <option value="Loan Repayment">Loan Repayment (- Principal Paid Back)</option>
+            <option value="Reimbursement Paid">Reimbursement Paid (Repay Personal Spend)</option>
+            <option value="Partner Drawing">Founder / Partner Drawing (- Withdrawn)</option>
+            <option value="Security Deposit Paid">Refundable Security Deposit Paid</option>
+          </select>
+        </div>
+        <div class="field"><label id="capPersonLabel">Owner / Partner Name <span class="req">*</span></label>
+          <input id="capPerson" list="capPersonList" placeholder="Select or type lender/person name">
+          <datalist id="capPersonList"></datalist>
+        </div>
+        <div class="field"><label>Payment Mode</label><select id="capMode"><option>School Bank</option><option>School UPI</option><option>Cash Box</option></select></div>
+        <div class="field"><label>Amount (₹) <span class="req">*</span></label><input type="number" id="capAmount"></div>
+        <div class="field"><label>Notes / Interest / Terms</label><input id="capNotes" placeholder="e.g., Interest-free loan from uncle / Bank term loan"></div>
+      </div>
+      <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-light" onclick="closeModal('modalCapital')">Cancel</button>
+        <button class="btn btn-purple" onclick="saveCapitalForm()">💾 Save Entry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'HG_FINANCE_SUITE_V1';
+const PROGRAM_FEES = {
+  'Playgroup': { annual: 25000, inst: [10000, 8000, 7000] },
+  'Nursery': { annual: 27000, inst: [10000, 8000, 9000] },
+  'Junior KG': { annual: 28000, inst: [10000, 8000, 10000] },
+  'Senior KG': { annual: 30000, inst: [10000, 8000, 12000] },
+  'Day Care Only': { annual: 0, inst: [0, 0, 0] }
+};
+const EXPENSE_CATEGORIES = {
+  'Pre-Launch Setup': [
+    'Rent Security Deposit', 'Interior, Carpentry & Painting', 'Signage, Banners & Display Boards',
+    'Furniture & Classroom Setup', 'Montessori Kits, Toys & Play Area', 'Initial Printing (Forms, Flyers, IDs)',
+    'Launch Marketing & Meta Ads', 'CCTV, AC & Electrical Setup', 'Legal, Registration & Misc Setup'
+  ],
+  'Monthly Operations': [
+    'Campus Rent', 'Electricity, Water & Internet', 'Housekeeping & Hygiene Supplies',
+    'Day Care Kitchen & Snacks', 'Craft, Teaching Aids & Stationery', 'Events, Celebrations & Marketing',
+    'Repairs & Maintenance', 'Transport / Fuel', 'Other Operating Expense'
+  ]
+};
+const TAB_META = {
+  tabOverview: ['Executive Dashboard', 'Cash, Bank, Fees, Pre-Launch Setup & Accounting Overview'],
+  tabAdmissions: ['Admissions Pipeline', 'Parent Inquiries, Follow-ups & 1-Click Student Conversion'],
+  tabFees: ['Student Fee Ledger', 'Annual Plans, Early-Bird & Custom Discounts, 3-Instalment Tracking'],
+  tabReceipts: ['Fee Receipts Register', 'Auto-Numbered Receipts, Printing & 1-Tap WhatsApp Confirmations'],
+  tabExpenses: ['Expenses & Vendor Advances', 'Pre-Launch Setup, Monthly Operations, Vendor Balances & Reimbursements'],
+  tabSalCap: ['Staff Salaries & Capital Ledger', 'Monthly Payroll, Proprietorship → Partnership Capital & Drawings'],
+  tabAccounting: ['Accounting, P&L & Settings', 'Income vs Expenses, Cash/Bank Reconciliation, CA Export & Cloud Sync']
+};
+
+let db = loadDb();
+
+function defaultDb() {
+  return {
+    inquiries: [], students: [], receipts: [], expenses: [], quotations: [], salaries: [], capital: [],
+    settings: {
+      entityType: 'Proprietorship', partners: ['Harsha Lakhani'], gstEnabled: false, gstin: '',
+      localPin: '2027', pinRequired: true, scriptUrl: '', cloudPin: '2027', staffRoster: []
+    }
+  };
+}
+
+function loadDb() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultDb();
+    const p = JSON.parse(raw);
+    const d = defaultDb();
+    return {
+      inquiries: Array.isArray(p.inquiries) ? p.inquiries : [],
+      students: Array.isArray(p.students) ? p.students : [],
+      receipts: Array.isArray(p.receipts) ? p.receipts : [],
+      expenses: Array.isArray(p.expenses) ? p.expenses : [],
+      quotations: Array.isArray(p.quotations) ? p.quotations : [],
+      salaries: Array.isArray(p.salaries) ? p.salaries : [],
+      capital: Array.isArray(p.capital) ? p.capital : [],
+      settings: Object.assign({}, d.settings, p.settings || {})
+    };
+  } catch (e) { return defaultDb(); }
+}
+
+function saveDb() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  renderAll();
+}
+
+function initApp() {
+  if (!db.settings.pinRequired) document.getElementById('pinOverlay').classList.add('hidden');
+  loadSettingsInputs();
+  renderAll();
+  updateSyncPill();
+  if (db.settings.scriptUrl) syncWithCloud(false);
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.getElementById('globalSearchInput').focus();
+    }
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      document.getElementById('globalSearchDrop').classList.remove('open');
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.global-search-wrap')) {
+      document.getElementById('globalSearchDrop').classList.remove('open');
+    }
+  });
+}
+
+function unlockApp() {
+  const entered = document.getElementById('pinEntryInput').value.trim();
+  const expected = String(db.settings.localPin || '2027').trim();
+  if (entered === expected) {
+    document.getElementById('pinOverlay').classList.add('hidden');
+    document.getElementById('pinErr').textContent = '';
+    document.getElementById('pinEntryInput').value = '';
+  } else {
+    document.getElementById('pinErr').textContent = 'Incorrect PIN. Please try again.';
+  }
+}
+
+function lockApp() {
+  document.getElementById('pinOverlay').classList.remove('hidden');
+  document.getElementById('pinEntryInput').focus();
+}
+
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('sbBackdrop').classList.toggle('open', open);
+}
+
+function openTab(tabId) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  const navBtn = document.getElementById('nav_' + tabId);
+  if (navBtn) navBtn.classList.add('active');
+  const meta = TAB_META[tabId] || ['Hugs and Giggles', ''];
+  document.getElementById('pageTitle').textContent = meta[0];
+  document.getElementById('pageSub').textContent = meta[1];
+  toggleSidebar(false);
+  if (tabId === 'tabAccounting') renderAccounting();
+}
+
+function jumpToPendingFees() {
+  openTab('tabFees');
+  document.getElementById('stuFilter').value = 'pending';
+  renderFees();
+}
+
+function jumpToVendorAdvances() {
+  openTab('tabExpenses');
+  switchExpenseView('vendors');
+}
+
+function jumpToPendingReimb() {
+  openTab('tabExpenses');
+  switchExpenseView('all');
+  document.getElementById('expSourceFilter').value = 'Founder Personal';
+  renderExpenses();
+}
+
+function switchExpenseView(mode) {
+  document.getElementById('expListView').style.display = mode === 'all' ? 'block' : 'none';
+  document.getElementById('expQuotesView').style.display = mode === 'quotes' ? 'block' : 'none';
+  document.getElementById('expVendorView').style.display = mode === 'vendors' ? 'block' : 'none';
+  document.getElementById('segExpAll').classList.toggle('active', mode === 'all');
+  document.getElementById('segExpQuotes').classList.toggle('active', mode === 'quotes');
+  document.getElementById('segExpVendor').classList.toggle('active', mode === 'vendors');
+  if (mode === 'vendors') renderVendorLedger();
+  if (mode === 'quotes') renderQuotations();
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ==================== HELPERS ==================== */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function num(v) { const n = Number(v); return isNaN(n) ? 0 : n; }
+function inr(v) {
+  const n = Math.round(num(v));
+  return (n < 0 ? '-' : '') + '₹' + Math.abs(n).toLocaleString('en-IN');
+}
+function todayIso() { return new Date().toISOString().slice(0, 10); }
+function thisMonthIso() { return new Date().toISOString().slice(0, 7); }
+function cleanPhone(p) { const d = String(p || '').replace(/\D/g, ''); return d.length >= 10 ? d.slice(-10) : d; }
+function nextSeq(prefix, arr, field) {
+  let max = 0;
+  arr.forEach(item => { const m = String(item[field] || '').match(/(\d+)$/); if (m) max = Math.max(max, parseInt(m[1], 10)); });
+  return prefix + String(max + 1).padStart(3, '0');
+}
+function makeSyncKey(prefix) { return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6); }
+
+/* ==================== GLOBAL QUICK SEARCH ==================== */
+function runGlobalSearch() {
+  const q = (document.getElementById('globalSearchInput').value || '').trim().toLowerCase();
+  const drop = document.getElementById('globalSearchDrop');
+  if (!q) { drop.classList.remove('open'); return; }
+  const hits = [];
+  db.students.forEach(s => {
+    if (`${s.studentId} ${s.childName} ${s.phone}`.toLowerCase().includes(q)) {
+      hits.push({ label: `${s.childName} (${s.program})`, sub: `Student • Due ${inr(s.balance)}`, fn: `openStudentDrawer('${esc(s.studentId)}')` });
+    }
+  });
+  db.receipts.forEach(r => {
+    if (`${r.receiptNo} ${r.childName}`.toLowerCase().includes(q)) {
+      hits.push({ label: `${r.receiptNo} — ${r.childName}`, sub: `Receipt • ${inr(r.amount)} (${r.paymentMode})`, fn: `previewReceiptModal('${esc(r.syncKey)}')` });
+    }
+  });
+  getVendorSummaries().forEach(v => {
+    if (v.vendor.toLowerCase().includes(q)) {
+      hits.push({ label: `Vendor: ${v.vendor}`, sub: `${v.isOpen ? 'Advance Open' : 'Settled'} • Net ${inr(v.totalPaid)}`, fn: `jumpToVendorAdvances()` });
+    }
+  });
+  getQuotationStats().forEach(qt => {
+    if (`${qt.quoteNo} ${qt.vendor} ${qt.scope}`.toLowerCase().includes(q)) {
+      hits.push({ label: `${qt.quoteNo} — ${qt.vendor}`, sub: `Quotation ${inr(qt.quotedAmount)} • Paid ${inr(qt.actualPaid)}`, fn: `openTab('tabExpenses'); switchExpenseView('quotes')` });
+    }
+  });
+  db.inquiries.forEach(i => {
+    if (`${i.inquiryNo} ${i.childName} ${i.primaryPhone}`.toLowerCase().includes(q)) {
+      hits.push({ label: `${i.inquiryNo} — ${i.childName}`, sub: `Inquiry • ${i.status}`, fn: `openTab('tabAdmissions'); openInquiryModal('${esc(i.syncKey)}')` });
+    }
+  });
+
+  drop.innerHTML = hits.length
+    ? hits.slice(0, 8).map(h => `<div class="gs-item" onclick="${h.fn}; document.getElementById('globalSearchDrop').classList.remove('open');"><div><strong>${esc(h.label)}</strong><div class="hint">${esc(h.sub)}</div></div><span>→</span></div>`).join('')
+    : '<div class="gs-item" style="color:#64748B;">No matching records found.</div>';
+  drop.classList.add('open');
+}
+
+/* ==================== BALANCE & METRICS ==================== */
+function recomputeStudentBalances() {
+  const paidMap = {};
+  db.receipts.forEach(r => { if (r.status !== 'Voided') paidMap[r.studentId] = (paidMap[r.studentId] || 0) + num(r.amount); });
+  db.students.forEach(s => {
+    const gross = num(s.baseFee) + num(s.dayCareFee) + num(s.extraFee);
+    const disc = num(s.earlyBirdDiscount) + num(s.customDiscount);
+    s.netPayable = Math.max(0, gross - disc);
+    s.totalPaid = paidMap[s.studentId] || 0;
+    s.balance = Math.max(0, s.netPayable - s.totalPaid);
+  });
+}
+
+function inDateRange(dateStr, from, to) {
+  const d = String(dateStr || '').slice(0, 10);
+  if (from && (!d || d < from)) return false;
+  if (to && (!d || d > to)) return false;
+  return true;
+}
+
+function normalizeRange(rangeOrStr) {
+  if (!rangeOrStr || rangeOrStr === 'all') return { label: 'All Time', from: '', to: '' };
+  if (typeof rangeOrStr === 'string') {
+    if (rangeOrStr === 'FY2026-27') return { label: 'FY 2026–27 (01 Apr 2026 – 31 Mar 2027)', from: '2026-04-01', to: '2027-03-31' };
+    if (rangeOrStr === 'FY2027-28') return { label: 'FY 2027–28 (01 Apr 2027 – 31 Mar 2028)', from: '2027-04-01', to: '2028-03-31' };
+    if (/^\d{4}-\d{2}$/.test(rangeOrStr)) return { label: 'Month ' + rangeOrStr, from: rangeOrStr + '-01', to: rangeOrStr + '-31' };
+    return { label: 'All Time', from: '', to: '' };
+  }
+  return { label: rangeOrStr.label || 'Custom Range', from: rangeOrStr.from || '', to: rangeOrStr.to || '' };
+}
+
+function getActivePeriodRange() {
+  const sel = document.getElementById('accPeriodFilter');
+  const val = sel ? sel.value : 'all';
+  if (val === 'custom') {
+    const f = document.getElementById('accFromDate').value || '';
+    const t = document.getElementById('accToDate').value || '';
+    return { label: `${f || 'Start'} to ${t || 'Today'}`, from: f, to: t };
+  }
+  return normalizeRange(val);
+}
+
+function onAccPeriodChange() {
+  const val = document.getElementById('accPeriodFilter').value;
+  const isCust = val === 'custom';
+  document.getElementById('accFromDate').style.display = isCust ? 'inline-block' : 'none';
+  document.getElementById('accToDate').style.display = isCust ? 'inline-block' : 'none';
+  if (isCust && !document.getElementById('accFromDate').value) {
+    document.getElementById('accFromDate').value = '2026-04-01';
+    document.getElementById('accToDate').value = todayIso();
+  }
+  renderAccounting();
+}
+
+function computeMetrics(periodInput) {
+  const rng = normalizeRange(periodInput);
+  const activeRcp = db.receipts.filter(r => r.status !== 'Voided' && inDateRange(r.receiptDate, rng.from, rng.to));
+  const activeExp = db.expenses.filter(e => e.status !== 'Voided' && inDateRange(e.expenseDate, rng.from, rng.to));
+  const activeSal = db.salaries.filter(s => s.status !== 'Voided' && inDateRange(s.paidDate, rng.from, rng.to));
+  const activeCap = db.capital.filter(c => c.status !== 'Voided' && inDateRange(c.date, rng.from, rng.to));
+
+  // Opening cash/bank balances prior to rng.from (if a start date is filtered)
+  let openCash = 0, openBank = 0;
+  if (rng.from) {
+    db.receipts.filter(r => r.status !== 'Voided' && (r.receiptDate || '') < rng.from).forEach(r => {
+      if (r.paymentMode === 'Cash Box') openCash += num(r.amount); else openBank += num(r.amount);
+    });
+    db.expenses.filter(e => e.status !== 'Voided' && (e.expenseDate || '') < rng.from).forEach(e => {
+      if (e.paymentSource === 'Cash Box') openCash -= num(e.amount);
+      else if (e.paymentSource !== 'Founder Personal') openBank -= num(e.amount);
+    });
+    db.salaries.filter(s => s.status !== 'Voided' && (s.paidDate || '') < rng.from).forEach(s => {
+      if (s.paymentSource === 'Cash Box') openCash -= num(s.netPaid); else openBank -= num(s.netPaid);
+    });
+    db.capital.filter(c => c.status !== 'Voided' && (c.date || '') < rng.from).forEach(c => {
+      const isIn = c.entryType === 'Capital Introduced' || c.entryType === 'Loan Received';
+      const delta = isIn ? num(c.amount) : -num(c.amount);
+      if (c.paymentMode === 'Cash Box') openCash += delta; else openBank += delta;
+    });
+  }
+
+  let feeTotal = 0, feeCash = 0, feeBankUpi = 0; const feeByMode = {};
+  activeRcp.forEach(r => {
+    const a = num(r.amount); feeTotal += a;
+    feeByMode[r.paymentMode] = (feeByMode[r.paymentMode] || 0) + a;
+    if (r.paymentMode === 'Cash Box') feeCash += a; else feeBankUpi += a;
+  });
+
+  let expPre = 0, expOps = 0, expCash = 0, expBankUpi = 0, expPersonal = 0; const expByCat = {};
+  activeExp.forEach(e => {
+    const a = num(e.amount);
+    if (e.phase === 'Pre-Launch Setup') expPre += a; else expOps += a;
+    expByCat[e.category] = (expByCat[e.category] || 0) + a;
+    if (e.paymentSource === 'Cash Box') expCash += a;
+    else if (e.paymentSource === 'Founder Personal') expPersonal += a;
+    else expBankUpi += a;
+  });
+
+  let salTotal = 0, salCash = 0, salBankUpi = 0;
+  activeSal.forEach(s => {
+    const a = num(s.netPaid); salTotal += a;
+    if (s.paymentSource === 'Cash Box') salCash += a; else salBankUpi += a;
+  });
+
+  let capIn = 0, capInCash = 0, capInBank = 0, capOutCash = 0, capOutBank = 0, totalReimbPaid = 0, loanIn = 0, loanRepaid = 0;
+  const partnerMap = {}, loanMap = {};
+  (db.settings.partners || ['Harsha Lakhani']).forEach(p => {
+    partnerMap[p] = { capitalIn: 0, personalPaid: 0, reimbursed: 0, drawings: 0, deposits: 0 };
+  });
+  activeExp.forEach(e => {
+    if (e.paymentSource === 'Founder Personal') {
+      const p = e.paidBy || 'Harsha Lakhani';
+      if (!partnerMap[p]) partnerMap[p] = { capitalIn: 0, personalPaid: 0, reimbursed: 0, drawings: 0, deposits: 0 };
+      partnerMap[p].personalPaid += num(e.amount);
+    }
+  });
+  activeCap.forEach(c => {
+    const a = num(c.amount); const p = (c.personName || 'Harsha Lakhani').trim();
+    if (c.entryType === 'Loan Received' || c.entryType === 'Loan Repayment') {
+      const lKey = p.toLowerCase();
+      if (!loanMap[lKey]) loanMap[lKey] = { lender: p, received: 0, repaid: 0 };
+      loanMap[lKey].lender = p;
+      if (c.entryType === 'Loan Received') {
+        loanIn += a; loanMap[lKey].received += a;
+        if (c.paymentMode === 'Cash Box') capInCash += a; else capInBank += a;
+      } else {
+        loanRepaid += a; loanMap[lKey].repaid += a;
+        if (c.paymentMode === 'Cash Box') capOutCash += a; else capOutBank += a;
+      }
+      return;
+    }
+    if (!partnerMap[p]) partnerMap[p] = { capitalIn: 0, personalPaid: 0, reimbursed: 0, drawings: 0, deposits: 0 };
+    if (c.entryType === 'Capital Introduced') {
+      capIn += a; partnerMap[p].capitalIn += a;
+      if (c.paymentMode === 'Cash Box') capInCash += a; else capInBank += a;
+    } else {
+      if (c.entryType === 'Reimbursement Paid') { partnerMap[p].reimbursed += a; totalReimbPaid += a; }
+      else if (c.entryType === 'Partner Drawing') partnerMap[p].drawings += a;
+      else if (c.entryType === 'Security Deposit Paid') partnerMap[p].deposits += a;
+      if (c.paymentMode === 'Cash Box') capOutCash += a; else capOutBank += a;
+    }
+  });
+
+  const cashIn = feeCash + capInCash, cashOut = expCash + salCash + capOutCash, cashBal = openCash + cashIn - cashOut;
+  const bankIn = feeBankUpi + capInBank, bankOut = expBankUpi + salBankUpi + capOutBank, bankBal = openBank + bankIn - bankOut;
+
+  let totalReceivable = 0, totalStuPaid = 0, totalStuPending = 0, pendingCount = 0;
+  db.students.forEach(s => {
+    totalReceivable += num(s.netPayable); totalStuPaid += num(s.totalPaid);
+    totalStuPending += num(s.balance); if (num(s.balance) > 0) pendingCount++;
+  });
+
+  return {
+    rangeLabel: rng.label, from: rng.from, to: rng.to,
+    openCash, openBank,
+    feeTotal, feeCash, feeBankUpi, feeByMode,
+    expPre, expOps, expTotal: expPre + expOps, expCash, expBankUpi, expPersonal, expByCat,
+    salTotal, salCash, salBankUpi, capIn, loanIn, loanRepaid, loanOutstanding: Math.max(0, loanIn - loanRepaid), loanMap,
+    cashIn, cashOut, cashBal, bankIn, bankOut, bankBal,
+    totalReceivable, totalStuPaid, totalStuPending, pendingCount, partnerMap,
+    pendingReimbTotal: Math.max(0, expPersonal - totalReimbPaid),
+    netOperatingSurplus: feeTotal - (expOps + salTotal),
+    netOverallSurplus: feeTotal - (expPre + expOps + salTotal),
+    filtered: { receipts: activeRcp, expenses: activeExp, salaries: activeSal, capital: activeCap }
+  };
+}
+
+/* ==================== RENDER ALL ==================== */
+function renderAll() {
+  recomputeStudentBalances();
+  document.getElementById('cntInq').textContent = db.inquiries.length;
+  document.getElementById('cntStu').textContent = db.students.length;
+  document.getElementById('cntRcp').textContent = db.receipts.filter(r => r.status !== 'Voided').length;
+  document.getElementById('cntExp').textContent = db.expenses.filter(e => e.status !== 'Voided').length;
+
+  const ent = db.settings.entityType || 'Proprietorship';
+  const gstTxt = db.settings.gstEnabled ? ('GST On') : 'No GST';
+  const firstOwner = (db.settings.partners && db.settings.partners[0]) || 'Harsha Lakhani';
+  document.getElementById('sbUserName').textContent = firstOwner;
+  document.getElementById('sbEntityMeta').textContent = `${ent} • ${gstTxt}`;
+
+  renderOverview();
+  renderAdmissions();
+  renderFees();
+  renderReceipts();
+  renderExpenses();
+  renderSalCap();
+  populateMonthFilters();
+}
+
+function renderOverview() {
+  const m = computeMetrics('all');
+  const openVendors = getVendorSummaries().filter(v => v.isOpen);
+  const openAdvTotal = openVendors.reduce((a, v) => a + Math.max(0, v.openAdvanceAmt), 0);
+
+  document.getElementById('kpiCash').textContent = inr(m.cashBal);
+  document.getElementById('kpiCashSub').textContent = `In ${inr(m.cashIn)} • Out ${inr(m.cashOut)}`;
+  document.getElementById('kpiBank').textContent = inr(m.bankBal);
+  document.getElementById('kpiBankSub').textContent = `In ${inr(m.bankIn)} • Out ${inr(m.bankOut)}`;
+  document.getElementById('kpiFees').textContent = inr(m.feeTotal);
+  document.getElementById('kpiFeesSub').textContent = `Due ${inr(m.totalStuPending)} (${m.pendingCount} students)`;
+  document.getElementById('kpiSpend').textContent = inr(m.expTotal + m.salTotal);
+  document.getElementById('kpiSpendSub').textContent = `Setup ${inr(m.expPre)} • Open Adv ${inr(openAdvTotal)}`;
+
+  renderMonthlySvgChart();
+
+  // Attention box
+  const attn = [];
+  if (m.pendingCount > 0) attn.push({ txt: `${m.pendingCount} student(s) have pending fee dues`, val: inr(m.totalStuPending), cls: 'b-orange', fn: 'jumpToPendingFees()' });
+  if (openVendors.length > 0) attn.push({ txt: `${openVendors.length} vendor(s) with open advances`, val: inr(openAdvTotal), cls: 'b-yellow', fn: 'jumpToVendorAdvances()' });
+  if (m.pendingReimbTotal > 0) attn.push({ txt: `Founder personal spend awaiting reimbursement`, val: inr(m.pendingReimbTotal), cls: 'b-purple', fn: 'jumpToPendingReimb()' });
+  if (m.loanOutstanding > 0) attn.push({ txt: `Active project loan balance payable`, val: inr(m.loanOutstanding), cls: 'b-sky', fn: "openTab('tabSalCap')" });
+  const followUps = db.inquiries.filter(i => i.status === 'New Inquiry' || i.status === 'Follow-Up Needed').length;
+  if (followUps > 0) attn.push({ txt: `${followUps} parent inquiry lead(s) need follow-up`, val: 'Open Leads', cls: 'b-sky', fn: "openTab('tabAdmissions')" });
+  if (!db.settings.scriptUrl) attn.push({ txt: `Cloud Sync not linked yet (running in Local PC Mode)`, val: 'Connect 5m', cls: 'b-navy', fn: "openTab('tabAccounting')" });
+
+  document.getElementById('ovAttentionBox').innerHTML = attn.length
+    ? attn.map(a => `<div class="attn-item" onclick="${a.fn}"><span><strong>${esc(a.txt)}</strong></span><span class="badge ${a.cls}">${esc(a.val)} →</span></div>`).join('')
+    : '<div class="hint" style="padding:12px;">All clear! Use "+ Fee", "+ Expense", or "+ Inquiry" in the top command bar to record entries.</div>';
+
+  // Category bars
+  const cats = Object.entries(m.expByCat).sort((a, b) => b[1] - a[1]);
+  if (m.salTotal > 0) cats.unshift(['Staff Salaries', m.salTotal]);
+  const totalSpend = Math.max(1, m.expTotal + m.salTotal);
+  document.getElementById('ovExpenseBars').innerHTML = cats.length
+    ? cats.slice(0, 7).map(([name, val]) => {
+        const pct = Math.max(0, Math.round((val / totalSpend) * 100));
+        return `<div class="bar-row"><div class="bar-meta"><span>${esc(name)}</span><span>${inr(val)} (${pct}%)</span></div><div class="bar-track"><div class="bar-fill ${name === 'Staff Salaries' ? 'sky' : ''}" style="width:${Math.min(100, pct)}%"></div></div></div>`;
+      }).join('')
+    : '<div class="hint">No expenses or salaries logged yet.</div>';
+
+  // Partner standing
+  document.getElementById('ovEntityDesc').textContent = `${db.settings.entityType} • ${(db.settings.partners || ['Harsha Lakhani']).join(', ')}`;
+  const pRows = Object.entries(m.partnerMap).map(([name, d]) => {
+    const reimbDue = Math.max(0, d.personalPaid - d.reimbursed);
+    const netCap = d.capitalIn + reimbDue - d.drawings;
+    return `<tr><td><strong>${esc(name)}</strong></td><td class="num">${inr(d.capitalIn)}</td><td class="num">${inr(d.personalPaid)}</td><td class="num" style="color:${reimbDue > 0 ? 'var(--orange)' : 'var(--green)'};">${inr(reimbDue)}</td><td class="num">${inr(netCap)}</td></tr>`;
+  }).join('');
+  document.getElementById('ovPartnerStanding').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Owner / Partner</th><th class="num">Capital</th><th class="num">Personal</th><th class="num">Reimb. Due</th><th class="num">Net</th></tr></thead><tbody>${pRows}</tbody></table></div>`;
+
+  // Activity feed
+  const feed = [];
+  db.receipts.filter(r => r.status !== 'Voided').forEach(r => feed.push({ date: r.receiptDate, type: '<span class="badge b-green">Fee Receipt</span>', desc: `${r.receiptNo} • ${r.childName} (${r.paymentFor})`, mode: r.paymentMode, amt: '+' + inr(r.amount), color: 'var(--green)' }));
+  db.expenses.filter(e => e.status !== 'Voided').forEach(e => {
+    const isRef = e.paymentStage === 'Advance Refunded' || num(e.amount) < 0;
+    feed.push({ date: e.expenseDate, type: `<span class="badge ${isRef ? 'b-green' : 'b-orange'}">${esc(isRef ? 'Advance Refund' : (e.paymentStage === 'Advance Paid' ? 'Vendor Advance' : e.phase))}</span>`, desc: `${e.expenseNo} • ${e.category}: ${e.description}${e.vendor ? ' (' + e.vendor + ')' : ''}`, mode: `${e.paymentSource} (${e.paidBy})`, amt: (isRef ? '+' : '-') + inr(Math.abs(num(e.amount))), color: isRef ? 'var(--green)' : 'var(--danger)' });
+  });
+  db.salaries.filter(s => s.status !== 'Voided').forEach(s => feed.push({ date: s.paidDate, type: '<span class="badge b-sky">Salary</span>', desc: `${s.salaryMonth} • ${s.staffName}`, mode: s.paymentSource, amt: '-' + inr(s.netPaid), color: 'var(--danger)' }));
+  db.capital.filter(c => c.status !== 'Voided').forEach(c => {
+    const isIn = c.entryType === 'Capital Introduced' || c.entryType === 'Loan Received';
+    feed.push({ date: c.date, type: `<span class="badge ${c.entryType.includes('Loan') ? 'b-sky' : 'b-purple'}">${esc(c.entryType)}</span>`, desc: `${c.entryId} • ${c.personName}`, mode: c.paymentMode, amt: (isIn ? '+' : '-') + inr(c.amount), color: isIn ? 'var(--purple)' : 'var(--muted)' });
+  });
+
+  feed.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  document.getElementById('ovActivityBody').innerHTML = feed.length
+    ? feed.slice(0, 10).map(f => `<tr><td>${esc(f.date)}</td><td>${f.type}</td><td>${esc(f.desc)}</td><td>${esc(f.mode)}</td><td class="num" style="color:${f.color}">${f.amt}</td></tr>`).join('')
+    : '<tr><td colspan="5" style="text-align:center;color:#64748B;padding:18px;">No activity yet. Click <strong>+ Fee</strong> or <strong>+ Expense</strong> in the top bar to start!</td></tr>';
+}
+
+function renderMonthlySvgChart() {
+  const box = document.getElementById('ovChartBox');
+  const map = {};
+  const addM = (ym, key, val) => { if (!ym) return; if (!map[ym]) map[ym] = { inc: 0, exp: 0 }; map[ym][key] += val; };
+  db.receipts.filter(r => r.status !== 'Voided').forEach(r => addM((r.receiptDate || '').slice(0, 7), 'inc', num(r.amount)));
+  db.expenses.filter(e => e.status !== 'Voided').forEach(e => addM((e.expenseDate || '').slice(0, 7), 'exp', num(e.amount)));
+  db.salaries.filter(s => s.status !== 'Voided').forEach(s => addM((s.paidDate || '').slice(0, 7), 'exp', num(s.netPaid)));
+
+  const months = Object.keys(map).sort().slice(-6);
+  if (!months.length) {
+    box.innerHTML = '<div style="height:170px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:6px; color:#64748B; font-size:12.5px; background:#FAFBFD; border:1px dashed #CBD5E1; border-radius:10px;"><span>📊 Monthly Income vs Expense chart appears automatically once you log entries.</span></div>';
+    return;
+  }
+  const maxVal = Math.max(1000, ...months.map(m => Math.max(map[m].inc, map[m].exp, 0)));
+  const W = 520, H = 175, base = 142, usableH = 112;
+  const colW = W / months.length;
+  let bars = '';
+  months.forEach((m, idx) => {
+    const cx = idx * colW + colW / 2;
+    const hInc = Math.max(2, Math.round((Math.max(0, map[m].inc) / maxVal) * usableH));
+    const hExp = Math.max(2, Math.round((Math.max(0, map[m].exp) / maxVal) * usableH));
+    bars += `<g>
+      <rect x="${cx - 18}" y="${base - hInc}" width="15" height="${hInc}" rx="3" fill="#16A34A"><title>${m} Income: ${inr(map[m].inc)}</title></rect>
+      <rect x="${cx + 3}" y="${base - hExp}" width="15" height="${hExp}" rx="3" fill="#F97316"><title>${m} Spend: ${inr(map[m].exp)}</title></rect>
+      <text x="${cx}" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${m}</text>
+    </g>`;
+  });
+  box.innerHTML = `
+    <div style="display:flex; gap:14px; font-size:11.5px; font-weight:700; margin-bottom:6px;">
+      <span style="color:#16A34A;">● Fees Income</span><span style="color:#F97316;">● Expenses &amp; Salaries</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+      <line x1="10" y1="${base}" x2="${W - 10}" y2="${base}" stroke="#CBD5E1" stroke-width="1.5"/>
+      ${bars}
+    </svg>`;
+}
+
+/* ==================== ADMISSIONS ==================== */
+function autoCalcNep() {
+  const dob = document.getElementById('inqDob').value;
+  if (!dob) { document.getElementById('inqEligible').value = ''; return; }
+  const age = (new Date('2027-06-01') - new Date(dob)) / (365.25 * 24 * 3600 * 1000);
+  let prog = 'Check Age';
+  if (age >= 2 && age < 3) prog = 'Playgroup (2–3 yrs)';
+  else if (age >= 3 && age < 4) prog = 'Nursery (3–4 yrs)';
+  else if (age >= 4 && age < 5) prog = 'Junior KG (4–5 yrs)';
+  else if (age >= 5 && age <= 6.2) prog = 'Senior KG (5–6 yrs)';
+  else if (age < 2) prog = 'Below 2 yrs (Not eligible yet)';
+  document.getElementById('inqEligible').value = prog;
+}
+
+function openInquiryModal(syncKey) {
+  const item = syncKey ? db.inquiries.find(x => x.syncKey === syncKey) : null;
+  document.getElementById('inqModalTitle').textContent = item ? 'Edit Inquiry ' + item.inquiryNo : 'New Parent Inquiry';
+  document.getElementById('inqSyncKey').value = item ? item.syncKey : '';
+  document.getElementById('inqNo').value = item ? item.inquiryNo : '';
+  document.getElementById('inqDate').value = item ? item.inquiryDate : todayIso();
+  document.getElementById('inqChildName').value = item ? item.childName : '';
+  document.getElementById('inqDob').value = item ? item.childDob : '';
+  document.getElementById('inqEligible').value = item ? item.eligibleProgram : '';
+  document.getElementById('inqProgram').value = item ? item.programOpted : 'Playgroup';
+  document.getElementById('inqStatus').value = item ? item.status : 'New Inquiry';
+  document.getElementById('inqFather').value = item ? item.fatherName : '';
+  document.getElementById('inqMother').value = item ? item.motherName : '';
+  document.getElementById('inqPhone').value = item ? item.primaryPhone : '';
+  document.getElementById('inqSource').value = item ? item.leadSource : 'Walk-in';
+  document.getElementById('inqEarlyBird').value = item ? item.earlyBirdDiscussed : 'Yes - Interested';
+  document.getElementById('inqNextFu').value = item ? item.nextFollowUpDate : '';
+  document.getElementById('inqAddress').value = item ? item.address : '';
+  document.getElementById('inqNotes').value = item ? item.notes : '';
+  openModal('modalInquiry');
+}
+
+function saveInquiryForm() {
+  const childName = document.getElementById('inqChildName').value.trim();
+  const phone = cleanPhone(document.getElementById('inqPhone').value);
+  if (!childName || !phone) { alert('Please enter Child Name and 10-digit WhatsApp Number.'); return; }
+  const existingKey = document.getElementById('inqSyncKey').value;
+  const existing = existingKey ? db.inquiries.find(x => x.syncKey === existingKey) : null;
+  const rec = Object.assign({}, existing || {}, {
+    inquiryNo: document.getElementById('inqNo').value || nextSeq('HG-INQ-', db.inquiries, 'inquiryNo'),
+    inquiryDate: document.getElementById('inqDate').value || todayIso(),
+    childName, childDob: document.getElementById('inqDob').value, eligibleProgram: document.getElementById('inqEligible').value,
+    programOpted: document.getElementById('inqProgram').value, status: document.getElementById('inqStatus').value,
+    fatherName: document.getElementById('inqFather').value.trim(), motherName: document.getElementById('inqMother').value.trim(),
+    primaryPhone: phone, leadSource: document.getElementById('inqSource').value, earlyBirdDiscussed: document.getElementById('inqEarlyBird').value,
+    nextFollowUpDate: document.getElementById('inqNextFu').value, address: document.getElementById('inqAddress').value.trim(),
+    notes: document.getElementById('inqNotes').value.trim(), updatedAt: new Date().toLocaleString('en-IN'), syncKey: existingKey || makeSyncKey('INQ')
+  });
+  if (existing) db.inquiries[db.inquiries.findIndex(x => x.syncKey === existingKey)] = rec;
+  else db.inquiries.unshift(rec);
+  saveDb(); closeModal('modalInquiry'); showToast('Inquiry saved: ' + rec.inquiryNo);
+}
+
+function renderAdmissions() {
+  const q = (document.getElementById('inqSearch').value || '').toLowerCase();
+  const st = document.getElementById('inqStatusFilter').value;
+  const list = db.inquiries.filter(i => (!q || `${i.inquiryNo} ${i.childName} ${i.fatherName} ${i.motherName} ${i.primaryPhone}`.toLowerCase().includes(q)) && (!st || i.status === st));
+  const confirmedCnt = db.inquiries.filter(i => i.status === 'Admission Confirmed').length;
+  document.getElementById('inqSummaryPills').innerHTML = `<span class="badge b-navy">Total: ${db.inquiries.length}</span> <span class="badge b-green">Confirmed: ${confirmedCnt}</span>`;
+  document.getElementById('inqTableBody').innerHTML = list.length ? list.map(i => {
+    const alreadyAdmitted = db.students.some(s => s.linkedInquiryNo && s.linkedInquiryNo === i.inquiryNo);
+    const stBadge = i.status === 'Admission Confirmed' ? 'b-green' : i.status === 'Visited Campus' ? 'b-purple' : i.status === 'Follow-Up Needed' ? 'b-orange' : 'b-yellow';
+    const waUrl = `https://wa.me/91${cleanPhone(i.primaryPhone)}?text=${encodeURIComponent(`Hello! Greetings from Hugs and Giggles Pre-Primary School & Day Care, Kasindra. Following up regarding ${i.childName}'s admission enquiry for AY 2027-28.`)}`;
+    return `<tr>
+      <td><strong>${esc(i.inquiryNo)}</strong></td><td>${esc(i.inquiryDate)}</td>
+      <td><strong>${esc(i.childName)}</strong><br><span class="hint">${esc(i.programOpted)}</span></td>
+      <td>${esc(i.fatherName || i.motherName || '-')}<br><span class="hint">${esc(i.primaryPhone)}</span></td>
+      <td><span class="badge b-sky">${esc(i.earlyBirdDiscussed || '-')}</span><br><span class="hint">${esc(i.leadSource)}</span></td>
+      <td><span class="badge ${stBadge}">${esc(i.status)}</span></td>
+      <td><div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <a class="btn btn-sm btn-wa" target="_blank" href="${waUrl}">💬 WA</a>
+        <button class="btn btn-sm btn-light" onclick="openInquiryModal('${esc(i.syncKey)}')">✏️</button>
+        ${alreadyAdmitted ? '<span class="badge b-green">Enrolled ✓</span>' : `<button class="btn btn-sm btn-navy" onclick="admitFromInquiry('${esc(i.syncKey)}')">🎓 Admit &amp; Fees</button>`}
+      </div></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748B;padding:18px;">No inquiries yet. Click "+ Add New Inquiry" to start.</td></tr>';
+}
+
+function admitFromInquiry(syncKey) {
+  const inq = db.inquiries.find(x => x.syncKey === syncKey);
+  if (inq) openStudentModal(null, inq);
+}
+
+/* ==================== STUDENT FEES & DRAWER ==================== */
+function openStudentModal(studentSyncKey, fromInquiry) {
+  const stu = studentSyncKey ? db.students.find(x => x.syncKey === studentSyncKey) : null;
+  document.getElementById('stuModalTitle').textContent = stu ? 'Edit Student Fee Plan (' + stu.studentId + ')' : 'Enroll Student & Set Fee Plan';
+  document.getElementById('stuSyncKey').value = stu ? stu.syncKey : '';
+  document.getElementById('stuId').value = stu ? stu.studentId : '';
+  document.getElementById('stuLinkedInq').value = stu ? stu.linkedInquiryNo : (fromInquiry ? fromInquiry.inquiryNo : '');
+  document.getElementById('stuAdmDate').value = stu ? stu.admissionDate : todayIso();
+  document.getElementById('stuChildName').value = stu ? stu.childName : (fromInquiry ? fromInquiry.childName : '');
+  let prog = 'Playgroup';
+  if (stu) prog = stu.program;
+  else if (fromInquiry) {
+    const p = fromInquiry.programOpted || '';
+    if (p.includes('Nursery')) prog = 'Nursery'; else if (p.includes('Junior')) prog = 'Junior KG';
+    else if (p.includes('Senior')) prog = 'Senior KG'; else if (p === 'Day Care') prog = 'Day Care Only';
+  }
+  document.getElementById('stuProgram').value = prog;
+  document.getElementById('stuFather').value = stu ? stu.fatherName : (fromInquiry ? fromInquiry.fatherName : '');
+  document.getElementById('stuMother').value = stu ? stu.motherName : (fromInquiry ? fromInquiry.motherName : '');
+  document.getElementById('stuPhone').value = stu ? stu.phone : (fromInquiry ? fromInquiry.primaryPhone : '');
+  if (stu) {
+    document.getElementById('stuBaseFee').value = stu.baseFee; document.getElementById('stuDayCare').value = stu.dayCareFee;
+    document.getElementById('stuExtra').value = stu.extraFee; document.getElementById('stuEarlyBird').value = String(stu.earlyBirdDiscount);
+    document.getElementById('stuCustomDisc').value = stu.customDiscount; document.getElementById('stuCustomReason').value = stu.customDiscountReason || '';
+    recalcStudentFee(true);
+    const inst = stu.instalments || [0, 0, 0];
+    document.getElementById('inst1Amt').value = inst[0] || 0; document.getElementById('inst2Amt').value = inst[1] || 0; document.getElementById('inst3Amt').value = inst[2] || 0;
+  } else { onProgramChange(); }
+  openModal('modalStudent');
+}
+
+function onProgramChange() {
+  const prog = document.getElementById('stuProgram').value;
+  document.getElementById('stuBaseFee').value = (PROGRAM_FEES[prog] || PROGRAM_FEES['Playgroup']).annual;
+  const admDate = document.getElementById('stuAdmDate').value || todayIso();
+  document.getElementById('stuEarlyBird').value = (prog !== 'Day Care Only' && admDate <= '2027-02-28') ? '2000' : '0';
+  recalcStudentFee(false);
+}
+
+function recalcStudentFee(skipInstUpdate) {
+  const gross = num(document.getElementById('stuBaseFee').value) + num(document.getElementById('stuDayCare').value) + num(document.getElementById('stuExtra').value);
+  const disc = num(document.getElementById('stuEarlyBird').value) + num(document.getElementById('stuCustomDisc').value);
+  const net = Math.max(0, gross - disc);
+  document.getElementById('calcGross').textContent = inr(gross);
+  document.getElementById('calcDisc').textContent = '- ' + inr(disc);
+  document.getElementById('calcNet').textContent = inr(net);
+  if (!skipInstUpdate) {
+    const baseSplit = (PROGRAM_FEES[document.getElementById('stuProgram').value] || PROGRAM_FEES['Playgroup']).inst;
+    if (net <= 0) { document.getElementById('inst1Amt').value = 0; document.getElementById('inst2Amt').value = 0; document.getElementById('inst3Amt').value = 0; }
+    else if (baseSplit[0] > 0) {
+      const i1 = Math.min(net, baseSplit[0]), rem = net - i1, i2 = Math.min(rem, baseSplit[1]), i3 = Math.max(0, rem - i2);
+      document.getElementById('inst1Amt').value = i1; document.getElementById('inst2Amt').value = i2; document.getElementById('inst3Amt').value = i3;
+    } else { document.getElementById('inst1Amt').value = net; document.getElementById('inst2Amt').value = 0; document.getElementById('inst3Amt').value = 0; }
+  }
+}
+
+function saveStudentForm(collectNow) {
+  const childName = document.getElementById('stuChildName').value.trim();
+  const phone = cleanPhone(document.getElementById('stuPhone').value);
+  if (!childName || !phone) { alert('Please enter Child Name and 10-digit WhatsApp Number.'); return; }
+  const existingKey = document.getElementById('stuSyncKey').value;
+  const existing = existingKey ? db.students.find(x => x.syncKey === existingKey) : null;
+  const baseFee = num(document.getElementById('stuBaseFee').value), dayCareFee = num(document.getElementById('stuDayCare').value),
+        extraFee = num(document.getElementById('stuExtra').value), earlyBirdDiscount = num(document.getElementById('stuEarlyBird').value),
+        customDiscount = num(document.getElementById('stuCustomDisc').value),
+        netPayable = Math.max(0, baseFee + dayCareFee + extraFee - earlyBirdDiscount - customDiscount);
+  const rec = Object.assign({}, existing || {}, {
+    studentId: document.getElementById('stuId').value || nextSeq('HG-STU-', db.students, 'studentId'),
+    admissionDate: document.getElementById('stuAdmDate').value || todayIso(), linkedInquiryNo: document.getElementById('stuLinkedInq').value,
+    childName, program: document.getElementById('stuProgram').value, fatherName: document.getElementById('stuFather').value.trim(),
+    motherName: document.getElementById('stuMother').value.trim(), phone, baseFee, dayCareFee, extraFee, earlyBirdDiscount, customDiscount,
+    customDiscountReason: document.getElementById('stuCustomReason').value.trim(), netPayable,
+    totalPaid: existing ? existing.totalPaid : 0, balance: netPayable - (existing ? existing.totalPaid : 0),
+    instalments: [num(document.getElementById('inst1Amt').value), num(document.getElementById('inst2Amt').value), num(document.getElementById('inst3Amt').value)],
+    status: 'Active', updatedAt: new Date().toLocaleString('en-IN'), syncKey: existingKey || makeSyncKey('STU')
+  });
+  if (existing) db.students[db.students.findIndex(x => x.syncKey === existingKey)] = rec;
+  else {
+    db.students.unshift(rec);
+    if (rec.linkedInquiryNo) { const inq = db.inquiries.find(x => x.inquiryNo === rec.linkedInquiryNo); if (inq) inq.status = 'Admission Confirmed'; }
+  }
+  saveDb(); closeModal('modalStudent'); showToast('Student Fee Card saved: ' + rec.studentId);
+  if (collectNow) openCollectFeeModal(rec.studentId);
+}
+
+function renderFees() {
+  const q = (document.getElementById('stuSearch').value || '').toLowerCase();
+  const f = document.getElementById('stuFilter').value;
+  const list = db.students.filter(s => (!q || `${s.studentId} ${s.childName} ${s.fatherName} ${s.motherName} ${s.phone}`.toLowerCase().includes(q)) && (f === 'all' || (f === 'pending' && num(s.balance) > 0) || (f === 'paid' && num(s.balance) <= 0)));
+  const totNet = list.reduce((a, s) => a + num(s.netPayable), 0), totPaid = list.reduce((a, s) => a + num(s.totalPaid), 0), totBal = list.reduce((a, s) => a + num(s.balance), 0);
+  document.getElementById('feeTotalsBar').innerHTML = `<span class="badge b-navy">Net: ${inr(totNet)}</span> <span class="badge b-green">Collected: ${inr(totPaid)}</span> <span class="badge b-orange">Due: ${inr(totBal)}</span>`;
+  document.getElementById('stuTableBody').innerHTML = list.length ? list.map(s => {
+    const gross = num(s.baseFee) + num(s.dayCareFee) + num(s.extraFee);
+    const disc = num(s.earlyBirdDiscount) + num(s.customDiscount);
+    const pct = s.netPayable > 0 ? Math.min(100, Math.round((s.totalPaid / s.netPayable) * 100)) : 100;
+    const waRem = `https://wa.me/91${cleanPhone(s.phone)}?text=${encodeURIComponent(`Hello! Warm greetings from Hugs and Giggles, Kasindra. Gentle reminder regarding ${s.childName}'s (${s.program}) fee balance of ${inr(s.balance)} out of Net Fee ${inr(s.netPayable)} for AY 2027-28.`)}`;
+    return `<tr>
+      <td><strong>${esc(s.studentId)}</strong><br><span class="hint">${esc(s.admissionDate)}</span></td>
+      <td><a class="click-link" onclick="openStudentDrawer('${esc(s.studentId)}')">${esc(s.childName)}</a><br><span class="hint">${esc(s.program)} • ${esc(s.phone)}</span></td>
+      <td class="num">${inr(gross)}</td>
+      <td class="num" style="color:var(--green);">${disc > 0 ? '-' + inr(disc) : '₹0'}${s.customDiscountReason ? '<br><span class="hint">' + esc(s.customDiscountReason) + '</span>' : ''}</td>
+      <td class="num">${inr(s.netPayable)}</td>
+      <td class="num" style="min-width:120px;"><span style="color:var(--green);">${inr(s.totalPaid)} (${pct}%)</span><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></td>
+      <td class="num" style="color:${s.balance > 0 ? 'var(--danger)' : 'var(--green)'};">${inr(s.balance)}</td>
+      <td><div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-green" onclick="openCollectFeeModal('${esc(s.studentId)}')">💳 Collect</button>
+        <button class="btn btn-sm btn-light" onclick="openStudentDrawer('${esc(s.studentId)}')">👁️</button>
+        <button class="btn btn-sm btn-light" onclick="openStudentModal('${esc(s.syncKey)}')">✏️</button>
+        ${s.balance > 0 ? `<a class="btn btn-sm btn-wa" target="_blank" href="${waRem}">💬</a>` : ''}
+      </div></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="8" style="text-align:center;color:#64748B;padding:18px;">No students enrolled yet. Click "+ Enroll Student" to add one.</td></tr>';
+}
+
+function openStudentDrawer(studentId) {
+  const s = db.students.find(x => x.studentId === studentId);
+  if (!s) return;
+  const rcps = db.receipts.filter(r => r.studentId === s.studentId);
+  const inst = s.instalments || [0, 0, 0];
+  let remPaid = num(s.totalPaid);
+  const instChips = inst.map((amt, i) => {
+    const a = num(amt);
+    const covered = Math.min(a, Math.max(0, remPaid));
+    remPaid -= covered;
+    const status = a === 0 ? 'N/A' : (covered >= a ? 'Paid ✓' : (covered > 0 ? `Part (${inr(covered)})` : 'Due'));
+    const cls = covered >= a && a > 0 ? 'b-green' : (covered > 0 ? 'b-yellow' : 'b-orange');
+    return `<div style="border:1px solid var(--border); border-radius:9px; padding:9px 11px; background:#FAFBFD;">
+      <div class="hint">Instalment ${i + 1}</div>
+      <div style="font-size:15px; font-weight:800; color:var(--navy);">${inr(a)}</div>
+      <span class="badge ${cls}" style="margin-top:4px;">${status}</span>
+    </div>`;
+  }).join('');
+
+  const rcpRows = rcps.length ? rcps.map(r => `<tr>
+    <td><strong>${esc(r.receiptNo)}</strong></td><td>${esc(r.receiptDate)}</td><td>${esc(r.paymentFor)}</td>
+    <td>${esc(r.paymentMode)}</td><td class="num">${inr(r.amount)}</td>
+    <td><button class="btn btn-sm btn-navy" onclick="previewReceiptModal('${esc(r.syncKey)}')">👁️ View / Print</button></td>
+  </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;color:#64748B;padding:12px;">No receipts collected yet.</td></tr>';
+
+  document.getElementById('sdTitle').textContent = `${s.childName} (${s.studentId}) — ${s.program}`;
+  document.getElementById('sdBody').innerHTML = `
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <div><strong>Parents:</strong> ${esc(s.fatherName || '-')} / ${esc(s.motherName || '-')} • <strong>Phone:</strong> ${esc(s.phone)}</div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm btn-green" onclick="closeModal('modalStudentDetail'); openCollectFeeModal('${esc(s.studentId)}')">💳 Collect Fee</button>
+        <button class="btn btn-sm btn-light" onclick="closeModal('modalStudentDetail'); openStudentModal('${esc(s.syncKey)}')">✏️ Edit Plan</button>
+      </div>
+    </div>
+    <div class="calc-box">
+      <div class="calc-row"><span>Base (${inr(s.baseFee)}) + Day Care (${inr(s.dayCareFee)}) + Extra (${inr(s.extraFee)})</span><strong>${inr(num(s.baseFee) + num(s.dayCareFee) + num(s.extraFee))}</strong></div>
+      <div class="calc-row"><span>Early-Bird (${inr(s.earlyBirdDiscount)}) + Custom (${inr(s.customDiscount)} ${s.customDiscountReason ? '— ' + esc(s.customDiscountReason) : ''})</span><strong style="color:var(--green);">- ${inr(num(s.earlyBirdDiscount) + num(s.customDiscount))}</strong></div>
+      <div class="calc-row total"><span>Net: ${inr(s.netPayable)} &nbsp;|&nbsp; Paid: ${inr(s.totalPaid)}</span><span style="color:${s.balance > 0 ? 'var(--danger)' : 'var(--green)'};">Balance Due: ${inr(s.balance)}</span></div>
+    </div>
+    <div class="grid-3" style="margin:12px 0;">${instChips}</div>
+    <h4 style="font-size:13px; color:var(--navy); margin-bottom:7px;">Receipts History</h4>
+    <div class="table-wrap"><table><thead><tr><th>Receipt No.</th><th>Date</th><th>Head</th><th>Mode</th><th class="num">Amount</th><th></th></tr></thead><tbody>${rcpRows}</tbody></table></div>`;
+  openModal('modalStudentDetail');
+}
+
+/* ==================== RECEIPTS ==================== */
+function openCollectFeeModal(preStudentId) {
+  if (!db.students.length) { alert('Please enroll a student first (click "+ Enroll Student").'); return; }
+  const sel = document.getElementById('rcpStudentSel');
+  sel.innerHTML = db.students.map(s => `<option value="${esc(s.studentId)}">${esc(s.studentId)} — ${esc(s.childName)} (${esc(s.program)}) [Due: ${inr(s.balance)}]</option>`).join('');
+  if (preStudentId) sel.value = preStudentId;
+  document.getElementById('rcpDate').value = todayIso(); document.getElementById('rcpRef').value = ''; document.getElementById('rcpRemarks').value = '';
+  document.getElementById('rcpGst').value = 0; document.getElementById('rcpGstWrap').style.display = db.settings.gstEnabled ? 'flex' : 'none';
+  onReceiptStudentSelect(); openModal('modalReceipt');
+}
+
+function onReceiptStudentSelect() {
+  const stu = db.students.find(s => s.studentId === document.getElementById('rcpStudentSel').value);
+  const hint = document.getElementById('rcpStudentBalHint');
+  if (!stu) { hint.style.display = 'none'; return; }
+  const inst = stu.instalments || [0, 0, 0];
+  document.getElementById('rcpAmount').value = (stu.totalPaid === 0 && inst[0] > 0) ? Math.min(stu.balance, inst[0]) : stu.balance;
+  hint.style.display = 'block';
+  hint.innerHTML = `<strong>${esc(stu.childName)}</strong> (${esc(stu.program)}) • Net: <strong>${inr(stu.netPayable)}</strong> • Paid: <strong>${inr(stu.totalPaid)}</strong> • Pending: <strong style="color:var(--danger);">${inr(stu.balance)}</strong>`;
+}
+
+function saveReceiptForm() {
+  const stu = db.students.find(s => s.studentId === document.getElementById('rcpStudentSel').value);
+  const amt = num(document.getElementById('rcpAmount').value);
+  if (!stu || amt <= 0) { alert('Please enter a valid fee amount (> 0).'); return; }
+  const rec = {
+    receiptNo: nextSeq('HG-2728-', db.receipts, 'receiptNo'),
+    receiptDate: document.getElementById('rcpDate').value || todayIso(),
+    studentId: stu.studentId, childName: stu.childName, program: stu.program,
+    paymentFor: document.getElementById('rcpHead').value, paymentMode: document.getElementById('rcpMode').value,
+    txnRef: document.getElementById('rcpRef').value.trim(), amount: amt,
+    gstPercent: db.settings.gstEnabled ? num(document.getElementById('rcpGst').value) : 0,
+    remarks: document.getElementById('rcpRemarks').value.trim(), status: 'Active',
+    createdAt: new Date().toLocaleString('en-IN'), syncKey: makeSyncKey('RCP')
+  };
+  db.receipts.unshift(rec);
+  saveDb(); closeModal('modalReceipt'); showToast('Receipt issued: ' + rec.receiptNo);
+  previewReceiptModal(rec.syncKey);
+}
+
+function renderReceipts() {
+  const q = (document.getElementById('rcpSearch').value || '').toLowerCase();
+  const mf = document.getElementById('rcpModeFilter').value;
+  const list = db.receipts.filter(r => (!q || `${r.receiptNo} ${r.childName} ${r.txnRef}`.toLowerCase().includes(q)) && (!mf || r.paymentMode === mf));
+  const activeTot = list.filter(r => r.status !== 'Voided').reduce((a, r) => a + num(r.amount), 0);
+  document.getElementById('rcpTotalsBar').innerHTML = `<span class="badge b-green">Total Active: ${inr(activeTot)} (${list.filter(r => r.status !== 'Voided').length})</span>`;
+  document.getElementById('rcpTableBody').innerHTML = list.length ? list.map(r => {
+    const stu = db.students.find(s => s.studentId === r.studentId);
+    const phone = stu ? cleanPhone(stu.phone) : '';
+    const waMsg = `Thank you! Fee Receipt ${r.receiptNo} (${r.receiptDate}) for ${r.childName} (${r.program}): Received ${inr(r.amount)} via ${r.paymentMode} towards ${r.paymentFor}. Remaining Balance: ${inr(stu ? stu.balance : 0)}. — Hugs and Giggles, Kasindra (+91 85117 41151)`;
+    return `<tr>
+      <td><strong>${esc(r.receiptNo)}</strong></td><td>${esc(r.receiptDate)}</td>
+      <td><strong>${esc(r.childName)}</strong><br><span class="hint">${esc(r.program)}</span></td>
+      <td>${esc(r.paymentFor)}</td><td>${esc(r.paymentMode)}${r.txnRef ? '<br><span class="hint">Ref: ' + esc(r.txnRef) + '</span>' : ''}</td>
+      <td class="num">${inr(r.amount)}</td>
+      <td><span class="badge ${r.status === 'Voided' ? 'b-red' : 'b-green'}">${esc(r.status)}</span></td>
+      <td><div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-navy" onclick="previewReceiptModal('${esc(r.syncKey)}')">👁️ View / Print</button>
+        ${phone ? `<a class="btn btn-sm btn-wa" target="_blank" href="https://wa.me/91${phone}?text=${encodeURIComponent(waMsg)}">💬</a>` : ''}
+        ${r.status !== 'Voided' ? `<button class="btn btn-sm btn-danger" onclick="voidReceipt('${esc(r.syncKey)}')">Void</button>` : ''}
+      </div></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="8" style="text-align:center;color:#64748B;padding:18px;">No fee receipts yet.</td></tr>';
+}
+
+function buildReceiptHtml(r) {
+  const stu = db.students.find(s => s.studentId === r.studentId) || {};
+  return `<div class="receipt-sheet">
+    <div class="receipt-top">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="../Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png" alt="Hugs and Giggles" onerror="this.style.display='none';">
+        <div>
+          <div style="font-size:18px; font-weight:900; color:#0D2B6B;">Hugs and Giggles</div>
+          <div style="font-size:11px; color:#475569;">Pre-Primary School &amp; Day Care Facility • Play • Learn • Explore • Grow</div>
+          <div style="font-size:10.5px; color:#475569;">Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="background:#0D2B6B; color:#fff; padding:4px 10px; border-radius:6px; font-size:11.5px; font-weight:800;">FEES RECEIPT</div>
+        <div style="font-size:12px; font-weight:700; margin-top:4px;">No.: ${esc(r.receiptNo)}</div>
+        <div style="font-size:11px; color:#475569;">Date: ${esc(r.receiptDate)}</div>
+      </div>
+    </div>
+    <table class="receipt-table">
+      <tr><th>Student Name</th><td><strong>${esc(r.childName)}</strong> (${esc(r.studentId)})</td><th>Academic Year</th><td>2027–28</td></tr>
+      <tr><th>Program</th><td>${esc(r.program)}</td><th>Parent Contact</th><td>${esc(stu.phone || '-')}</td></tr>
+      <tr><th>Payment Towards</th><td>${esc(r.paymentFor)}</td><th>Payment Mode</th><td>${esc(r.paymentMode)} ${r.txnRef ? '(' + esc(r.txnRef) + ')' : ''}</td></tr>
+      <tr><th>Amount Received</th><td style="font-size:16px; font-weight:900; color:#16A34A;">${inr(r.amount)}</td><th>Remaining Balance</th><td><strong>${inr(stu.balance || 0)}</strong> (Net ${inr(stu.netPayable || r.amount)})</td></tr>
+      ${r.remarks ? `<tr><th>Remarks</th><td colspan="3">${esc(r.remarks)}</td></tr>` : ''}
+    </table>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:24px; font-size:11px; color:#475569;">
+      <div>Phone / WhatsApp: +91 85117 41151 &nbsp;|&nbsp; hugsandgigglesahmd@gmail.com<br><em>Computer-generated fee receipt.</em></div>
+      <div style="text-align:center; border-top:1px solid #0D2B6B; padding-top:4px; min-width:150px; font-weight:700; color:#0D2B6B;">Authorized Signatory</div>
+    </div>
+  </div>`;
+}
+
+function previewReceiptModal(syncKey) {
+  const r = db.receipts.find(x => x.syncKey === syncKey);
+  if (!r) return;
+  const html = buildReceiptHtml(r);
+  document.getElementById('rpTitle').textContent = 'Receipt Preview — ' + r.receiptNo;
+  document.getElementById('rpBody').innerHTML = html + `
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn btn-light" onclick="closeModal('modalReceiptPreview')">Close</button>
+      <button class="btn btn-navy" onclick="printFeeReceipt('${esc(r.syncKey)}')">🖨️ Print / Save PDF</button>
+    </div>`;
+  openModal('modalReceiptPreview');
+}
+
+function printFeeReceipt(syncKey) {
+  const r = db.receipts.find(x => x.syncKey === syncKey);
+  if (!r) return;
+  document.getElementById('printArea').innerHTML = buildReceiptHtml(r);
+  window.print();
+}
+
+function voidReceipt(syncKey) {
+  if (!confirm('Void this receipt? (Audit trail is preserved and student balance updates automatically.)')) return;
+  const r = db.receipts.find(x => x.syncKey === syncKey);
+  if (r) { r.status = 'Voided'; saveDb(); showToast('Receipt voided: ' + r.receiptNo); }
+}
+
+/* ==================== EXPENSES & VENDOR ADVANCES ==================== */
+function populateExpenseCategories(selectedCat) {
+  const cats = EXPENSE_CATEGORIES[document.getElementById('expPhase').value] || EXPENSE_CATEGORIES['Pre-Launch Setup'];
+  const sel = document.getElementById('expCategory');
+  sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if (selectedCat && cats.includes(selectedCat)) sel.value = selectedCat;
+}
+
+function onExpenseStageChange() {
+  const st = document.getElementById('expStage').value;
+  document.getElementById('expAmountLabel').innerHTML = st === 'Advance Refunded'
+    ? 'Refund Received Back (₹) <span class="req">*</span>'
+    : (st === 'Advance Paid' ? 'Advance Paid Today (₹) <span class="req">*</span>' : 'Amount Paid (₹) <span class="req">*</span>');
+}
+
+function openExpenseModal(syncKey, preset) {
+  const exp = syncKey ? db.expenses.find(x => x.syncKey === syncKey) : null;
+  document.getElementById('expModalTitle').textContent = exp ? 'Edit Expense ' + exp.expenseNo : (preset && preset.paymentStage === 'Advance Refunded' ? 'Record Vendor Advance Refund' : 'Log Expense / Vendor Advance');
+  document.getElementById('expSyncKey').value = exp ? exp.syncKey : '';
+  document.getElementById('expNo').value = exp ? exp.expenseNo : '';
+  document.getElementById('expDate').value = exp ? exp.expenseDate : todayIso();
+  document.getElementById('expPhase').value = exp ? exp.phase : ((preset && preset.phase) || 'Pre-Launch Setup');
+  populateExpenseCategories(exp ? exp.category : (preset && preset.category));
+  document.getElementById('expStage').value = exp ? (exp.paymentStage || 'Full / Final Bill') : ((preset && preset.paymentStage) || 'Full / Final Bill');
+  onExpenseStageChange();
+  document.getElementById('expDesc').value = exp ? exp.description : ((preset && preset.description) || '');
+  document.getElementById('expVendor').value = exp ? exp.vendor : ((preset && preset.vendor) || '');
+  document.getElementById('expSource').value = exp ? exp.paymentSource : ((preset && preset.paymentSource) || 'School Bank');
+  const partners = db.settings.partners && db.settings.partners.length ? db.settings.partners : ['Harsha Lakhani'];
+  document.getElementById('expPaidBy').innerHTML = partners.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+  if (exp && exp.paidBy) document.getElementById('expPaidBy').value = exp.paidBy;
+  document.getElementById('expAmount').value = exp ? Math.abs(num(exp.amount)) : ((preset && preset.amount) || '');
+  document.getElementById('expQuote').value = exp ? (exp.totalQuote || '') : ((preset && preset.totalQuote) || '');
+  const qSel = document.getElementById('expLinkedQuote');
+  const quotes = db.quotations.filter(q => q.status !== 'Voided');
+  qSel.innerHTML = '<option value="">-- Not linked to a Quotation --</option>' +
+    quotes.map(q => `<option value="${esc(q.quoteNo)}">${esc(q.quoteNo)} — ${esc(q.vendor)} (${inr(q.quotedAmount)}) [${esc(q.status)}]</option>`).join('');
+  qSel.value = exp ? (exp.linkedQuoteNo || '') : ((preset && preset.linkedQuoteNo) || '');
+  document.getElementById('expGst').value = exp ? (exp.gstAmount || 0) : 0;
+  document.getElementById('expGstWrap').style.display = db.settings.gstEnabled ? 'flex' : 'none';
+  document.getElementById('expBillRef').value = exp ? exp.billRef : '';
+  openModal('modalExpense');
+}
+
+function onExpQuotePick() {
+  const qNo = document.getElementById('expLinkedQuote').value;
+  if (!qNo) return;
+  const qt = getQuotationStats().find(x => x.quoteNo === qNo);
+  if (!qt) return;
+  document.getElementById('expPhase').value = qt.phase;
+  populateExpenseCategories(qt.category);
+  document.getElementById('expVendor').value = qt.vendor;
+  document.getElementById('expQuote').value = qt.quotedAmount;
+  if (!document.getElementById('expDesc').value.trim()) document.getElementById('expDesc').value = qt.scope;
+  if (!document.getElementById('expAmount').value && qt.pendingBal > 0) document.getElementById('expAmount').value = qt.pendingBal;
+}
+
+function saveExpenseForm() {
+  const desc = document.getElementById('expDesc').value.trim();
+  const rawAmt = Math.abs(num(document.getElementById('expAmount').value));
+  const stage = document.getElementById('expStage').value;
+  if (!desc || rawAmt <= 0) { alert('Please enter Description and Amount (> 0).'); return; }
+  if ((stage === 'Advance Paid' || stage === 'Part Payment' || stage === 'Advance Refunded') && !document.getElementById('expVendor').value.trim()) {
+    alert('Please enter Vendor / Payee name to track this vendor advance.'); return;
+  }
+  const existingKey = document.getElementById('expSyncKey').value;
+  const existing = existingKey ? db.expenses.find(x => x.syncKey === existingKey) : null;
+  const source = document.getElementById('expSource').value;
+  const amount = stage === 'Advance Refunded' ? -rawAmt : rawAmt;
+  const linkedQuoteNo = document.getElementById('expLinkedQuote').value;
+  const reimbStatus = existing && existing.reimbursementStatus === 'Reimbursed' ? 'Reimbursed' : (source === 'Founder Personal' && stage !== 'Advance Refunded' ? 'Pending' : 'N/A');
+  const rec = {
+    expenseNo: document.getElementById('expNo').value || nextSeq('EXP-', db.expenses, 'expenseNo'),
+    expenseDate: document.getElementById('expDate').value || todayIso(),
+    phase: document.getElementById('expPhase').value, category: document.getElementById('expCategory').value,
+    paymentStage: stage, totalQuote: num(document.getElementById('expQuote').value),
+    linkedQuoteNo,
+    description: desc, vendor: document.getElementById('expVendor').value.trim(), paymentSource: source,
+    paidBy: document.getElementById('expPaidBy').value, amount,
+    gstAmount: db.settings.gstEnabled ? num(document.getElementById('expGst').value) : 0,
+    reimbursementStatus: reimbStatus, billRef: document.getElementById('expBillRef').value.trim(),
+    status: 'Active', updatedAt: new Date().toLocaleString('en-IN'), syncKey: existingKey || makeSyncKey('EXP')
+  };
+  if (existing) db.expenses[db.expenses.findIndex(x => x.syncKey === existingKey)] = rec;
+  else db.expenses.unshift(rec);
+
+  if (linkedQuoteNo && stage === 'Final Settlement') {
+    const q = db.quotations.find(x => x.quoteNo === linkedQuoteNo);
+    if (q) q.status = 'Completed';
+  }
+  saveDb(); closeModal('modalExpense'); showToast('Saved: ' + rec.expenseNo);
+}
+
+/* ==================== VENDOR QUOTATIONS (QUOTE VS ACTUAL SAVINGS) ==================== */
+function populateQuotationCategories(selectedCat) {
+  const cats = EXPENSE_CATEGORIES[document.getElementById('qtnPhase').value] || EXPENSE_CATEGORIES['Pre-Launch Setup'];
+  const sel = document.getElementById('qtnCategory');
+  sel.innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if (selectedCat && cats.includes(selectedCat)) sel.value = selectedCat;
+}
+
+function openQuotationModal(syncKey) {
+  const q = syncKey ? db.quotations.find(x => x.syncKey === syncKey) : null;
+  document.getElementById('qtnModalTitle').textContent = q ? ('Edit Quotation ' + q.quoteNo) : 'Add Approved Vendor Quotation';
+  document.getElementById('qtnSyncKey').value = q ? q.syncKey : '';
+  document.getElementById('qtnNo').value = q ? q.quoteNo : '';
+  document.getElementById('qtnDate').value = q ? q.quoteDate : todayIso();
+  document.getElementById('qtnPhase').value = q ? q.phase : 'Pre-Launch Setup';
+  populateQuotationCategories(q ? q.category : null);
+  document.getElementById('qtnVendor').value = q ? q.vendor : '';
+  document.getElementById('qtnPhone').value = q ? q.vendorPhone : '';
+  document.getElementById('qtnScope').value = q ? q.scope : '';
+  document.getElementById('qtnAmount').value = q ? q.quotedAmount : '';
+  document.getElementById('qtnStatus').value = q ? q.status : 'Approved';
+  document.getElementById('qtnNotes').value = q ? q.notes : '';
+  openModal('modalQuotation');
+}
+
+function saveQuotationForm() {
+  const vendor = document.getElementById('qtnVendor').value.trim();
+  const scope = document.getElementById('qtnScope').value.trim();
+  const quotedAmount = num(document.getElementById('qtnAmount').value);
+  if (!vendor || !scope || quotedAmount <= 0) {
+    alert('Please enter Vendor Name, Work Scope, and Quoted Amount (> 0).'); return;
+  }
+  const existingKey = document.getElementById('qtnSyncKey').value;
+  const existing = existingKey ? db.quotations.find(x => x.syncKey === existingKey) : null;
+  const rec = {
+    quoteNo: document.getElementById('qtnNo').value || nextSeq('QTN-', db.quotations, 'quoteNo'),
+    quoteDate: document.getElementById('qtnDate').value || todayIso(),
+    phase: document.getElementById('qtnPhase').value,
+    category: document.getElementById('qtnCategory').value,
+    vendor, vendorPhone: cleanPhone(document.getElementById('qtnPhone').value),
+    scope, quotedAmount,
+    status: document.getElementById('qtnStatus').value || 'Approved',
+    notes: document.getElementById('qtnNotes').value.trim(),
+    updatedAt: new Date().toLocaleString('en-IN'),
+    syncKey: existingKey || makeSyncKey('QTN')
+  };
+  if (existing) db.quotations[db.quotations.findIndex(x => x.syncKey === existingKey)] = rec;
+  else db.quotations.unshift(rec);
+  saveDb(); closeModal('modalQuotation'); showToast('Quotation saved: ' + rec.quoteNo);
+}
+
+function getQuotationStats() {
+  return db.quotations.filter(q => q.status !== 'Voided').map(q => {
+    const linkedExps = db.expenses.filter(e => e.status !== 'Voided' && e.linkedQuoteNo === q.quoteNo);
+    const actualPaid = linkedExps.reduce((a, e) => a + num(e.amount), 0);
+    const diff = num(q.quotedAmount) - actualPaid;
+    const isCompleted = q.status === 'Completed';
+    const pendingBal = isCompleted ? 0 : Math.max(0, diff);
+    const savings = isCompleted ? diff : null;
+    const savingsPct = (isCompleted && num(q.quotedAmount) > 0) ? Math.round((diff / num(q.quotedAmount)) * 1000) / 10 : 0;
+    return Object.assign({}, q, { actualPaid, pendingBal, savings, savingsPct, payCount: linkedExps.length });
+  });
+}
+
+function renderQuotations() {
+  const all = getQuotationStats();
+  const f = document.getElementById('quoteStatusFilter').value;
+  const list = all.filter(q => !f || q.status === f);
+  const totQuoted = all.reduce((a, q) => a + num(q.quotedAmount), 0);
+  const totPaid = all.reduce((a, q) => a + num(q.actualPaid), 0);
+  const totPending = all.reduce((a, q) => a + num(q.pendingBal), 0);
+  const completed = all.filter(q => q.status === 'Completed');
+  const totSaved = completed.reduce((a, q) => a + num(q.savings), 0);
+
+  document.getElementById('quoteSummaryBadges').innerHTML =
+    `<span class="badge b-navy">Approved Quotes: ${inr(totQuoted)}</span> ` +
+    `<span class="badge b-orange">Actual Paid: ${inr(totPaid)}</span> ` +
+    `<span class="badge b-yellow">Open Pending: ${inr(totPending)}</span> ` +
+    `<span class="badge ${totSaved >= 0 ? 'b-green' : 'b-red'}">${totSaved >= 0 ? 'Discounts Saved: ' + inr(totSaved) : 'Over Quote: ' + inr(Math.abs(totSaved))}</span>`;
+
+  document.getElementById('quoteTableBody').innerHTML = list.length ? list.map(q => {
+    const isDone = q.status === 'Completed';
+    let varHtml = '';
+    if (!isDone) {
+      varHtml = q.pendingBal > 0
+        ? `<span class="badge b-yellow">Pending Bal: ${inr(q.pendingBal)}</span>`
+        : `<span class="badge b-sky">Paid ≥ Quote (Click ✓ Complete)</span>`;
+    } else if (q.savings > 0) {
+      varHtml = `<span class="badge b-green">Saved ${inr(q.savings)} (${q.savingsPct}% OFF)</span>`;
+    } else if (q.savings < 0) {
+      varHtml = `<span class="badge b-red">+${inr(Math.abs(q.savings))} Over Quote</span>`;
+    } else {
+      varHtml = `<span class="badge b-muted">Exact Match (₹0 diff)</span>`;
+    }
+    return `<tr>
+      <td><strong>${esc(q.quoteNo)}</strong><br><span class="hint">${esc(q.quoteDate)}</span></td>
+      <td><strong>${esc(q.vendor)}</strong>${q.vendorPhone ? ' • <span class="hint">' + esc(q.vendorPhone) + '</span>' : ''}<br><span class="hint">${esc(q.category)}: ${esc(q.scope)}</span></td>
+      <td><span class="badge ${isDone ? 'b-green' : 'b-sky'}">${isDone ? 'Completed ✓' : 'Approved (Open)'}</span><br><span class="hint">${q.payCount} payment(s)</span></td>
+      <td class="num">${inr(q.quotedAmount)}</td>
+      <td class="num">${inr(q.actualPaid)}</td>
+      <td class="num">${varHtml}</td>
+      <td><div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-orange" onclick="payAgainstQuote('${esc(q.quoteNo)}')">💳 Pay</button>
+        ${!isDone ? `<button class="btn btn-sm btn-green" onclick="markQuotationCompleted('${esc(q.syncKey)}')">✓ Complete</button>` : ''}
+        <button class="btn btn-sm btn-light" onclick="openQuotationModal('${esc(q.syncKey)}')">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="voidQuotation('${esc(q.syncKey)}')">Void</button>
+      </div></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748B;padding:18px;">No approved quotations yet. Click "+ Add Quotation" to log a vendor quote before paying.</td></tr>';
+}
+
+function payAgainstQuote(quoteNo) {
+  const q = getQuotationStats().find(x => x.quoteNo === quoteNo); if (!q) return;
+  openExpenseModal(null, {
+    linkedQuoteNo: q.quoteNo,
+    vendor: q.vendor,
+    phase: q.phase,
+    category: q.category,
+    totalQuote: q.quotedAmount,
+    paymentStage: q.actualPaid === 0 ? 'Advance Paid' : 'Final Settlement',
+    amount: q.pendingBal > 0 ? q.pendingBal : '',
+    description: q.scope
+  });
+}
+
+function markQuotationCompleted(syncKey) {
+  const q = db.quotations.find(x => x.syncKey === syncKey); if (!q) return;
+  if (!confirm(`Mark "${q.quoteNo} (${q.vendor})" Completed and lock discount/savings calculation?`)) return;
+  q.status = 'Completed';
+  saveDb();
+  showToast('Quotation completed & savings locked!');
+}
+
+function voidQuotation(syncKey) {
+  if (!confirm('Void this quotation? (Linked expense payments stay intact.)')) return;
+  const q = db.quotations.find(x => x.syncKey === syncKey);
+  if (q) { q.status = 'Voided'; saveDb(); showToast('Quotation voided'); }
+}
+
+function getVendorSummaries() {
+  const groups = {};
+  db.expenses.filter(e => e.status !== 'Voided' && (e.vendor || '').trim()).slice().reverse().forEach(e => {
+    const rawName = e.vendor.trim(), key = rawName.toLowerCase();
+    if (!groups[key]) groups[key] = { vendor: rawName, phase: e.phase, category: e.category, lastDate: e.expenseDate, totalPaid: 0, openAdvanceAmt: 0, totalQuote: 0, isOpen: false, lastStage: 'Full / Final Bill', lastSource: e.paymentSource, count: 0 };
+    const g = groups[key];
+    g.vendor = rawName; g.phase = e.phase; g.category = e.category; g.lastDate = e.expenseDate; g.lastSource = e.paymentSource;
+    g.count += 1; g.totalPaid += num(e.amount);
+    if (num(e.totalQuote) > g.totalQuote) g.totalQuote = num(e.totalQuote);
+    const st = e.paymentStage || 'Full / Final Bill'; g.lastStage = st;
+    if (st === 'Advance Paid' || st === 'Part Payment') { g.isOpen = true; g.openAdvanceAmt += num(e.amount); }
+    else if (st === 'Final Settlement') { g.isOpen = false; g.openAdvanceAmt = 0; }
+    else if (st === 'Advance Refunded') { g.openAdvanceAmt = Math.max(0, g.openAdvanceAmt + num(e.amount)); if (g.openAdvanceAmt <= 0 || g.totalPaid <= 0) g.isOpen = false; }
+  });
+  return Object.values(groups).sort((a, b) => (b.isOpen - a.isOpen) || String(b.lastDate).localeCompare(String(a.lastDate)));
+}
+
+function renderVendorLedger() {
+  const all = getVendorSummaries(), openList = all.filter(v => v.isOpen);
+  const openTotal = openList.reduce((a, v) => a + Math.max(0, v.openAdvanceAmt), 0);
+  document.getElementById('vendorAdvSummaryBadges').innerHTML = `<span class="badge ${openList.length ? 'b-orange' : 'b-green'}">Open Advances: ${inr(openTotal)} (${openList.length} vendor${openList.length === 1 ? '' : 's'})</span>`;
+  const mode = document.getElementById('vendorLedgerFilter').value;
+  const shown = mode === 'open' ? openList : all;
+  document.getElementById('vendorLedgerBody').innerHTML = shown.length ? shown.map(v => {
+    const estBal = v.totalQuote > 0 ? Math.max(0, v.totalQuote - v.totalPaid) : null;
+    const stBadge = v.isOpen ? 'b-orange' : (v.lastStage === 'Advance Refunded' ? 'b-sky' : 'b-green');
+    const stText = v.isOpen ? (v.lastStage === 'Part Payment' ? 'Part Paid (Open)' : 'Advance Open') : (v.lastStage === 'Advance Refunded' ? 'Refunded' : 'Settled');
+    const vEsc = esc(v.vendor);
+    return `<tr>
+      <td><strong>${vEsc}</strong><br><span class="hint">${v.count} entr${v.count === 1 ? 'y' : 'ies'}</span></td>
+      <td>${esc(v.category)}<br><span class="hint">Last: ${esc(v.lastDate)}</span></td>
+      <td><span class="badge ${stBadge}">${stText}</span></td>
+      <td class="num">${v.totalQuote > 0 ? inr(v.totalQuote) : '—'}</td>
+      <td class="num">${inr(v.totalPaid)}</td>
+      <td class="num" style="color:${estBal > 0 ? 'var(--danger)' : 'var(--muted)'};">${estBal !== null ? inr(estBal) : '—'}</td>
+      <td><div style="display:flex; gap:5px; flex-wrap:wrap;" data-vendor="${vEsc}">
+        <button class="btn btn-sm btn-navy" onclick="payVendorNext(this.parentElement.dataset.vendor)">💳 Pay Next</button>
+        ${v.isOpen ? `<button class="btn btn-sm btn-green" onclick="markVendorSettled(this.parentElement.dataset.vendor)">✓ Settled</button>` : ''}
+        ${v.isOpen && v.totalPaid > 0 ? `<button class="btn btn-sm btn-sky" onclick="refundVendorAdvance(this.parentElement.dataset.vendor)">↩️ Refund</button>` : ''}
+      </div></td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="7" style="text-align:center;color:#64748B;padding:16px;">${mode === 'open' ? 'No open vendor advances right now.' : 'No vendor expenses logged yet.'}</td></tr>`;
+}
+
+function payVendorNext(vendorName) {
+  const v = getVendorSummaries().find(x => x.vendor === vendorName); if (!v) return;
+  openExpenseModal(null, { vendor: v.vendor, phase: v.phase, category: v.category, paymentSource: v.lastSource, paymentStage: 'Final Settlement', totalQuote: v.totalQuote || '', amount: v.totalQuote > 0 ? Math.max(0, v.totalQuote - v.totalPaid) : '', description: `Final Settlement — ${v.category}` });
+}
+function refundVendorAdvance(vendorName) {
+  const v = getVendorSummaries().find(x => x.vendor === vendorName); if (!v) return;
+  openExpenseModal(null, { vendor: v.vendor, phase: v.phase, category: v.category, paymentSource: v.lastSource, paymentStage: 'Advance Refunded', totalQuote: v.totalQuote || '', amount: Math.max(0, v.openAdvanceAmt || v.totalPaid), description: `Advance Refunded by ${v.vendor}` });
+}
+function markVendorSettled(vendorName) {
+  if (!confirm(`Mark all open advances for "${vendorName}" as Final Settlement (Closed)?`)) return;
+  db.expenses.forEach(e => { if (e.status !== 'Voided' && (e.vendor || '').trim().toLowerCase() === vendorName.toLowerCase() && (e.paymentStage === 'Advance Paid' || e.paymentStage === 'Part Payment')) e.paymentStage = 'Final Settlement'; });
+  saveDb(); showToast('Marked settled: ' + vendorName);
+}
+
+function renderExpenses() {
+  const q = (document.getElementById('expSearch').value || '').toLowerCase();
+  const pf = document.getElementById('expPhaseFilter').value, stf = document.getElementById('expStageFilter').value,
+        sf = document.getElementById('expSourceFilter').value, mf = document.getElementById('expMonthFilter').value;
+  const list = db.expenses.filter(e => {
+    if (e.status === 'Voided') return false;
+    const st = e.paymentStage || 'Full / Final Bill';
+    return (!q || `${e.expenseNo} ${e.category} ${e.description} ${e.vendor} ${e.billRef} ${st}`.toLowerCase().includes(q)) &&
+           (!pf || e.phase === pf) && (!stf || (stf === 'OPEN' ? (st === 'Advance Paid' || st === 'Part Payment') : st === stf)) &&
+           (!sf || e.paymentSource === sf) && (!mf || (e.expenseDate || '').startsWith(mf));
+  });
+  const tot = list.reduce((a, e) => a + num(e.amount), 0), pre = list.filter(e => e.phase === 'Pre-Launch Setup').reduce((a, e) => a + num(e.amount), 0), ops = list.filter(e => e.phase === 'Monthly Operations').reduce((a, e) => a + num(e.amount), 0);
+  document.getElementById('expSummaryBar').innerHTML = `<span class="badge b-navy">Net: ${inr(tot)}</span> <span class="badge b-purple">Setup: ${inr(pre)}</span> <span class="badge b-orange">Ops: ${inr(ops)}</span>`;
+  document.getElementById('expTableBody').innerHTML = list.length ? list.map(e => {
+    const st = e.paymentStage || 'Full / Final Bill', isRef = st === 'Advance Refunded' || num(e.amount) < 0;
+    const stBadge = (st === 'Advance Paid' || st === 'Part Payment') ? 'b-yellow' : (isRef ? 'b-green' : 'b-muted');
+    const rBadge = e.reimbursementStatus === 'Pending' ? '<span class="badge b-orange">Reimb. Pending</span>' : (e.reimbursementStatus === 'Reimbursed' ? '<span class="badge b-green">Reimbursed ✓</span>' : '<span class="hint">—</span>');
+    return `<tr>
+      <td><strong>${esc(e.expenseNo)}</strong><br><span class="hint">${esc(e.expenseDate)}</span></td>
+      <td><span class="badge ${e.phase === 'Pre-Launch Setup' ? 'b-purple' : 'b-orange'}">${esc(e.phase)}</span><br><span class="badge ${stBadge}" style="margin-top:3px;">${esc(st)}</span></td>
+      <td><strong>${esc(e.category)}</strong> — ${esc(e.description)}${e.vendor ? '<br><span class="hint">Vendor: <strong>' + esc(e.vendor) + '</strong></span>' : ''}${e.linkedQuoteNo ? ' • <span class="badge b-navy">' + esc(e.linkedQuoteNo) + '</span>' : ''}${e.totalQuote > 0 ? ' • <span class="hint">Quote: ' + inr(e.totalQuote) + '</span>' : ''}</td>
+      <td>${esc(e.paymentSource)}<br><span class="hint">By: ${esc(e.paidBy)}</span></td>
+      <td class="num" style="color:${isRef ? 'var(--green)' : 'inherit'};">${isRef ? '+' + inr(Math.abs(num(e.amount))) : inr(e.amount)}</td>
+      <td>${rBadge}</td>
+      <td><div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-light" onclick="openExpenseModal('${esc(e.syncKey)}')">✏️</button>
+        ${e.reimbursementStatus === 'Pending' ? `<button class="btn btn-sm btn-purple" onclick="markExpenseReimbursed('${esc(e.syncKey)}')">💸 Reimburse</button>` : ''}
+        <button class="btn btn-sm btn-danger" onclick="voidExpense('${esc(e.syncKey)}')">Void</button>
+      </div></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748B;padding:18px;">No expenses logged yet. Click "+ Add Expense / Advance" to record setup bills or vendor advances.</td></tr>';
+  renderVendorLedger();
+  renderQuotations();
+}
+
+function markExpenseReimbursed(syncKey) {
+  const exp = db.expenses.find(x => x.syncKey === syncKey); if (!exp) return;
+  const mode = confirm(`Reimburse ${inr(exp.amount)} to ${exp.paidBy} from School Bank? (Click Cancel to reimburse from Cash Box)`) ? 'School Bank' : 'Cash Box';
+  exp.reimbursementStatus = 'Reimbursed';
+  db.capital.unshift({ entryId: nextSeq('CAP-', db.capital, 'entryId'), date: todayIso(), personName: exp.paidBy || 'Harsha Lakhani', entryType: 'Reimbursement Paid', paymentMode: mode, amount: num(exp.amount), notes: `Reimbursed ${exp.expenseNo}: ${exp.description}`, status: 'Active', updatedAt: new Date().toLocaleString('en-IN'), syncKey: makeSyncKey('CAP') });
+  saveDb(); showToast('Reimbursed via ' + mode);
+}
+function voidExpense(syncKey) { if (confirm('Void this expense entry?')) { const e = db.expenses.find(x => x.syncKey === syncKey); if (e) { e.status = 'Voided'; saveDb(); showToast('Expense voided'); } } }
+
+/* ==================== SALARIES & CAPITAL ==================== */
+function openRosterModal() { renderRosterList(); openModal('modalRoster'); }
+function addRosterStaff() {
+  const name = document.getElementById('rosName').value.trim(), role = document.getElementById('rosRole').value.trim() || 'Teacher', baseSalary = num(document.getElementById('rosBase').value);
+  if (!name) { alert('Enter staff name.'); return; }
+  db.settings.staffRoster = db.settings.staffRoster || []; db.settings.staffRoster.push({ name, role, baseSalary });
+  localStorage.setItem('HG_SETTINGS_DIRTY', '1');
+  document.getElementById('rosName').value = ''; document.getElementById('rosRole').value = ''; document.getElementById('rosBase').value = '';
+  saveDb(); renderRosterList();
+}
+function removeRosterStaff(idx) { db.settings.staffRoster.splice(idx, 1); localStorage.setItem('HG_SETTINGS_DIRTY', '1'); saveDb(); renderRosterList(); }
+function renderRosterList() {
+  const r = db.settings.staffRoster || [];
+  document.getElementById('rosterListWrap').innerHTML = r.length ? `<div class="table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th class="num">Base</th><th></th></tr></thead><tbody>${r.map((s, i) => `<tr><td>${esc(s.name)}</td><td>${esc(s.role)}</td><td class="num">${inr(s.baseSalary)}</td><td><button class="btn btn-sm btn-danger" onclick="removeRosterStaff(${i})">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="hint">No staff saved yet.</div>';
+}
+function openSalaryModal() {
+  const r = db.settings.staffRoster || [];
+  document.getElementById('salRosterPick').innerHTML = '<option value="">-- Enter manually or select staff --</option>' + r.map((s, i) => `<option value="${i}">${esc(s.name)} (${esc(s.role)} — ${inr(s.baseSalary)})</option>`).join('');
+  document.getElementById('salMonth').value = thisMonthIso(); document.getElementById('salDate').value = todayIso();
+  document.getElementById('salName').value = ''; document.getElementById('salRole').value = '';
+  document.getElementById('salBase').value = 0; document.getElementById('salBonus').value = 0; document.getElementById('salDed').value = 0; document.getElementById('salNotes').value = '';
+  calcNetSalary(); openModal('modalSalary');
+}
+function applyRosterToSalary() {
+  const idx = document.getElementById('salRosterPick').value; if (idx === '') return;
+  const s = (db.settings.staffRoster || [])[Number(idx)]; if (!s) return;
+  document.getElementById('salName').value = s.name; document.getElementById('salRole').value = s.role; document.getElementById('salBase').value = s.baseSalary; calcNetSalary();
+}
+function calcNetSalary() { document.getElementById('salNetPreview').textContent = inr(Math.max(0, num(document.getElementById('salBase').value) + num(document.getElementById('salBonus').value) - num(document.getElementById('salDed').value))); }
+function saveSalaryForm() {
+  const staffName = document.getElementById('salName').value.trim(), salaryMonth = document.getElementById('salMonth').value;
+  if (!staffName || !salaryMonth) { alert('Enter Staff Name and Salary Month.'); return; }
+  const baseSalary = num(document.getElementById('salBase').value), bonus = num(document.getElementById('salBonus').value), deduction = num(document.getElementById('salDed').value);
+  db.salaries.unshift({ salaryId: nextSeq('SAL-', db.salaries, 'salaryId'), salaryMonth, paidDate: document.getElementById('salDate').value || todayIso(), staffName, role: document.getElementById('salRole').value.trim(), baseSalary, bonus, deduction, netPaid: Math.max(0, baseSalary + bonus - deduction), paymentSource: document.getElementById('salSource').value, notes: document.getElementById('salNotes').value.trim(), status: 'Active', updatedAt: new Date().toLocaleString('en-IN'), syncKey: makeSyncKey('SAL') });
+  saveDb(); closeModal('modalSalary'); showToast('Salary payout saved');
+}
+function onCapTypeChange() {
+  const t = document.getElementById('capType').value;
+  const isLoan = t === 'Loan Received' || t === 'Loan Repayment';
+  document.getElementById('capPersonLabel').innerHTML = isLoan
+    ? 'Lender Name (Person / Bank) <span class="req">*</span>'
+    : 'Owner / Partner Name <span class="req">*</span>';
+  if (isLoan && (db.settings.partners || []).includes(document.getElementById('capPerson').value)) {
+    document.getElementById('capPerson').value = '';
+  }
+}
+function openCapitalModal(preset) {
+  const partners = db.settings.partners && db.settings.partners.length ? db.settings.partners : ['Harsha Lakhani'];
+  const lenders = Object.values(computeMetrics('all').loanMap || {}).map(l => l.lender);
+  const opts = Array.from(new Set([...partners, ...lenders]));
+  document.getElementById('capPersonList').innerHTML = opts.map(p => `<option value="${esc(p)}">`).join('');
+  document.getElementById('capDate').value = todayIso();
+  document.getElementById('capType').value = (preset && preset.entryType) || 'Capital Introduced';
+  document.getElementById('capPerson').value = (preset && preset.personName) || (document.getElementById('capType').value.includes('Loan') ? '' : partners[0]);
+  document.getElementById('capAmount').value = (preset && preset.amount) || '';
+  document.getElementById('capNotes').value = (preset && preset.notes) || '';
+  onCapTypeChange();
+  openModal('modalCapital');
+}
+function saveCapitalForm() {
+  const personName = document.getElementById('capPerson').value.trim();
+  const amount = num(document.getElementById('capAmount').value);
+  if (!personName || amount <= 0) { alert('Enter a valid Person / Lender Name and Amount (> 0).'); return; }
+  db.capital.unshift({ entryId: nextSeq('CAP-', db.capital, 'entryId'), date: document.getElementById('capDate').value || todayIso(), personName, entryType: document.getElementById('capType').value, paymentMode: document.getElementById('capMode').value, amount, notes: document.getElementById('capNotes').value.trim(), status: 'Active', updatedAt: new Date().toLocaleString('en-IN'), syncKey: makeSyncKey('CAP') });
+  saveDb(); closeModal('modalCapital'); showToast('Entry saved');
+}
+function renderSalCap() {
+  const activeSal = db.salaries.filter(s => s.status !== 'Voided');
+  document.getElementById('salTableBody').innerHTML = activeSal.length ? activeSal.map(s => `<tr><td><strong>${esc(s.salaryMonth)}</strong><br><span class="hint">${esc(s.paidDate)}</span></td><td><strong>${esc(s.staffName)}</strong><br><span class="hint">${esc(s.role)}</span></td><td>${esc(s.paymentSource)}</td><td class="num">${inr(s.netPaid)}</td><td><button class="btn btn-sm btn-danger" onclick="voidSalary('${esc(s.syncKey)}')">Void</button></td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748B;padding:16px;">No salary payouts yet.</td></tr>';
+  const m = computeMetrics('all');
+  const pRows = Object.entries(m.partnerMap).map(([name, d]) => `<tr><td><strong>${esc(name)}</strong></td><td class="num">${inr(d.capitalIn)}</td><td class="num">${inr(Math.max(0, d.personalPaid - d.reimbursed))}</td><td class="num">${inr(d.drawings)}</td></tr>`).join('');
+  const loans = Object.values(m.loanMap || {});
+  const lRows = loans.map(l => {
+    const bal = Math.max(0, l.received - l.repaid);
+    return `<tr><td><strong>${esc(l.lender)}</strong></td><td class="num">${inr(l.received)}</td><td class="num">${inr(l.repaid)}</td><td class="num" style="color:${bal > 0 ? 'var(--danger)' : 'var(--green)'};">${inr(bal)}</td><td data-lender="${esc(l.lender)}" data-bal="${bal}">${bal > 0 ? `<button class="btn btn-sm btn-navy" onclick="openCapitalModal({entryType:'Loan Repayment', personName:this.parentElement.dataset.lender, amount:this.parentElement.dataset.bal, notes:'Loan repayment'})">💳 Repay</button>` : '<span class="badge b-green">Cleared ✓</span>'}</td></tr>`;
+  }).join('');
+  document.getElementById('capStandingTable').innerHTML = `
+    <div class="table-wrap" style="margin-bottom:10px;"><table><thead><tr><th>Owner / Partner</th><th class="num">Capital In</th><th class="num">Reimb. Due</th><th class="num">Drawings</th></tr></thead><tbody>${pRows}</tbody></table></div>
+    ${loans.length ? `<div class="table-wrap"><table><thead><tr><th>Project Loan Lender</th><th class="num">Borrowed</th><th class="num">Repaid</th><th class="num">Balance Due</th><th></th></tr></thead><tbody>${lRows}</tbody></table></div>` : ''}`;
+  const activeCap = db.capital.filter(c => c.status !== 'Voided');
+  document.getElementById('capTableBody').innerHTML = activeCap.length ? activeCap.map(c => `<tr><td><strong>${esc(c.date)}</strong><br><span class="hint">${esc(c.entryId)}</span></td><td><strong>${esc(c.personName)}</strong><br><span class="badge ${c.entryType.includes('Loan') ? 'b-sky' : 'b-purple'}">${esc(c.entryType)}</span></td><td>${esc(c.paymentMode)}</td><td class="num">${inr(c.amount)}</td><td><button class="btn btn-sm btn-danger" onclick="voidCapital('${esc(c.syncKey)}')">Void</button></td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748B;padding:16px;">No capital or loan entries yet.</td></tr>';
+}
+function voidSalary(k) { if (confirm('Void this salary entry?')) { const x = db.salaries.find(s => s.syncKey === k); if (x) { x.status = 'Voided'; saveDb(); } } }
+function voidCapital(k) { if (confirm('Void this capital entry?')) { const x = db.capital.find(c => c.syncKey === k); if (x) { x.status = 'Voided'; saveDb(); } } }
+
+/* ==================== ACCOUNTING, DAYBOOK, PDF PACK & .XLSX EXPORTS ==================== */
+function populateMonthFilters() {
+  const months = new Set();
+  db.receipts.forEach(r => { if (r.receiptDate) months.add(r.receiptDate.slice(0, 7)); });
+  db.expenses.forEach(e => { if (e.expenseDate) months.add(e.expenseDate.slice(0, 7)); });
+  db.salaries.forEach(s => { if (s.paidDate) months.add(s.paidDate.slice(0, 7)); });
+  db.capital.forEach(c => { if (c.date) months.add(c.date.slice(0, 7)); });
+  const sorted = Array.from(months).sort().reverse();
+  const expSel = document.getElementById('expMonthFilter'), prevExp = expSel.value;
+  expSel.innerHTML = '<option value="">All Months</option>' + sorted.map(m => `<option value="${m}">${m}</option>`).join(''); expSel.value = prevExp;
+  const accSel = document.getElementById('accPeriodFilter'), prevAcc = accSel.value || 'all';
+  accSel.innerHTML = '<option value="all">All Time</option>' +
+    '<option value="FY2026-27">FY 2026–27 (01 Apr 2026 – 31 Mar 2027)</option>' +
+    '<option value="FY2027-28">FY 2027–28 (01 Apr 2027 – 31 Mar 2028)</option>' +
+    sorted.map(m => `<option value="${m}">Month: ${m}</option>`).join('') +
+    '<option value="custom">Custom Date Range...</option>';
+  accSel.value = prevAcc;
+}
+
+function buildDaybook(rng) {
+  const m = computeMetrics(rng);
+  let runCash = m.openCash, runBank = m.openBank;
+  const txns = [];
+  m.filtered.receipts.forEach(r => txns.push({
+    date: r.receiptDate || '', voucher: r.receiptNo, module: 'Fee Receipt',
+    desc: `${r.childName} (${r.program}) — ${r.paymentFor}${r.txnRef ? ' [Ref: ' + r.txnRef + ']' : ''}`,
+    acct: r.paymentMode === 'Cash Box' ? 'Cash Box' : 'Bank/UPI',
+    rawMode: r.paymentMode, inAmt: num(r.amount), outAmt: 0
+  }));
+  m.filtered.expenses.forEach(e => {
+    const a = num(e.amount);
+    const isRef = a < 0 || e.paymentStage === 'Advance Refunded';
+    txns.push({
+      date: e.expenseDate || '', voucher: e.expenseNo, module: isRef ? 'Vendor Refund' : 'Expense',
+      desc: `${e.category}: ${e.description}${e.vendor ? ' (' + e.vendor + ')' : ''} [${e.paymentStage || 'Full Bill'}]`,
+      acct: e.paymentSource === 'Cash Box' ? 'Cash Box' : (e.paymentSource === 'Founder Personal' ? 'Founder Personal' : 'Bank/UPI'),
+      rawMode: e.paymentSource, inAmt: isRef ? Math.abs(a) : 0, outAmt: isRef ? 0 : a
+    });
+  });
+  m.filtered.salaries.forEach(s => txns.push({
+    date: s.paidDate || '', voucher: s.salaryId, module: 'Salary',
+    desc: `${s.staffName} (${s.role || 'Staff'}) — ${s.salaryMonth}`,
+    acct: s.paymentSource === 'Cash Box' ? 'Cash Box' : 'Bank/UPI',
+    rawMode: s.paymentSource, inAmt: 0, outAmt: num(s.netPaid)
+  }));
+  m.filtered.capital.forEach(c => {
+    const isIn = c.entryType === 'Capital Introduced' || c.entryType === 'Loan Received';
+    txns.push({
+      date: c.date || '', voucher: c.entryId, module: c.entryType,
+      desc: `${c.personName}${c.notes ? ' — ' + c.notes : ''}`,
+      acct: c.paymentMode === 'Cash Box' ? 'Cash Box' : 'Bank/UPI',
+      rawMode: c.paymentMode, inAmt: isIn ? num(c.amount) : 0, outAmt: isIn ? 0 : num(c.amount)
+    });
+  });
+
+  txns.sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.voucher).localeCompare(String(b.voucher)));
+  const rows = [];
+  if (rng.from) {
+    rows.push({
+      date: rng.from, voucher: 'OPEN-BAL', module: 'Opening b/f',
+      desc: 'Opening Cash & Bank Balances brought forward', acct: 'Cash + Bank',
+      inAmt: 0, outAmt: 0, cashBal: runCash, bankBal: runBank, isOpening: true
+    });
+  }
+  txns.forEach(t => {
+    if (t.acct === 'Cash Box') runCash += t.inAmt - t.outAmt;
+    else if (t.acct === 'Bank/UPI') runBank += t.inAmt - t.outAmt;
+    rows.push(Object.assign({}, t, { cashBal: runCash, bankBal: runBank }));
+  });
+  return { metrics: m, rows };
+}
+
+function buildAccountingSummaryHtml(m) {
+  const modeRows = Object.entries(m.feeByMode).map(([k, v]) => `<tr><td>Fee Collection (${esc(k)})</td><td class="num">${inr(v)}</td></tr>`).join('') || '<tr><td>Fee Collection</td><td class="num">₹0</td></tr>';
+  const expRows = Object.entries(m.expByCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${inr(v)}</td></tr>`).join('');
+  return `<div class="grid-2">
+    <div>
+      <h3 style="font-size:13.5px; color:var(--navy); margin-bottom:8px;">Income &amp; Expense Summary (${esc(m.rangeLabel)})</h3>
+      <div class="table-wrap"><table><thead><tr><th>Income / Expense Head</th><th class="num">Amount (₹)</th></tr></thead><tbody>
+        ${modeRows}
+        <tr style="background:#DCFCE7; font-weight:800;"><td>Total Income (Fees Collected)</td><td class="num">${inr(m.feeTotal)}</td></tr>
+        <tr><td colspan="2" style="background:#FFF7ED; font-weight:800; color:#9A3412;">Expenses &amp; Salaries Breakdown</td></tr>
+        ${expRows}
+        <tr><td>Staff Salaries</td><td class="num">${inr(m.salTotal)}</td></tr>
+        <tr style="background:#FEE2E2; font-weight:800;"><td>Total Expenses + Salaries (Setup ${inr(m.expPre)} + Ops ${inr(m.expOps)} + Sal ${inr(m.salTotal)})</td><td class="num">${inr(m.expTotal + m.salTotal)}</td></tr>
+        <tr style="background:#EEF4FF; font-weight:900; color:var(--navy);"><td>Operating Surplus / Deficit (Excl. Pre-Launch)</td><td class="num">${inr(m.netOperatingSurplus)}</td></tr>
+        <tr style="background:#FEFCE8; font-weight:900;"><td>Overall Net Cashflow (Incl. Pre-Launch)</td><td class="num">${inr(m.netOverallSurplus)}</td></tr>
+      </tbody></table></div>
+    </div>
+    <div>
+      <h3 style="font-size:13.5px; color:var(--navy); margin-bottom:8px;">Cash Box &amp; School Bank Reconciliation</h3>
+      <div class="table-wrap"><table><thead><tr><th>Account</th><th class="num">Opening</th><th class="num">Inflow</th><th class="num">Outflow</th><th class="num">Closing</th></tr></thead><tbody>
+        <tr><td><strong>💵 Cash Box</strong></td><td class="num">${inr(m.openCash)}</td><td class="num">${inr(m.cashIn)}</td><td class="num">${inr(m.cashOut)}</td><td class="num" style="color:var(--green);">${inr(m.cashBal)}</td></tr>
+        <tr><td><strong>🏦 Bank / UPI</strong></td><td class="num">${inr(m.openBank)}</td><td class="num">${inr(m.bankIn)}</td><td class="num">${inr(m.bankOut)}</td><td class="num" style="color:var(--sky);">${inr(m.bankBal)}</td></tr>
+        <tr style="background:#EEF4FF; font-weight:900;"><td>Combined Liquid</td><td class="num">${inr(m.openCash + m.openBank)}</td><td class="num">${inr(m.cashIn + m.bankIn)}</td><td class="num">${inr(m.cashOut + m.bankOut)}</td><td class="num">${inr(m.cashBal + m.bankBal)}</td></tr>
+      </tbody></table></div>
+      <div class="info-box" style="margin-top:12px;"><strong>CA / Audit Notes:</strong><br>• Pre-Launch Setup (${inr(m.expPre)}) is separated from Monthly Ops (${inr(m.expOps)}).<br>• Pending Student Fees: <strong>${inr(m.totalStuPending)}</strong> &nbsp;|&nbsp; Period Capital In: <strong>${inr(m.capIn)}</strong> &nbsp;|&nbsp; Period Net Loan: <strong>${inr(m.loanOutstanding)}</strong>.</div>
+    </div>
+  </div>`;
+}
+
+function renderAccounting() {
+  const rng = getActivePeriodRange();
+  const { metrics: m, rows } = buildDaybook(rng);
+  document.getElementById('accountingReportArea').innerHTML = buildAccountingSummaryHtml(m);
+  document.getElementById('daybookCountBadge').textContent = `${rows.length} ledger row(s) • ${rng.label}`;
+  document.getElementById('daybookTableBody').innerHTML = rows.length ? rows.map(r => `<tr style="${r.isOpening ? 'background:#FEFCE8; font-weight:800;' : ''}">
+    <td>${esc(r.date)}</td><td><strong>${esc(r.voucher)}</strong></td>
+    <td><span class="badge b-navy">${esc(r.module)}</span> ${esc(r.desc)}</td>
+    <td>${esc(r.rawMode || r.acct)}</td>
+    <td class="num" style="color:var(--green);">${r.inAmt > 0 ? '+' + inr(r.inAmt) : '—'}</td>
+    <td class="num" style="color:var(--danger);">${r.outAmt > 0 ? '-' + inr(r.outAmt) : '—'}</td>
+    <td class="num">${inr(r.cashBal)}</td>
+    <td class="num">${inr(r.bankBal)}</td>
+  </tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:#64748B;padding:16px;">No financial entries in this period.</td></tr>';
+}
+
+function printAccountingReport() {
+  const rng = getActivePeriodRange(), m = computeMetrics(rng);
+  document.getElementById('printArea').innerHTML = `<div style="padding:10px 18px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #0D2B6B; padding-bottom:10px; margin-bottom:14px;">
+      <div><h2 style="color:#0D2B6B;">Hugs and Giggles — Summary Financial Report (${esc(rng.label)})</h2><div style="font-size:12px; color:#475569;">${esc(db.settings.entityType)} • Hall 2, 2nd Floor, Parthvi Prime, Kasindra, Ahmedabad – 382210</div></div>
+      <div style="font-size:12px; color:#475569;">Printed: ${new Date().toLocaleDateString('en-IN')}</div>
+    </div>${buildAccountingSummaryHtml(m)}</div>`;
+  window.print();
+}
+
+function printCompleteAccountsPack() {
+  const rng = getActivePeriodRange();
+  const { metrics: m, rows } = buildDaybook(rng);
+  const allM = computeMetrics('all');
+  const openVendors = getVendorSummaries().filter(v => v.isOpen);
+  const pendingStudents = db.students.filter(s => num(s.balance) > 0);
+  const partnerRows = Object.entries(allM.partnerMap).map(([name, d]) => `<tr><td><strong>${esc(name)}</strong></td><td class="num">${inr(d.capitalIn)}</td><td class="num">${inr(d.personalPaid)}</td><td class="num">${inr(d.reimbursed)}</td><td class="num">${inr(Math.max(0, d.personalPaid - d.reimbursed))}</td><td class="num">${inr(d.drawings)}</td></tr>`).join('');
+  const loanRows = Object.values(allM.loanMap || {}).map(l => `<tr><td><strong>${esc(l.lender)}</strong></td><td class="num">${inr(l.received)}</td><td class="num">${inr(l.repaid)}</td><td class="num">${inr(Math.max(0, l.received - l.repaid))}</td></tr>`).join('');
+  const daybookHtml = rows.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.voucher)}</td><td>${esc(r.module)} — ${esc(r.desc)}</td><td>${esc(r.rawMode || r.acct)}</td><td class="num">${r.inAmt > 0 ? inr(r.inAmt) : ''}</td><td class="num">${r.outAmt > 0 ? inr(r.outAmt) : ''}</td><td class="num">${inr(r.cashBal)}</td><td class="num">${inr(r.bankBal)}</td></tr>`).join('') || '<tr><td colspan="8">No entries in period.</td></tr>';
+  const stuRows = db.students.map(s => `<tr><td>${esc(s.studentId)}</td><td>${esc(s.childName)} (${esc(s.program)})</td><td class="num">${inr(num(s.baseFee) + num(s.dayCareFee) + num(s.extraFee))}</td><td class="num">${inr(num(s.earlyBirdDiscount) + num(s.customDiscount))}</td><td class="num">${inr(s.netPayable)}</td><td class="num">${inr(s.totalPaid)}</td><td class="num">${inr(s.balance)}</td></tr>`).join('') || '<tr><td colspan="7">No students enrolled.</td></tr>';
+  const vendRows = openVendors.map(v => `<tr><td>${esc(v.vendor)}</td><td>${esc(v.category)}</td><td>${esc(v.lastDate)}</td><td class="num">${v.totalQuote > 0 ? inr(v.totalQuote) : '—'}</td><td class="num">${inr(v.totalPaid)}</td><td class="num">${v.totalQuote > 0 ? inr(Math.max(0, v.totalQuote - v.totalPaid)) : '—'}</td></tr>`).join('') || '<tr><td colspan="6">No open vendor advances.</td></tr>';
+  const quotes = getQuotationStats();
+  const qtnRows = quotes.map(q => `<tr><td>${esc(q.quoteNo)}</td><td>${esc(q.vendor)} — ${esc(q.scope)}</td><td>${esc(q.status)}</td><td class="num">${inr(q.quotedAmount)}</td><td class="num">${inr(q.actualPaid)}</td><td class="num">${q.status === 'Completed' ? (q.savings >= 0 ? 'Saved ' + inr(q.savings) : '+' + inr(Math.abs(q.savings)) + ' Over') : ('Pend ' + inr(q.pendingBal))}</td></tr>`).join('');
+
+  const headerHtml = (title) => `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #0D2B6B; padding-bottom:8px; margin-bottom:12px;">
+    <div><h2 style="color:#0D2B6B; font-size:16px;">Hugs and Giggles — ${title}</h2><div style="font-size:11px; color:#475569;">${esc(db.settings.entityType)} • Period: ${esc(rng.label)} • Hall 2, 2nd Floor, Parthvi Prime, Kasindra, Ahmedabad – 382210</div></div>
+    <div style="font-size:11px; color:#475569;">Generated: ${new Date().toLocaleDateString('en-IN')}</div></div>`;
+
+  document.getElementById('printArea').innerHTML = `
+    <div style="padding:8px 14px;">
+      ${headerHtml('Complete Accounts Pack: Summary & Reconciliation')}
+      ${buildAccountingSummaryHtml(m)}
+      <h3 style="font-size:13px; color:#0D2B6B; margin:14px 0 6px;">Owner / Partner Capital Standing (Overall)</h3>
+      <table><thead><tr><th>Owner / Partner</th><th class="num">Capital In</th><th class="num">Personal Bills</th><th class="num">Reimbursed</th><th class="num">Reimb. Due</th><th class="num">Drawings</th></tr></thead><tbody>${partnerRows}</tbody></table>
+      ${loanRows ? `<h3 style="font-size:13px; color:#0D2B6B; margin:12px 0 6px;">Project Loans Standing (Overall)</h3><table><thead><tr><th>Lender</th><th class="num">Borrowed</th><th class="num">Repaid</th><th class="num">Balance Due</th></tr></thead><tbody>${loanRows}</tbody></table>` : ''}
+    </div>
+    <div style="page-break-before:always; padding:8px 14px;">
+      ${headerHtml('Chronological Daybook (Cash & Bank Running Balances)')}
+      <table><thead><tr><th>Date</th><th>Voucher</th><th>Particulars</th><th>Mode</th><th class="num">In</th><th class="num">Out</th><th class="num">Cash Bal</th><th class="num">Bank Bal</th></tr></thead><tbody>${daybookHtml}</tbody></table>
+    </div>
+    <div style="page-break-before:always; padding:8px 14px;">
+      ${headerHtml('Student Fee Cards & Open Vendor Advances')}
+      <h3 style="font-size:13px; color:#0D2B6B; margin:6px 0;">Student Fee Ledger (${pendingStudents.length} Pending Dues • Total Due: ${inr(allM.totalStuPending)})</h3>
+      <table><thead><tr><th>ID</th><th>Student &amp; Program</th><th class="num">Gross</th><th class="num">Discounts</th><th class="num">Net</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead><tbody>${stuRows}</tbody></table>
+      <h3 style="font-size:13px; color:#0D2B6B; margin:14px 0 6px;">Open Vendor Advances (${openVendors.length} Vendors)</h3>
+      <table><thead><tr><th>Vendor</th><th>Category</th><th>Last Date</th><th class="num">Quote</th><th class="num">Paid (Net)</th><th class="num">Est. Balance</th></tr></thead><tbody>${vendRows}</tbody></table>
+      ${quotes.length ? `<h3 style="font-size:13px; color:#0D2B6B; margin:14px 0 6px;">Approved Vendor Quotations vs. Actual Paid</h3><table><thead><tr><th>Quote</th><th>Vendor &amp; Scope</th><th>Status</th><th class="num">Quoted</th><th class="num">Actual Paid</th><th class="num">Pending / Discount</th></tr></thead><tbody>${qtnRows}</tbody></table>` : ''}
+    </div>`;
+  window.print();
+}
+
+function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+function downloadCsv(filename, headers, rows) {
+  const lines = [headers.map(csvCell).join(',')]; rows.forEach(r => lines.push(r.map(csvCell).join(',')));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' })); a.download = filename; a.click();
+}
+function exportCAPack() {
+  const rng = getActivePeriodRange(), m = computeMetrics(rng), dt = todayIso();
+  downloadCsv(`HG_CA_Fee_Receipts_${dt}.csv`, ['Receipt No', 'Date', 'Student ID', 'Child Name', 'Program', 'Head', 'Mode', 'Txn Ref', 'Amount', 'GST %', 'Status', 'Remarks'], m.filtered.receipts.map(r => [r.receiptNo, r.receiptDate, r.studentId, r.childName, r.program, r.paymentFor, r.paymentMode, r.txnRef, r.amount, r.gstPercent || 0, r.status, r.remarks]));
+  setTimeout(() => downloadCsv(`HG_CA_Expenses_${dt}.csv`, ['Expense No', 'Date', 'Phase', 'Category', 'Payment Stage', 'Total Quote', 'Description', 'Vendor', 'Payment Source', 'Paid By', 'Amount', 'GST Amount', 'Reimbursement', 'Bill Ref', 'Status'], m.filtered.expenses.map(e => [e.expenseNo, e.expenseDate, e.phase, e.category, e.paymentStage || 'Full / Final Bill', e.totalQuote || 0, e.description, e.vendor, e.paymentSource, e.paidBy, e.amount, e.gstAmount || 0, e.reimbursementStatus, e.billRef, e.status])), 350);
+  setTimeout(() => downloadCsv(`HG_CA_Salaries_Capital_${dt}.csv`, ['Type', 'ID', 'Date/Month', 'Name', 'Role/Entry Type', 'Mode/Source', 'Amount', 'Status', 'Notes'], [...m.filtered.salaries.map(s => ['Salary', s.salaryId, s.salaryMonth + ' (' + s.paidDate + ')', s.staffName, s.role, s.paymentSource, s.netPaid, s.status, s.notes]), ...m.filtered.capital.map(c => ['Capital/Loan', c.entryId, c.date, c.personName, c.entryType, c.paymentMode, c.amount, c.status, c.notes])]), 700);
+  showToast('Exporting 3 CA CSV files for ' + rng.label);
+}
+
+/* ==================== PURE-JS MULTI-SHEET .XLSX BUILDER ==================== */
+function xmlEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+function xlsxColRef(idx) {
+  let s = '', n = idx + 1;
+  while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+function buildWorksheetXml(headers, rows) {
+  const allRows = [headers, ...(rows.length ? rows : [['No records in selected period']])];
+  const xmlRows = allRows.map((row, rIdx) => {
+    const rNum = rIdx + 1;
+    const cells = row.map((val, cIdx) => {
+      const ref = xlsxColRef(cIdx) + rNum;
+      const st = rIdx === 0 ? ' s="1"' : '';
+      if (rIdx > 0 && typeof val === 'number' && isFinite(val)) return `<c r="${ref}"><v>${val}</v></c>`;
+      return `<c r="${ref}"${st} t="inlineStr"><is><t>${xmlEsc(val)}</t></is></c>`;
+    }).join('');
+    return `<row r="${rNum}">${cells}</row>`;
+  }).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>${xmlRows}</sheetData></worksheet>`;
+}
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+function crc32Bytes(u8) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) c = CRC32_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function buildZipStore(entries) {
+  const enc = new TextEncoder(), locals = [], centrals = [];
+  let offset = 0;
+  const u16 = (v) => [v & 0xFF, (v >>> 8) & 0xFF];
+  const u32 = (v) => [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF];
+  entries.forEach(ent => {
+    const nameB = enc.encode(ent.name), dataB = typeof ent.data === 'string' ? enc.encode(ent.data) : ent.data;
+    const crc = crc32Bytes(dataB), sz = dataB.length;
+    const lh = new Uint8Array([0x50,0x4B,0x03,0x04, 20,0, 0,0, 0,0, 0,0, 0x21,0x54, ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nameB.length), 0,0, ...nameB]);
+    locals.push(lh, dataB);
+    const ch = new Uint8Array([0x50,0x4B,0x01,0x02, 20,0, 20,0, 0,0, 0,0, 0,0, 0x21,0x54, ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nameB.length), 0,0, 0,0, 0,0, 0,0, 0,0,0,0, ...u32(offset), ...nameB]);
+    centrals.push(ch);
+    offset += lh.length + dataB.length;
+  });
+  const cdSize = centrals.reduce((a, b) => a + b.length, 0);
+  const eocd = new Uint8Array([0x50,0x4B,0x05,0x06, 0,0, 0,0, ...u16(entries.length), ...u16(entries.length), ...u32(cdSize), ...u32(offset), 0,0]);
+  return new Blob([...locals, ...centrals, eocd], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function buildXlsxBlob(sheets) {
+  const safeSheets = sheets.map((s, i) => ({ name: String(s.name || ('Sheet' + (i + 1))).replace(/[:\\/?*\[\]]/g, '').slice(0, 31), headers: s.headers, rows: s.rows }));
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${safeSheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${safeSheets.map((s, i) => `<sheet name="${xmlEsc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`;
+  const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${safeSheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${safeSheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0D2B6B"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>`;
+  const zipEntries = [
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rootRels },
+    { name: 'xl/workbook.xml', data: wbXml },
+    { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+    { name: 'xl/styles.xml', data: stylesXml },
+    ...safeSheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: buildWorksheetXml(s.headers, s.rows) }))
+  ];
+  return buildZipStore(zipEntries);
+}
+
+function exportCompleteExcel() {
+  const rng = getActivePeriodRange();
+  const { metrics: m, rows: dayRows } = buildDaybook(rng);
+  const allM = computeMetrics('all');
+  const vendors = getVendorSummaries();
+
+  const summaryRows = [
+    ['Period', rng.label],
+    ['Entity Type', db.settings.entityType || 'Proprietorship'],
+    ['GST Status', db.settings.gstEnabled ? ('Enabled ' + (db.settings.gstin || '')) : 'No GST'],
+    ['', ''],
+    ['INCOME (FEES COLLECTED IN PERIOD)', m.feeTotal],
+    ...Object.entries(m.feeByMode).map(([k, v]) => ['  Fee Mode: ' + k, v]),
+    ['EXPENSES & SALARIES (IN PERIOD)', m.expTotal + m.salTotal],
+    ['  Pre-Launch Setup Expenses', m.expPre],
+    ['  Monthly Operating Expenses', m.expOps],
+    ['  Staff Salaries Paid', m.salTotal],
+    ...Object.entries(m.expByCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => ['  Category: ' + k, v]),
+    ['Operating Surplus / Deficit (Excl. Setup)', m.netOperatingSurplus],
+    ['Overall Surplus / Deficit (Incl. Setup)', m.netOverallSurplus],
+    ['', ''],
+    ['CASH BOX — Opening / In / Out / Closing', `${m.openCash} / ${m.cashIn} / ${m.cashOut} / ${m.cashBal}`],
+    ['Cash Box Closing Balance', m.cashBal],
+    ['Bank/UPI Closing Balance', m.bankBal],
+    ['Combined Liquid Balance (Cash + Bank)', m.cashBal + m.bankBal],
+    ['', ''],
+    ['OVERALL RECEIVABLES & STANDING (ALL TIME)', ''],
+    ['Total Student Net Fees Receivable', allM.totalReceivable],
+    ['Total Student Fees Collected', allM.totalStuPaid],
+    ['Total Student Fees Pending Due', allM.totalStuPending],
+    ['Total Owner Capital Introduced', allM.capIn],
+    ['Pending Founder Reimbursement Due', allM.pendingReimbTotal],
+    ['Outstanding Project Loans Payable', allM.loanOutstanding]
+  ];
+
+  const sheets = [
+    { name: 'Summary_PL_Cash', headers: ['Particulars', 'Amount / Value (INR)'], rows: summaryRows },
+    { name: 'Daybook_Ledger', headers: ['Date', 'Voucher No', 'Module', 'Particulars', 'Account / Mode', 'Money In', 'Money Out', 'Running Cash Bal', 'Running Bank Bal'], rows: dayRows.map(r => [r.date, r.voucher, r.module, r.desc, r.rawMode || r.acct, r.inAmt, r.outAmt, r.cashBal, r.bankBal]) },
+    { name: 'Student_Fees_Pending', headers: ['Student ID', 'Admission Date', 'Inquiry No', 'Child Name', 'Program', 'Father Name', 'Mother Name', 'Phone', 'Base Fee', 'Day Care', 'Extra', 'Early-Bird Off', 'Custom Discount', 'Discount Reason', 'Net Payable', 'Paid', 'Pending Balance', 'Inst 1', 'Inst 2', 'Inst 3'], rows: db.students.map(s => [s.studentId, s.admissionDate, s.linkedInquiryNo || '', s.childName, s.program, s.fatherName, s.motherName, s.phone, num(s.baseFee), num(s.dayCareFee), num(s.extraFee), num(s.earlyBirdDiscount), num(s.customDiscount), s.customDiscountReason || '', num(s.netPayable), num(s.totalPaid), num(s.balance), num((s.instalments || [])[0]), num((s.instalments || [])[1]), num((s.instalments || [])[2])]) },
+    { name: 'Fee_Receipts', headers: ['Receipt No', 'Date', 'Student ID', 'Child Name', 'Program', 'Head', 'Payment Mode', 'Txn Ref', 'Amount', 'GST %', 'Status', 'Remarks'], rows: m.filtered.receipts.map(r => [r.receiptNo, r.receiptDate, r.studentId, r.childName, r.program, r.paymentFor, r.paymentMode, r.txnRef, num(r.amount), num(r.gstPercent), r.status, r.remarks]) },
+    { name: 'Expenses_Advances', headers: ['Expense No', 'Date', 'Phase', 'Category', 'Payment Stage', 'Total Quote', 'Linked Quote No', 'Description', 'Vendor', 'Payment Source', 'Paid By', 'Amount', 'GST Amount', 'Reimbursement', 'Bill Ref', 'Status'], rows: m.filtered.expenses.map(e => [e.expenseNo, e.expenseDate, e.phase, e.category, e.paymentStage || 'Full / Final Bill', num(e.totalQuote), e.linkedQuoteNo || '', e.description, e.vendor, e.paymentSource, e.paidBy, num(e.amount), num(e.gstAmount), e.reimbursementStatus, e.billRef, e.status]) },
+    { name: 'Vendor_Quotations', headers: ['Quote No', 'Date', 'Phase', 'Category', 'Vendor', 'Phone', 'Work Scope', 'Status', 'Quoted Value', 'Actual Paid', 'Pending Balance', 'Discount / Savings', 'Savings %', 'Notes'], rows: getQuotationStats().map(q => [q.quoteNo, q.quoteDate, q.phase, q.category, q.vendor, q.vendorPhone || '', q.scope, q.status, num(q.quotedAmount), num(q.actualPaid), num(q.pendingBal), q.savings === null ? 0 : num(q.savings), q.savings === null ? 0 : num(q.savingsPct), q.notes || '']) },
+    { name: 'Vendor_Advances', headers: ['Vendor / Payee', 'Category', 'Last Date', 'Status', 'Total Agreed Quote', 'Paid (Net)', 'Est. Balance Due'], rows: vendors.map(v => [v.vendor, v.category, v.lastDate, v.isOpen ? 'Advance Open' : 'Settled', v.totalQuote, v.totalPaid, v.totalQuote > 0 ? Math.max(0, v.totalQuote - v.totalPaid) : 0]) },
+    { name: 'Salaries', headers: ['Salary ID', 'Month', 'Paid Date', 'Staff Name', 'Role', 'Base Salary', 'Bonus', 'Deduction', 'Net Paid', 'Source', 'Notes', 'Status'], rows: m.filtered.salaries.map(s => [s.salaryId, s.salaryMonth, s.paidDate, s.staffName, s.role, num(s.baseSalary), num(s.bonus), num(s.deduction), num(s.netPaid), s.paymentSource, s.notes, s.status]) },
+    { name: 'Capital_Loans', headers: ['Entry ID', 'Date', 'Person / Lender', 'Entry Type', 'Mode', 'Amount', 'Notes', 'Status'], rows: m.filtered.capital.map(c => [c.entryId, c.date, c.personName, c.entryType, c.paymentMode, num(c.amount), c.notes, c.status]) },
+    { name: 'Admissions_Leads', headers: ['Inquiry No', 'Date', 'Child Name', 'DOB', 'NEP Eligible', 'Program Opted', 'Father', 'Mother', 'Phone', 'Source', 'Early-Bird Discussed', 'Status', 'Next Follow-Up', 'Address', 'Notes'], rows: db.inquiries.map(i => [i.inquiryNo, i.inquiryDate, i.childName, i.childDob, i.eligibleProgram, i.programOpted, i.fatherName, i.motherName, i.primaryPhone, i.leadSource, i.earlyBirdDiscussed, i.status, i.nextFollowUpDate, i.address, i.notes]) }
+  ];
+
+  const blob = buildXlsxBlob(sheets);
+  const tag = (document.getElementById('accPeriodFilter').value || 'all').replace(/[^a-zA-Z0-9_-]/g, '');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `HG_Complete_Accounts_${tag}_${todayIso()}.xlsx`;
+  a.click();
+  showToast('Downloaded Complete Accounts (.xlsx) with all 10 sheets!');
+}
+
+/* ==================== SETTINGS & SYNC ==================== */
+function loadSettingsInputs() {
+  document.getElementById('setEntityType').value = db.settings.entityType || 'Proprietorship';
+  document.getElementById('setPartners').value = (db.settings.partners || ['Harsha Lakhani']).join(', ');
+  document.getElementById('setGstEnabled').value = String(!!db.settings.gstEnabled);
+  document.getElementById('setGstin').value = db.settings.gstin || '';
+  document.getElementById('setLocalPin').value = db.settings.localPin || '2027';
+  document.getElementById('setPinRequired').value = String(db.settings.pinRequired !== false);
+  document.getElementById('setScriptUrl').value = db.settings.scriptUrl || '';
+  document.getElementById('setCloudPin').value = db.settings.cloudPin || '2027';
+}
+function saveEntitySettings() {
+  db.settings.entityType = document.getElementById('setEntityType').value;
+  const rawP = document.getElementById('setPartners').value.split(',').map(x => x.trim()).filter(Boolean);
+  db.settings.partners = rawP.length ? rawP : ['Harsha Lakhani'];
+  db.settings.gstEnabled = document.getElementById('setGstEnabled').value === 'true';
+  db.settings.gstin = document.getElementById('setGstin').value.trim();
+  db.settings.localPin = document.getElementById('setLocalPin').value.trim() || '2027';
+  db.settings.pinRequired = document.getElementById('setPinRequired').value === 'true';
+  localStorage.setItem('HG_SETTINGS_DIRTY', '1');
+  saveDb(); showToast('Settings saved!');
+}
+function updateSyncPill() {
+  const pill = document.getElementById('syncStatusPill'), txt = document.getElementById('syncStatusText');
+  if (db.settings.scriptUrl) { pill.className = 'sync-chip online'; txt.textContent = 'Google Sheet Synced'; }
+  else { pill.className = 'sync-chip offline'; txt.textContent = 'Local PC Mode'; }
+}
+function saveCloudConfigAndSync() {
+  db.settings.scriptUrl = document.getElementById('setScriptUrl').value.trim();
+  db.settings.cloudPin = document.getElementById('setCloudPin').value.trim() || '2027';
+  saveDb(); updateSyncPill();
+  if (db.settings.scriptUrl) syncWithCloud(true); else showToast('Saved! Paste Web App URL to sync.');
+}
+async function syncWithCloud(showFeedback) {
+  const url = db.settings.scriptUrl;
+  if (!url) { if (showFeedback) { openTab('tabAccounting'); showToast('Add Google Apps Script URL in Settings to sync.'); } return; }
+  try {
+    if (showFeedback) showToast('Syncing with Google Sheet...');
+    const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'sync_all', pin: db.settings.cloudPin || db.settings.localPin || '2027', pushSettings: localStorage.getItem('HG_SETTINGS_DIRTY') === '1', data: { inquiries: db.inquiries, students: db.students, receipts: db.receipts, expenses: db.expenses, quotations: db.quotations, salaries: db.salaries, capital: db.capital, settings: { entityType: db.settings.entityType, gstEnabled: db.settings.gstEnabled, gstin: db.settings.gstin, partners: db.settings.partners, staffRoster: db.settings.staffRoster } } }) });
+    const res = await resp.json(); if (!res.ok) throw new Error(res.error || 'Sync failed');
+    localStorage.removeItem('HG_SETTINGS_DIRTY'); mergeCloudPayload(res);
+    if (showFeedback) showToast('Synced cleanly with Google Sheet!');
+  } catch (err) { if (showFeedback) alert('Sync error: ' + err.message); }
+}
+async function pullFromCloudOnly() {
+  const url = db.settings.scriptUrl; if (!url) { alert('Enter your Google Apps Script URL first.'); return; }
+  try {
+    showToast('Pulling latest from Google Sheet...');
+    const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pull_all', pin: db.settings.cloudPin || db.settings.localPin || '2027' }) });
+    const res = await resp.json(); if (!res.ok) throw new Error(res.error || 'Pull failed');
+    mergeCloudPayload(res); showToast('Pulled latest records!');
+  } catch (err) { alert('Pull error: ' + err.message); }
+}
+function mergeCloudPayload(res) {
+  if (Array.isArray(res.inquiries)) db.inquiries = res.inquiries; if (Array.isArray(res.students)) db.students = res.students;
+  if (Array.isArray(res.receipts)) db.receipts = res.receipts; if (Array.isArray(res.expenses)) db.expenses = res.expenses;
+  if (Array.isArray(res.quotations)) db.quotations = res.quotations;
+  if (Array.isArray(res.salaries)) db.salaries = res.salaries; if (Array.isArray(res.capital)) db.capital = res.capital;
+  if (res.settings) {
+    db.settings.entityType = res.settings.entityType || db.settings.entityType; db.settings.gstEnabled = !!res.settings.gstEnabled; db.settings.gstin = res.settings.gstin || '';
+    if (Array.isArray(res.settings.partners) && res.settings.partners.length) db.settings.partners = res.settings.partners;
+    if (Array.isArray(res.settings.staffRoster)) db.settings.staffRoster = res.settings.staffRoster;
+  }
+  loadSettingsInputs(); saveDb();
+}
+function downloadJsonBackup() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); a.download = `HG_Finance_Backup_${todayIso()}.json`; a.click(); showToast('Full JSON Backup downloaded!');
+}
+function restoreJsonBackup(ev) {
+  const file = ev.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try { const parsed = JSON.parse(reader.result); if (!confirm('Restore this backup? Current browser data will be replaced.')) return; localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed)); db = loadDb(); loadSettingsInputs(); saveDb(); updateSyncPill(); showToast('Backup restored!'); }
+    catch (e) { alert('Invalid backup JSON file.'); }
+  };
+  reader.readAsText(file);
+}
+
+initApp();
+</script>
+</body>
+</html>

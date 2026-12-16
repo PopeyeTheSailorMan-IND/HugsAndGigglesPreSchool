@@ -2,7 +2,7 @@
  * Hugs and Giggles® — Teacher CV AI Auto-Extractor & Hiring Hub (Google Apps Script)
  * ---------------------------------------------------------------------------------
  * School: Hugs and Giggles® Pre-Primary School & Day Care Facility
- * Address: Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
+ * Address: Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
  * Email: hugsandgigglesahmd@gmail.com | WhatsApp: +91 85117 41151
  *
  * SETUP (5 Minutes, Zero Coding):
@@ -259,7 +259,7 @@ function extractWithGemini_(files, manualNotes) {
   }
 
   const prompt = [
-    'You are an HR assistant for "Hugs and Giggles® Pre-Primary School & Day Care Facility", located at Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210, Gujarat, India.',
+    'You are an HR assistant for "Hugs and Giggles® Pre-Primary School & Day Care Facility", located at Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210, Gujarat, India.',
     'Programs: Playgroup (2–3 yrs), Nursery (3–4 yrs), Jr. KG (4–5 yrs), Sr. KG (5–6 yrs), Day Care (2+ yrs, 8:30 AM–6:30 PM). School hours: 8:30 AM–12:30 PM.',
     '',
     'Carefully read the attached teacher/staff resume (PDF or photo/screenshot) and extract all available details into STRICT JSON with these exact keys:',

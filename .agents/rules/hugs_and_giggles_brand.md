@@ -13,7 +13,7 @@ Always apply these verified school details and preferences when creating any pos
 - **Motto:** `Play • Learn • Explore • Grow`
 - **School Timings:** `8:30 AM – 12:30 PM`
 - **Day Care Timings:** `8:30 AM – 6:30 PM`
-- **Address:** `Hall 2, 2nd Floor, Parthiv Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210`
+- **Address:** `Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210`
 - **Phone / WhatsApp:** `+91 85117 41151` (`8511741151`)
 - **Official School Email:** `hugsandgigglesahmd@gmail.com`
 - **WhatsApp Enquiry URL:** `https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions.`
@@ -27,6 +27,10 @@ Always apply these verified school details and preferences when creating any pos
 
 ## Execution Guidelines
 - The user manages operations with **zero coding knowledge**. Any web, app, or creative tool built must be visual, simple, and backed by **Google Sheets / WhatsApp** where data collection is needed.
-- Every new poster or flyer must include the school logo, `+91 85117 41151`, Kasindra address (`Hall 2, 2nd Floor, Parthiv Prime...`), and (for flyers/posters) a scannable WhatsApp QR code unless the user asks for a minimal wish card.
+- Every new poster or flyer must include the school logo, `+91 85117 41151`, Kasindra address (`Hall 2, 2nd Floor, Parthvi Prime...`), and (for flyers/posters) a scannable WhatsApp QR code unless the user asks for a minimal wish card.
+- **Pure Social-Media Design Standard (No Letterpad Look):** For all social media posts (Instagram/Facebook/WhatsApp Status), NEVER use traditional letterpad/pamphlet layouts (white page borders, boxed top header bars, 2-column checklist cards, or heavy corporate footer blocks). Always design modern, scroll-stopping, full-bleed social creatives with a dominant visual hero (60%+), giant punchy display typography, playful angled badges, and a slim compact floating contact strip with QR.
+- **Typography Standard (`Inter` Font Mandatory):** Always use the **`Inter`** font (`400–900`) across all designs, posters, banners, and social-media creatives.
+- **Standard Boy & Girl Mascots + `ADMISSION OPEN` Priority:** When featuring child mascots, always use the official standard Boy & Girl (`Designing/Fascia_Banner_55x9ft/assets/orig_boy.png` & `orig_girl.png` / `Designing/Free_Admission_Kit_Pack/assets/orig_boy_clean.png` & `orig_girl_clean.png`), and keep **`ADMISSION OPEN`** prominently highlighted in larger display type on admission creatives.
+- **Temporary Trademark Note:** Omit `®` on new creatives until trademark registration is completed (use `Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png` + `Designing/Fascia_Banner_55x9ft/assets/logo_sub1.png` & `logo_sub2.png`).
 - Visually inspect generated PNGs and PDFs before delivering them.
 - **Project Memory (`PROJECT_TRACKER.md` & `Project_Dashboard.html`):** Treat `PROJECT_TRACKER.md` as the single source of truth for decisions, completed deliverables, and next actions. Read it when checking status or resuming work, and keep both `PROJECT_TRACKER.md` and `Project_Dashboard.html` updated whenever decisions change or deliverables are completed.
