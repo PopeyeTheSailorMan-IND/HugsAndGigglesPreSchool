@@ -189,33 +189,39 @@ function doPost(e) {
       return jsonOut_({ ok: true, updatedAt: nowFormatted_() });
     }
     if (action === 'sync_all') {
-      const data = body.data || {};
-      if (Array.isArray(data.inquiries)) {
-        data.inquiries.forEach(r => saveInquiryRecord_(r, false));
+      const lock = LockService.getScriptLock();
+      lock.waitLock(10000);
+      try {
+        const data = body.data || {};
+        if (Array.isArray(data.inquiries)) {
+          data.inquiries.forEach(r => saveInquiryRecord_(r, false));
+        }
+        if (Array.isArray(data.students)) {
+          data.students.forEach(r => upsertStudent_(r));
+        }
+        if (Array.isArray(data.receipts)) {
+          data.receipts.forEach(r => upsertReceipt_(r, false));
+        }
+        if (Array.isArray(data.expenses)) {
+          data.expenses.forEach(r => upsertExpense_(r, false));
+        }
+        if (Array.isArray(data.quotations)) {
+          data.quotations.forEach(r => upsertQuotation_(r));
+        }
+        if (Array.isArray(data.salaries)) {
+          data.salaries.forEach(r => upsertSalary_(r));
+        }
+        if (Array.isArray(data.capital)) {
+          data.capital.forEach(r => upsertCapital_(r));
+        }
+        if (body.pushSettings && data.settings && typeof data.settings === 'object') {
+          saveSettingsObj_(data.settings);
+        }
+        SpreadsheetApp.flush();
+        return jsonOut_(pullAllPayload_());
+      } finally {
+        lock.releaseLock();
       }
-      if (Array.isArray(data.students)) {
-        data.students.forEach(r => upsertStudent_(r));
-      }
-      if (Array.isArray(data.receipts)) {
-        data.receipts.forEach(r => upsertReceipt_(r, false));
-      }
-      if (Array.isArray(data.expenses)) {
-        data.expenses.forEach(r => upsertExpense_(r, false));
-      }
-      if (Array.isArray(data.quotations)) {
-        data.quotations.forEach(r => upsertQuotation_(r));
-      }
-      if (Array.isArray(data.salaries)) {
-        data.salaries.forEach(r => upsertSalary_(r));
-      }
-      if (Array.isArray(data.capital)) {
-        data.capital.forEach(r => upsertCapital_(r));
-      }
-      if (body.pushSettings && data.settings && typeof data.settings === 'object') {
-        saveSettingsObj_(data.settings);
-      }
-      SpreadsheetApp.flush();
-      return jsonOut_(pullAllPayload_());
     }
 
     return jsonOut_({ ok: false, error: 'Unknown action: ' + action });
@@ -867,6 +873,7 @@ function findRow_(sheet, syncCol, syncKey, idCol, idVal) {
     for (let i = 0; i < numRows; i++) {
       if (String(syncVals[i][0]).trim() === syncKey) return i + 2;
     }
+    return -1;
   }
   if (idVal) {
     const cleanId = String(idVal).trim();
@@ -886,6 +893,24 @@ function upsertRow_(sheet, rowIdx, rowValues, preserveCol) {
     }
     sheet.getRange(rowIdx, 1, 1, rowValues.length).setValues([rowValues]);
   } else {
+    // Prevent voucher/ID collision when two devices insert offline simultaneously
+    const curId = String(rowValues[0] || '').trim();
+    const lastRow = sheet.getLastRow();
+    if (curId && lastRow > 1) {
+      const existingIds = sheet.getRange(2, 1, lastRow - 1, 1).getValues().map(r => String(r[0] || '').trim());
+      if (existingIds.indexOf(curId) !== -1) {
+        const m = curId.match(/^(.*?)(\d+)$/);
+        if (m) {
+          const pfx = m[1], width = m[2].length;
+          let maxN = 0;
+          existingIds.forEach(eid => {
+            const em = eid.match(/(\d+)$/);
+            if (em && eid.indexOf(pfx) === 0) maxN = Math.max(maxN, parseInt(em[1], 10));
+          });
+          rowValues[0] = pfx + String(maxN + 1).padStart(width, '0');
+        }
+      }
+    }
     sheet.appendRow(rowValues);
   }
 }

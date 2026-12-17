@@ -1306,6 +1306,19 @@ const TAB_META = {
 
 const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxD_ItvRB7LlQVpgYX0XYLCH3GfOvbFirNUk6UXx5j3Wx9X1UoipiqaIKyo0cOVenl0/exec';
 let db = loadDb();
+let isSyncing = false, pendingAutoSync = false, autoSyncTimer = null, lastSyncedTime = '';
+
+function isAppUnlocked() {
+  const ov = document.getElementById('pinOverlay');
+  return ov && ov.classList.contains('hidden');
+}
+
+function scheduleAutoSync() {
+  if (!db.settings.scriptUrl || !isAppUnlocked()) return;
+  clearTimeout(autoSyncTimer);
+  updateSyncPill('syncing');
+  autoSyncTimer = setTimeout(() => syncWithCloud(false), 600);
+}
 
 function defaultDb() {
   return {
@@ -1338,9 +1351,10 @@ function loadDb() {
   } catch (e) { return defaultDb(); }
 }
 
-function saveDb() {
+function saveDb(fromCloud) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
   renderAll();
+  if (!fromCloud) scheduleAutoSync();
 }
 
 function initApp() {
@@ -1351,6 +1365,18 @@ function initApp() {
   loadSettingsInputs();
   renderAll();
   updateSyncPill();
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && isAppUnlocked() && db.settings.scriptUrl) syncWithCloud(false);
+  });
+  window.addEventListener('online', () => {
+    if (isAppUnlocked() && db.settings.scriptUrl) syncWithCloud(false);
+  });
+  setInterval(() => {
+    if (!document.hidden && isAppUnlocked() && db.settings.scriptUrl && !isSyncing && !document.querySelector('.modal-backdrop.open')) {
+      syncWithCloud(false);
+    }
+  }, 30000);
 
   document.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -2962,27 +2988,55 @@ function saveEntitySettings() {
   localStorage.setItem('HG_SETTINGS_DIRTY', '1');
   saveDb(); showToast('Settings saved!');
 }
-function updateSyncPill() {
+function updateSyncPill(state) {
   const pill = document.getElementById('syncStatusPill'), txt = document.getElementById('syncStatusText');
-  if (db.settings.scriptUrl) { pill.className = 'sync-chip online'; txt.textContent = 'Google Sheet Synced'; }
-  else { pill.className = 'sync-chip offline'; txt.textContent = 'Local PC Mode'; }
+  if (!db.settings.scriptUrl) {
+    pill.className = 'sync-chip offline';
+    txt.textContent = 'Local PC Mode';
+    return;
+  }
+  if (state === 'syncing') {
+    pill.className = 'sync-chip online';
+    txt.textContent = 'Auto-Syncing...';
+  } else if (state === 'offline') {
+    pill.className = 'sync-chip offline';
+    txt.textContent = 'Offline (Queued)';
+  } else {
+    pill.className = 'sync-chip online';
+    txt.textContent = lastSyncedTime ? ('Auto-Synced • ' + lastSyncedTime) : 'Auto-Sync Ready';
+  }
 }
 function saveCloudConfigAndSync() {
   db.settings.scriptUrl = document.getElementById('setScriptUrl').value.trim();
   db.settings.cloudPin = document.getElementById('setCloudPin').value.trim() || '2027';
-  saveDb(); updateSyncPill();
+  saveDb(true); updateSyncPill();
   if (db.settings.scriptUrl) syncWithCloud(true); else showToast('Saved! Paste Web App URL to sync.');
 }
 async function syncWithCloud(showFeedback) {
   const url = db.settings.scriptUrl;
   if (!url) { if (showFeedback) { openTab('tabAccounting'); showToast('Add Google Apps Script URL in Settings to sync.'); } return; }
+  if (isSyncing) { pendingAutoSync = true; return; }
+  isSyncing = true;
+  updateSyncPill('syncing');
   try {
     if (showFeedback) showToast('Syncing with Google Sheet...');
     const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'sync_all', pin: db.settings.cloudPin || db.settings.localPin || '2027', pushSettings: localStorage.getItem('HG_SETTINGS_DIRTY') === '1', data: { inquiries: db.inquiries, students: db.students, receipts: db.receipts, expenses: db.expenses, quotations: db.quotations, salaries: db.salaries, capital: db.capital, settings: { entityType: db.settings.entityType, gstEnabled: db.settings.gstEnabled, gstin: db.settings.gstin, partners: db.settings.partners, staffRoster: db.settings.staffRoster } } }) });
     const res = await resp.json(); if (!res.ok) throw new Error(res.error || 'Sync failed');
-    localStorage.removeItem('HG_SETTINGS_DIRTY'); mergeCloudPayload(res);
+    localStorage.removeItem('HG_SETTINGS_DIRTY');
+    lastSyncedTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    mergeCloudPayload(res);
+    updateSyncPill('online');
     if (showFeedback) showToast('Synced cleanly with Google Sheet!');
-  } catch (err) { if (showFeedback) alert('Sync error: ' + err.message); }
+  } catch (err) {
+    updateSyncPill('offline');
+    if (showFeedback) alert('Sync error: ' + err.message);
+  } finally {
+    isSyncing = false;
+    if (pendingAutoSync) {
+      pendingAutoSync = false;
+      setTimeout(() => syncWithCloud(false), 300);
+    }
+  }
 }
 async function pullFromCloudOnly() {
   const url = db.settings.scriptUrl; if (!url) { alert('Enter your Google Apps Script URL first.'); return; }
@@ -2990,7 +3044,8 @@ async function pullFromCloudOnly() {
     showToast('Pulling latest from Google Sheet...');
     const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pull_all', pin: db.settings.cloudPin || db.settings.localPin || '2027' }) });
     const res = await resp.json(); if (!res.ok) throw new Error(res.error || 'Pull failed');
-    mergeCloudPayload(res); showToast('Pulled latest records!');
+    lastSyncedTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    mergeCloudPayload(res); updateSyncPill('online'); showToast('Pulled latest records!');
   } catch (err) { alert('Pull error: ' + err.message); }
 }
 function mergeCloudPayload(res) {
@@ -3003,7 +3058,7 @@ function mergeCloudPayload(res) {
     if (Array.isArray(res.settings.partners) && res.settings.partners.length) db.settings.partners = res.settings.partners;
     if (Array.isArray(res.settings.staffRoster)) db.settings.staffRoster = res.settings.staffRoster;
   }
-  loadSettingsInputs(); saveDb();
+  loadSettingsInputs(); saveDb(true);
 }
 function downloadJsonBackup() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); a.download = `HG_Finance_Backup_${todayIso()}.json`; a.click(); showToast('Full JSON Backup downloaded!');
