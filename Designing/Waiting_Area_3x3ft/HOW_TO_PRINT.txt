@@ -1,0 +1,25 @@
+HUGS AND GIGGLES - WAITING AREA PHILOSOPHY POSTERS (3 x 3 ft each)
+====================================================================
+
+FILES IN THIS FOLDER (3 posters, same set for each):
+1. Poster_1_Play_Is_How_Children_Learn
+2. Poster_2_Every_Child_Grows_At_Own_Pace
+3. Poster_3_Our_Promise_To_Your_Child
+
+For each poster:
+- *_PREVIEW.png ............ quick view image (1200 x 1200 px)
+- *_PRINT_1to10.pdf ........ VECTOR print file at 1:10 scale (3.6 x 3.6 in).
+                            Tell the printer: "Enlarge to 36 x 36 inches (3 x 3 ft)."
+                            This file stays sharp at any size.
+- *_PRINT_150DPI_FullSize.jpg . Full-size image (5400 x 5400 px = 36 x 36 in at 150 DPI).
+- *.svg .................... editable source.
+
+HOW TO PRINT:
+- Give the *_PRINT_1to10.pdf files to any flex / vinyl / foam-board printer.
+- Ask for matte or non-glossy finish so waiting-area lights do not glare.
+- Suggested: foam board or thick sunboard with a thin frame.
+- Hang all 3 in a row at parent eye level (about 5 ft from the floor).
+
+TO UPDATE TEXT:
+- Edit the POSTERS list in generate_waiting_area_posters.py, then run:
+  python generate_waiting_area_posters.py
