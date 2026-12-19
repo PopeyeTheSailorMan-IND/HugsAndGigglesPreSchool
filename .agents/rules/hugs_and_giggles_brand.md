@@ -33,4 +33,11 @@ Always apply these verified school details and preferences when creating any pos
 - **Standard Boy & Girl Mascots + `ADMISSION OPEN` Priority:** When featuring child mascots, always use the official standard Boy & Girl (`Designing/Fascia_Banner_55x9ft/assets/orig_boy.png` & `orig_girl.png` / `Designing/Free_Admission_Kit_Pack/assets/orig_boy_clean.png` & `orig_girl_clean.png`), and keep **`ADMISSION OPEN`** prominently highlighted in larger display type on admission creatives.
 - **Temporary Trademark Note:** Omit `®` on new creatives until trademark registration is completed (use `Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png` + `Designing/Fascia_Banner_55x9ft/assets/logo_sub1.png` & `logo_sub2.png`).
 - Visually inspect generated PNGs and PDFs before delivering them.
+- **Indoor Classroom Syllabus Posters Standard (`44 × 44 in`, Locked 19 Dec 2026):**
+  - Programs covered: `Playgroup`, `Nursery`, `Junior KG`, `Senior KG` *(no Day Care)*.
+  - **English-only** (no Gujarati).
+  - **NO class names and NO age labels** anywhere on the poster (no `PLAYGROUP`, `NURSERY`, `Ages 2–3`, etc.).
+  - **Minimal indoor branding only:** small transparent H&G logo without `®` (`logo_top_noR.png`) + clean bottom text (`Hugs and Giggles` • `Play • Learn • Explore • Grow`). Zero phone/address/QR clutter.
+  - **Creative mural / bespoke art-print styles:** each poster gets its own unique visual world (watercolor murals, paper-cut hills, Matisse collage, bunting stickers, cross-section garden, etc.) — NEVER ordinary boxed rounded-card grids.
+  - **Workflow:** Always generate **`1200 × 1200 px` Previews first** (with 1-click `OPEN_PREVIEWS.html`) and wait for founder approval. After approval, export **ONLY `44 × 44 in @ 300 DPI` (`13,200 × 13,200 px`) high-resolution JPGs** (`no PDF`, remove old drafts/clutter from the class folder; keep reusable art in `Designing/Classroom_Posters_44x44/_shared_assets/`).
 - **Project Memory (`PROJECT_TRACKER.md` & `Project_Dashboard.html`):** Treat `PROJECT_TRACKER.md` as the single source of truth for decisions, completed deliverables, and next actions. Read it when checking status or resuming work, and keep both `PROJECT_TRACKER.md` and `Project_Dashboard.html` updated whenever decisions change or deliverables are completed.
