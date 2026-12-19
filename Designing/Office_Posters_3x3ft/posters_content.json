@@ -1,0 +1,110 @@
+{
+  "project": "Hugs and Giggles — Office Posters (3 × 3 ft Acrylic)",
+  "created_on": "2026-12-19",
+  "status": "SPECS_LOCKED_WAITING_FOR_IMAGE_QUOTA_RESET",
+  "specs": {
+    "size_inches": [36, 36],
+    "size_label": "3 × 3 ft square",
+    "print_material": "Acrylic with corner studs (recommend satin-matte / non-glare UV acrylic)",
+    "corner_stud_safe_margin_px_at_150dpi": 210,
+    "corner_stud_safe_margin_note": "Keep all text, logo, phone number, and QR code well clear of the 4 corner standoff holes (~1.4 in inset at full 36×36 in size).",
+    "language": "English-only",
+    "font": "Inter (400–900)",
+    "logo_path": "Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png",
+    "logo_rules": "Transparent, borderless, NO ® symbol",
+    "art_style": "Warm editorial watercolor wall art (matches Waiting Area 3×3 ft suite, slightly calmer & sleeker office elegance)",
+    "footer": {
+      "style": "Minimal Office Look + Phone",
+      "brand_line": "Hugs and Giggles • Play • Learn • Explore • Grow",
+      "phone": "+91 85117 41151",
+      "include_address": false
+    },
+    "exports_after_approval": [
+      "1:10 Vector PDF (3.6 × 3.6 in → print 36 × 36 in)",
+      "Full-size high-res JPG (150 DPI = 5,400 × 5,400 px or 300 DPI = 10,800 × 10,800 px)"
+    ]
+  },
+  "posters": [
+    {
+      "id": "office_poster_1",
+      "slug": "Feedback_Is_Breakfast_For_Us",
+      "artwork_file": "artwork/office_1_feedback_hero.png",
+      "eyebrow": "OPEN-DOOR PARTNERSHIP",
+      "headline": "Feedback is\nbreakfast for us.",
+      "supporting_copy": "Every thought you share helps us nourish, improve, and grow stronger for your little one. Parents are always welcome with their feedback, ideas, and positive suggestions — because great schools are built together.",
+      "micro_values": [
+        "Listen Warmly",
+        "Act Thoughtfully",
+        "Grow Together"
+      ],
+      "qr": {
+        "enabled": true,
+        "label": "Scan to Share Feedback / Suggestions",
+        "sublabel": "WhatsApp • +91 85117 41151",
+        "url": "https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20share%20my%20feedback%20or%20a%20positive%20suggestion."
+      },
+      "palette": {
+        "bg": "#FEFCE8",
+        "accent_primary": "#F97316",
+        "accent_secondary": "#FACC15",
+        "ink": "#0D2B6B",
+        "soft_tint": "#FFF7ED"
+      },
+      "art_prompt": "Warm editorial watercolor and gouache wall-art illustration on a soft warm cream background (#FEFCE8). A sunlit morning window scene on a gentle pale wooden sill: a cozy ceramic coffee/tea cup with delicate golden swirling steam, an open blank cream notebook with a wooden pencil beside it, and a charming small terracotta pot with a lush green sprout blossoming into tiny cheerful orange and sunny-yellow leaves and buds. Soft floating sunlight rays, subtle watercolor washes in warm peach, butter yellow, soft sky blue, and sage green. Calm, modern, premium preschool counselling-office elegance, generous clean cream negative space for typography above and below. Strictly NO text, NO letters, NO words, NO logos, NO watermarks, NO borders, NO frames."
+    },
+    {
+      "id": "office_poster_2",
+      "slug": "What_HG_Adds_To_Childs_Journey",
+      "artwork_file": "artwork/office_2_journey_hero.png",
+      "eyebrow": "BEYOND CLASSROOMS • EVERY DAY",
+      "headline": "What Hugs and Giggles\nadds to your child's journey",
+      "pillars": [
+        {
+          "title": "Academics",
+          "subtitle": "Strong Roots for Big School",
+          "accent": "#0EA5E9",
+          "points": [
+            "Phonics & joyful early reading",
+            "Number sense & logical thinking",
+            "Curiosity, speaking & stage confidence",
+            "Hands-on readiness — no rote pressure"
+          ]
+        },
+        {
+          "title": "Behaviour",
+          "subtitle": "Calm, Confident & Kind Habits",
+          "accent": "#F97316",
+          "points": [
+            "Listening, patience & self-control",
+            "Respect for elders & gentle manners",
+            "Friendship, teamwork & sharing",
+            "Healthy hygiene & screen-free habits"
+          ]
+        },
+        {
+          "title": "Life Values",
+          "subtitle": "Who They Become Matters Most",
+          "accent": "#16A34A",
+          "points": [
+            "Kindness, empathy & helping hands",
+            "Honesty, gratitude & responsibility",
+            "Independence — trying on their own",
+            "Courage to speak up & stay curious"
+          ]
+        }
+      ],
+      "closing_line": "Strong minds, gentle hearts, and lifelong values — growing together every single day.",
+      "qr": {
+        "enabled": false
+      },
+      "palette": {
+        "bg": "#FFFDF5",
+        "accent_primary": "#0D2B6B",
+        "accent_secondary": "#16A34A",
+        "ink": "#0D2B6B",
+        "soft_tint": "#F0F9FF"
+      },
+      "art_prompt": "Warm editorial watercolor and gouache wide panoramic wall-art illustration on a soft warm ivory-cream background (#FFFDF5), designed to sit gracefully along the upper-middle/top horizon with clean fading edges. A joyful, gentle winding garden path made of smooth stepping stones curving upward across rolling sage-green hills toward a warm sunrise horizon. Along the path: delicate potted saplings growing taller step by step, blooming orange, sunny yellow, and sky-blue wildflowers, tiny paper-plane sparkles and fluttering butterflies, a wooden storybook bridge, and soft sunlit clouds. Palette echoes Royal Navy accents subtly, Bright Orange (#F97316), Sunny Yellow (#FACC15), Grass Green (#16A34A), and Sky Blue (#0EA5E9) in soft refined pastel washes. Calm, uplifting, premium modern preschool office wall art. Strictly NO text, NO letters, NO numbers, NO words, NO logos, NO characters with distorted faces, NO watermarks, NO borders, NO frames."
+    }
+  ]
+}

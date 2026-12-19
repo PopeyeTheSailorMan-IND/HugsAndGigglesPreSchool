@@ -1,0 +1,271 @@
+{
+  "project": "Hugs and Giggles — Waiting Area Posters (4 Core Themes)",
+  "created_date": "2026-12-19",
+  "status": "specs_locked_awaiting_fresh_image_limit",
+  "source_reference": "reference/notebook_themes_19Dec2026.jpg",
+  "locked_specs": {
+    "size_preset": "3x3ft",
+    "dimensions_inches": [36, 36],
+    "style_choice": "watercolor_editorial",
+    "language": "english_only",
+    "footer_mode": "both",
+    "footer_includes": [
+      "Hugs and Giggles • Play • Learn • Explore • Grow",
+      "+91 85117 41151",
+      "Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210",
+      "Scannable WhatsApp QR"
+    ],
+    "print_type": "acrylic",
+    "acrylic_notes": [
+      "Keep all text, logo, and QR code at least 1.5 in (~50 px on 1200 px canvas) from edges/corners for acrylic wall studs/standoffs.",
+      "Deliver 1:10 Vector PDF (3.6 × 3.6 in → enlarge to 36 × 36 in) for razor-sharp UV printing + 150/300 DPI full-size JPG.",
+      "Recommend non-glare / satin-matte acrylic finish so waiting-area lights do not reflect on text or QR code."
+    ],
+    "font": "Inter",
+    "include_r_symbol": false,
+    "available_presets": {
+      "3x3ft": { "label": "3 × 3 ft Square (matches existing set)", "canvas_px": [1200, 1200], "pdf_in_1to10": [3.6, 3.6], "full_dpi": 150, "full_px": [5400, 5400], "acrylic_300dpi_px": [10800, 10800] },
+      "2x3ft": { "label": "2 × 3 ft Portrait", "canvas_px": [1080, 1620], "pdf_in_1to10": [2.4, 3.6], "full_dpi": 150, "full_px": [3600, 5400] },
+      "A2_portrait": { "label": "A2 Portrait (420 × 594 mm)", "canvas_px": [1190, 1684], "pdf_in_1to10": [16.54, 23.39], "full_dpi": 300, "full_px": [4961, 7016] },
+      "A3_portrait": { "label": "A3 Portrait (297 × 420 mm)", "canvas_px": [1190, 1684], "pdf_in_1to10": [11.69, 16.54], "full_dpi": 300, "full_px": [3508, 4961] }
+    }
+  },
+  "brand": {
+    "name": "Hugs and Giggles",
+    "tagline": "Play • Learn • Explore • Grow",
+    "phone": "+91 85117 41151",
+    "address_line1": "Hall 2, 2nd Floor, Parthvi Prime,",
+    "address_line2": "Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210",
+    "whatsapp_url": "https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions.",
+    "logo_path": "Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png",
+    "boy_mascot_path": "Designing/Free_Admission_Kit_Pack/assets/orig_boy_clean.png",
+    "girl_mascot_path": "Designing/Free_Admission_Kit_Pack/assets/orig_girl_clean.png",
+    "colors": {
+      "navy": "#0D2B6B",
+      "orange": "#F97316",
+      "yellow": "#FACC15",
+      "green": "#16A34A",
+      "cream": "#FEFCE8",
+      "sky": "#0EA5E9",
+      "purple": "#8B5CF6",
+      "pink": "#EC4899"
+    }
+  },
+  "posters": [
+    {
+      "id": 1,
+      "slug": "Poster_1_Why_Preschool_Is_Necessary",
+      "notebook_topic": "Why preschool is necessary?",
+      "eyebrow": "EARLY YEARS MATTER",
+      "headline_line1": "Why Is Preschool",
+      "headline_line2": "Necessary?",
+      "headline_highlight_word": "Necessary?",
+      "subtitle": "Preschool isn't just about ABCs — it's where your child learns how to learn, connect, and feel safe beyond home.",
+      "accent": "#F97316",
+      "accent_soft": "#FFF1E6",
+      "bg_top": "#FFFBF0",
+      "bg_bottom": "#FEF3C7",
+      "points": [
+        {
+          "title": "First Social World",
+          "text": "Learns sharing, turn-taking, friendship & respect in a warm group setting.",
+          "color": "#0EA5E9",
+          "icon_idea": "Two happy children sharing wooden blocks"
+        },
+        {
+          "title": "Confidence Beyond Home",
+          "text": "Builds gentle independence, trust & emotional security step by step.",
+          "color": "#F97316",
+          "icon_idea": "Smiling child wearing a tiny backpack waving happily"
+        },
+        {
+          "title": "School Readiness",
+          "text": "Develops listening, routines, focus & joyful curiosity before primary school.",
+          "color": "#16A34A",
+          "icon_idea": "Small clock, open picture book, and sunny star"
+        },
+        {
+          "title": "Language & Expression",
+          "text": "Grows vocabulary through songs, stories & everyday classroom chats.",
+          "color": "#EC4899",
+          "icon_idea": "Speech bubble with musical notes and story spark"
+        },
+        {
+          "title": "Healthy Daily Habits",
+          "text": "Builds hygiene, tidy-up, table manners & active movement through play.",
+          "color": "#8B5CF6",
+          "icon_idea": "Water bottle, soap bubbles, and green leaf"
+        }
+      ],
+      "takeaway": "A happy first classroom creates a lifelong love for learning.",
+      "artwork_filename": "artwork/poster_1_hero.png",
+      "image_prompt": "Warm modern children's storybook watercolor & soft gouache editorial illustration on a clean warm cream background (#FFFBF0). A joyful sunlit preschool doorway framed by leafy arches, wooden rainbow arch, pastel bunting flags, stacked alphabet blocks, picture books, paper airplanes, and potted plants — airy, inviting, calm waiting-area art aesthetic. Soft harmony of warm amber, royal navy accents, sky blue, sunny yellow, and sage green. NO text, NO letters, NO numbers, NO watermarks, NO logos, NO dark shadows. Generous clean open cream space for typography overlay."
+    },
+    {
+      "id": 2,
+      "slug": "Poster_2_What_Is_Foundational_Learning",
+      "notebook_topic": "What foundation learning mean & what child will learn in preschool?",
+      "eyebrow": "FOUNDATIONAL LEARNING",
+      "headline_line1": "What Will Your Child",
+      "headline_line2": "Really Learn?",
+      "headline_highlight_word": "Really Learn?",
+      "subtitle": "Foundational learning builds the strong roots behind reading, numbers, thinking & life — before formal academics.",
+      "accent": "#0EA5E9",
+      "accent_soft": "#E0F2FE",
+      "bg_top": "#F4FBFF",
+      "bg_bottom": "#E0F2FE",
+      "points": [
+        {
+          "title": "Language & Phonics",
+          "text": "Listening, speaking, rhymes, storytelling & early letter sounds.",
+          "color": "#0EA5E9",
+          "icon_idea": "Open storybook with floating birds and notes"
+        },
+        {
+          "title": "Early Maths & Logic",
+          "text": "Counting, shapes, sorting, patterns & playful problem solving.",
+          "color": "#F97316",
+          "icon_idea": "Colorful wooden geometric shapes & abacus beads"
+        },
+        {
+          "title": "Motor Skills",
+          "text": "Grip strength, threading, clay, balancing, running & dancing.",
+          "color": "#16A34A",
+          "icon_idea": "Wooden beads on string, clay ball, crayons"
+        },
+        {
+          "title": "Sensory Discovery",
+          "text": "Touch, sound, color, nature & curious hands-on exploration.",
+          "color": "#8B5CF6",
+          "icon_idea": "Magnifying glass over a leaf, shell & flower"
+        },
+        {
+          "title": "Art & Creativity",
+          "text": "Drawing, painting, music, rhythm & imaginative pretend play.",
+          "color": "#EC4899",
+          "icon_idea": "Wooden paint palette, brush & pastel rainbow strokes"
+        },
+        {
+          "title": "Values & Good Habits",
+          "text": "Kindness, gratitude, sharing, clean-up & caring for friends.",
+          "color": "#EAB308",
+          "icon_idea": "Warm glowing heart nestled in sprouting leaves"
+        }
+      ],
+      "takeaway": "Strong roots today. Confident, joyful learners tomorrow.",
+      "artwork_filename": "artwork/poster_2_hero.png",
+      "image_prompt": "Bespoke modern watercolor & paper-cut collage illustration on a soft pale sky-cream background (#F4FBFF). A thriving whimsical tree whose strong gentle roots rest in warm earth and whose lush branches bloom into tiny tactile icons of preschool learning: colorful wooden shapes, paintbrushes, magnifying glass, open picture books, musical notes, sprouting leaves, and origami stars. Elegant Scandinavian-meets-Indian preschool editorial wall-art feel using sky blue, grass green, sunny yellow, warm orange, and navy accents. NO text, NO letters, NO numbers, NO logos, NO clutter. Clean negative space around edges for typography."
+    },
+    {
+      "id": 3,
+      "slug": "Poster_3_Brain_Development_Till_Age_6",
+      "notebook_topic": "Maximum brain development happens till 6 years, how they should explore?",
+      "eyebrow": "THE AGE 0–6 BRAIN WINDOW",
+      "headline_line1": "90% of Brain Growth",
+      "headline_line2": "Happens Before Age 6",
+      "headline_highlight_word": "Before Age 6",
+      "subtitle": "Early experiences wire a child's brain for life. Children explore best through wonder, movement & play — never pressure.",
+      "accent": "#8B5CF6",
+      "accent_soft": "#F3E8FF",
+      "bg_top": "#FBF7FF",
+      "bg_bottom": "#EDE9FE",
+      "points": [
+        {
+          "title": "Hands-On Play",
+          "text": "Blocks, puzzles & pretend play grow focus, memory & problem solving.",
+          "color": "#F97316",
+          "icon_idea": "Puzzle pieces connecting with soft sparkle"
+        },
+        {
+          "title": "Talk, Listen & Read",
+          "text": "Stories, songs & asking questions spark rapid language connections.",
+          "color": "#0EA5E9",
+          "icon_idea": "Floating story clouds, stars and sound waves"
+        },
+        {
+          "title": "Move & Balance",
+          "text": "Climbing, jumping, pouring & scribbling wire body and brain together.",
+          "color": "#16A34A",
+          "icon_idea": "Bouncing ball, stepping stones & ribbon swirl"
+        },
+        {
+          "title": "Curiosity & Nature",
+          "text": "Touching, observing & asking 'Why?' build natural scientific thinking.",
+          "color": "#EAB308",
+          "icon_idea": "Butterfly, seedling, sunbeams & curiosity spark"
+        },
+        {
+          "title": "Screen-Free Connection",
+          "text": "Real faces, real toys & loving guidance beat passive screens every time.",
+          "color": "#EC4899",
+          "icon_idea": "Warm sun hugging wooden toys & storybooks"
+        }
+      ],
+      "takeaway": "Young minds don't need screens or rush — they need play, love & wonder.",
+      "footnote": "Based on widely cited early childhood brain development research.",
+      "artwork_filename": "artwork/poster_3_hero.png",
+      "image_prompt": "Artistic warm editorial watercolor & soft pastel illustration on a light lavender-cream background (#FBF7FF). A magical blooming child-wonder motif: a gentle silhouette or stylized golden-hearted blooming mind/rainbow garden bursting softly with glowing neural-like constellation threads connecting wooden blocks, a butterfly, a magnifying glass, musical notes, a sprouting leaf, puzzle pieces, and stars — joyful, poetic, modern nursery art print (NOT clinical/medical!). Palette: royal navy, soft violet, sunny yellow, sky blue, bright orange, and grass green. NO text, NO letters, NO numbers, NO screens, NO logos. Spacious clean background for text overlay."
+    },
+    {
+      "id": 4,
+      "slug": "Poster_4_Emotional_Intelligence_And_Life_Lessons",
+      "notebook_topic": "Emotions intelligence & practical life lessons your kids will learn here.",
+      "eyebrow": "HEART & LIFE SKILLS",
+      "headline_line1": "Emotional Intelligence &",
+      "headline_line2": "Practical Life Lessons",
+      "headline_highlight_word": "Life Lessons",
+      "subtitle": "Grades come later. Right now, emotional strength and everyday independence shape who your child becomes.",
+      "accent": "#16A34A",
+      "accent_soft": "#DCFCE7",
+      "bg_top": "#F4FCF6",
+      "bg_bottom": "#DCFCE7",
+      "groups": [
+        {
+          "label": "EMOTIONAL INTELLIGENCE",
+          "color": "#EC4899",
+          "items": [
+            {
+              "title": "Naming Feelings",
+              "text": "Expressing happy, sad, angry & calm with gentle words.",
+              "color": "#EC4899"
+            },
+            {
+              "title": "Empathy & Kindness",
+              "text": "Noticing others' feelings, sharing & offering comfort.",
+              "color": "#F97316"
+            },
+            {
+              "title": "Self-Regulation",
+              "text": "Breathing calmly, waiting patiently & trying again.",
+              "color": "#8B5CF6"
+            }
+          ]
+        },
+        {
+          "label": "PRACTICAL LIFE LESSONS",
+          "color": "#16A34A",
+          "items": [
+            {
+              "title": "Self-Care & Hygiene",
+              "text": "Handwashing, drinking water & caring for personal belongings.",
+              "color": "#0EA5E9"
+            },
+            {
+              "title": "Little Helpers",
+              "text": "Tidying toys, pouring carefully & respecting classroom space.",
+              "color": "#16A34A"
+            },
+            {
+              "title": "Polite Manners",
+              "text": "Please, Thank You, Sorry, greeting warmly & taking responsibility.",
+              "color": "#EAB308"
+            }
+          ]
+        }
+      ],
+      "takeaway": "Raising kind, confident & capable little humans — one day at a time.",
+      "artwork_filename": "artwork/poster_4_hero.png",
+      "image_prompt": "Warm charming watercolor & soft gouache storybook art print on a serene mint-cream background (#F4FCF6). A cozy circular wreath of gentle heart-and-home life scenes rendered softly: glowing hearts, little hands watering a tiny plant, fluffy soap bubbles, a small toy basket, a warm smiling sun, gentle paper hearts, a tiny broom/apron, and peaceful butterflies floating gracefully — uplifting, tender Montessori-inspired wall art feel. Palette: grass green, warm pink/coral, sunny yellow, sky blue, bright orange, and royal navy accents. NO text, NO letters, NO numbers, NO logos, NO clutter. Wide open cream space for typography."
+    }
+  ]
+}

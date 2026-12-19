@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hugs and Giggles — Waiting Area Posters (4 Themes) Copy Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0D2B6B;
+      --orange: #F97316;
+      --yellow: #FACC15;
+      --green: #16A34A;
+      --sky: #0EA5E9;
+      --purple: #8B5CF6;
+      --pink: #EC4899;
+      --cream: #FEFCE8;
+      --slate: #334155;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F8FAFC;
+      color: #0F172A;
+      line-height: 1.5;
+      padding: 28px 20px 60px;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    .topbar {
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 10px 30px rgba(13,43,107,0.06);
+      border: 1px solid #E2E8F0;
+      margin-bottom: 24px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 18px; }
+    .brand-left img { height: 54px; width: auto; display: block; }
+    .brand-title h1 { font-size: 22px; font-weight: 900; color: var(--navy); }
+    .brand-title p { font-size: 13.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    .status-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #FDE68A;
+      letter-spacing: 0.2px;
+    }
+    .notice {
+      background: linear-gradient(135deg, #EFF6FF, #FFFBEB);
+      border: 1px solid #BFDBFE;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: #1E3A8A;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .notice strong { font-weight: 800; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(13,43,107,0.07);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-p1 { background: linear-gradient(180deg, #FFFBF0 0%, #FEF3C7 100%); border-color: #FED7AA; }
+    .card-p2 { background: linear-gradient(180deg, #F4FBFF 0%, #E0F2FE 100%); border-color: #BAE6FD; }
+    .card-p3 { background: linear-gradient(180deg, #FBF7FF 0%, #EDE9FE 100%); border-color: #DDD6FE; }
+    .card-p4 { background: linear-gradient(180deg, #F4FCF6 0%, #DCFCE7 100%); border-color: #BBF7D0; }
+
+    .card-head { margin-bottom: 18px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .p-num {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      background: rgba(255,255,255,0.8);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card h2 {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--navy);
+      margin-bottom: 8px;
+      letter-spacing: -0.4px;
+    }
+    .sub {
+      font-size: 14px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+    .items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .items.two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .items.two-col { grid-template-columns: 1fr; } }
+    .group-title {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      margin: 6px 0 6px;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+    }
+    .item {
+      background: rgba(255,255,255,0.92);
+      border-radius: 14px;
+      padding: 11px 14px;
+      border-left: 4px solid var(--navy);
+      box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+    }
+    .item h3 { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 2px; }
+    .item p { font-size: 12.5px; color: var(--slate); font-weight: 500; }
+    .takeaway {
+      background: #FFFFFF;
+      border: 2px dashed var(--orange);
+      border-radius: 999px;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+    .art-note {
+      margin-top: 14px;
+      background: rgba(13,43,107,0.05);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #334155;
+    }
+    .art-note strong { color: var(--navy); }
+    .footnote {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+    .choices {
+      margin-top: 28px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 22px 26px;
+      box-shadow: 0 8px 24px rgba(13,43,107,0.05);
+    }
+    .choices h3 { font-size: 17px; font-weight: 900; color: var(--navy); margin-bottom: 10px; }
+    .choices ul { padding-left: 18px; color: var(--slate); font-size: 14px; display: grid; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-left">
+        <img src="../Name_Display_Board_50x4ft/assets/logo_top_noR.png" alt="Hugs and Giggles" />
+        <div class="brand-title">
+          <h1>Waiting Area Posters — 4 Core Themes (Copy &amp; Layout Preview)</h1>
+          <p>Play • Learn • Explore • Grow &nbsp;|&nbsp; Prepared from your 19 Dec 2026 notebook photo</p>
+        </div>
+      </div>
+      <div class="status-pill">⏳ Artwork Ready for Tomorrow Morning</div>
+    </div>
+
+    <div class="notice">
+      <div><strong>What this page is:</strong> Review every headline and point now while the poster/image limit resets. No images were generated yet.</div>
+      <div><strong>Tomorrow:</strong> Reply with your size, style, language &amp; footer choice — I'll generate all 4 illustrated posters!</div>
+    </div>
+
+    <div class="grid">
+      <!-- Poster 1 -->
+      <section class="card card-p1">
+        <span class="p-num">Poster 1 / 4</span>
+        <div>
+          <div class="card-head">
+            <span class="eyebrow" style="background:var(--orange);">EARLY YEARS MATTER</span>
+            <h2>Why Is Preschool<br/><span style="color:var(--orange);">Necessary?</span></h2>
+            <p class="sub">Preschool isn't just about ABCs — it's where your child learns how to learn, connect, and feel safe beyond home.</p>
+          </div>
+          <div class="items">
+            <div class="item" style="border-left-color:var(--sky);"><h3>First Social World</h3><p>Learns sharing, turn-taking, friendship &amp; respect in a warm group setting.</p></div>
+            <div class="item" style="border-left-color:var(--orange);"><h3>Confidence Beyond Home</h3><p>Builds gentle independence, trust &amp; emotional security step by step.</p></div>
+            <div class="item" style="border-left-color:var(--green);"><h3>School Readiness</h3><p>Develops listening, routines, focus &amp; joyful curiosity before primary school.</p></div>
+            <div class="item" style="border-left-color:var(--pink);"><h3>Language &amp; Expression</h3><p>Grows vocabulary through songs, stories &amp; everyday classroom chats.</p></div>
+            <div class="item" style="border-left-color:var(--purple);"><h3>Healthy Daily Habits</h3><p>Builds hygiene, tidy-up, table manners &amp; active movement through play.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="takeaway" style="border-color:var(--orange);">A happy first classroom creates a lifelong love for learning.</div>
+          <div class="art-note"><strong>Tomorrow's Illustration:</strong> Sunlit preschool doorway arch with wooden rainbow, pastel bunting, blocks, picture books &amp; leafy plants (warm watercolor editorial).</div>
+        </div>
+      </section>
+
+      <!-- Poster 2 -->
+      <section class="card card-p2">
+        <span class="p-num">Poster 2 / 4</span>
+        <div>
+          <div class="card-head">
+            <span class="eyebrow" style="background:var(--sky);">FOUNDATIONAL LEARNING</span>
+            <h2>What Will Your Child<br/><span style="color:var(--sky);">Really Learn?</span></h2>
+            <p class="sub">Foundational learning builds the strong roots behind reading, numbers, thinking &amp; life — before formal academics.</p>
+          </div>
+          <div class="items two-col">
+            <div class="item" style="border-left-color:var(--sky);"><h3>Language &amp; Phonics</h3><p>Listening, speaking, rhymes, storytelling &amp; early letter sounds.</p></div>
+            <div class="item" style="border-left-color:var(--orange);"><h3>Early Maths &amp; Logic</h3><p>Counting, shapes, sorting, patterns &amp; playful problem solving.</p></div>
+            <div class="item" style="border-left-color:var(--green);"><h3>Motor Skills</h3><p>Grip strength, threading, clay, balancing, running &amp; dancing.</p></div>
+            <div class="item" style="border-left-color:var(--purple);"><h3>Sensory Discovery</h3><p>Touch, sound, color, nature &amp; curious hands-on exploration.</p></div>
+            <div class="item" style="border-left-color:var(--pink);"><h3>Art &amp; Creativity</h3><p>Drawing, painting, music, rhythm &amp; imaginative pretend play.</p></div>
+            <div class="item" style="border-left-color:#EAB308;"><h3>Values &amp; Good Habits</h3><p>Kindness, gratitude, sharing, clean-up &amp; caring for friends.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="takeaway" style="border-color:var(--sky);">Strong roots today. Confident, joyful learners tomorrow.</div>
+          <div class="art-note"><strong>Tomorrow's Illustration:</strong> Whimsical learning tree with strong roots blooming into wooden shapes, brushes, magnifying glass, books &amp; sprouting leaves (paper-cut + watercolor).</div>
+        </div>
+      </section>
+
+      <!-- Poster 3 -->
+      <section class="card card-p3">
+        <span class="p-num">Poster 3 / 4</span>
+        <div>
+          <div class="card-head">
+            <span class="eyebrow" style="background:var(--purple);">THE AGE 0–6 BRAIN WINDOW</span>
+            <h2>90% of Brain Growth<br/>Happens <span style="color:var(--purple);">Before Age 6</span></h2>
+            <p class="sub">Early experiences wire a child's brain for life. Children explore best through wonder, movement &amp; play — never pressure.</p>
+          </div>
+          <div class="items">
+            <div class="item" style="border-left-color:var(--orange);"><h3>Hands-On Play</h3><p>Blocks, puzzles &amp; pretend play grow focus, memory &amp; problem solving.</p></div>
+            <div class="item" style="border-left-color:var(--sky);"><h3>Talk, Listen &amp; Read</h3><p>Stories, songs &amp; asking questions spark rapid language connections.</p></div>
+            <div class="item" style="border-left-color:var(--green);"><h3>Move &amp; Balance</h3><p>Climbing, jumping, pouring &amp; scribbling wire body and brain together.</p></div>
+            <div class="item" style="border-left-color:#EAB308;"><h3>Curiosity &amp; Nature</h3><p>Touching, observing &amp; asking "Why?" build natural scientific thinking.</p></div>
+            <div class="item" style="border-left-color:var(--pink);"><h3>Screen-Free Connection</h3><p>Real faces, real toys &amp; loving guidance beat passive screens every time.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="takeaway" style="border-color:var(--purple);">Young minds don't need screens or rush — they need play, love &amp; wonder.</div>
+          <div class="footnote">Based on widely cited early childhood brain development research.</div>
+          <div class="art-note"><strong>Tomorrow's Illustration:</strong> Poetic blooming wonder-garden / constellation threads linking puzzle pieces, butterflies, leaves, musical notes &amp; blocks (pastel editorial).</div>
+        </div>
+      </section>
+
+      <!-- Poster 4 -->
+      <section class="card card-p4">
+        <span class="p-num">Poster 4 / 4</span>
+        <div>
+          <div class="card-head">
+            <span class="eyebrow" style="background:var(--green);">HEART &amp; LIFE SKILLS</span>
+            <h2>Emotional Intelligence &amp;<br/><span style="color:var(--green);">Practical Life Lessons</span></h2>
+            <p class="sub">Grades come later. Right now, emotional strength and everyday independence shape who your child becomes.</p>
+          </div>
+
+          <span class="group-title" style="background:var(--pink);">EMOTIONAL INTELLIGENCE</span>
+          <div class="items" style="margin:6px 0 12px;">
+            <div class="item" style="border-left-color:var(--pink);"><h3>Naming Feelings</h3><p>Expressing happy, sad, angry &amp; calm with gentle words.</p></div>
+            <div class="item" style="border-left-color:var(--orange);"><h3>Empathy &amp; Kindness</h3><p>Noticing others' feelings, sharing &amp; offering comfort.</p></div>
+            <div class="item" style="border-left-color:var(--purple);"><h3>Self-Regulation</h3><p>Breathing calmly, waiting patiently &amp; trying again.</p></div>
+          </div>
+
+          <span class="group-title" style="background:var(--green);">PRACTICAL LIFE LESSONS</span>
+          <div class="items" style="margin:6px 0 14px;">
+            <div class="item" style="border-left-color:var(--sky);"><h3>Self-Care &amp; Hygiene</h3><p>Handwashing, drinking water &amp; caring for personal belongings.</p></div>
+            <div class="item" style="border-left-color:var(--green);"><h3>Little Helpers</h3><p>Tidying toys, pouring carefully &amp; respecting classroom space.</p></div>
+            <div class="item" style="border-left-color:#EAB308;"><h3>Polite Manners</h3><p>Please, Thank You, Sorry, greeting warmly &amp; taking responsibility.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="takeaway" style="border-color:var(--green);">Raising kind, confident &amp; capable little humans — one day at a time.</div>
+          <div class="art-note"><strong>Tomorrow's Illustration:</strong> Soft circular Montessori wreath of glowing hearts, watering a seedling, soap bubbles, toy basket &amp; butterflies (mint-cream watercolor).</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="choices">
+      <h3>Locked Specs for Tomorrow Morning ✅</h3>
+      <ul>
+        <li><strong>Size &amp; Shape:</strong> <code>3 × 3 ft</code> square (<code>36 × 36 in</code>, matches existing 3 posters)</li>
+        <li><strong>Visual Style:</strong> Illustrated watercolor / editorial wall art (using tomorrow's fresh image limit)</li>
+        <li><strong>Language:</strong> English only</li>
+        <li><strong>Bottom Strip:</strong> <strong>ALL</strong> — <code>Hugs and Giggles • Play • Learn • Explore • Grow</code> + full Navy contact bar (<code>+91 85117 41151</code>, <code>Parthvi Prime</code> address &amp; WhatsApp QR)</li>
+        <li><strong>Print Type:</strong> <strong>Acrylic</strong> (corner stud safe margin built in; <code>1:10</code> Vector PDF + high-res JPG)</li>
+        <li><strong>Copy Check:</strong> Let me know tomorrow morning only if you want any wording tweaked!</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
