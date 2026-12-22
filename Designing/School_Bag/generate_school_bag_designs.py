@@ -667,6 +667,44 @@ def build_single_html(cfg: dict, logo_top: str, sub1: str, sub2: str, boy: str, 
 </html>"""
 
 
+def build_selected_hero_html(cfg: dict, logo_top: str, sub1: str, sub2: str, boy: str, girl: str) -> str:
+    """Clean, full-frame studio product photo of the selected Option 1 school bag (no comparison labels)."""
+    bag_svg = render_backpack_svg(cfg, f"hero_{cfg['id']}", logo_top, sub1, sub2, boy, girl)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Hugs and Giggles — Selected School Bag</title>
+{FONTS_LINK}
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+  body {{
+    width: 1000px;
+    height: 1200px;
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at 50% 44%, #FFFFFF 0%, #F0F9FF 58%, #E2E8F0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 30px 18px;
+  }}
+  .hero-stage {{
+    width: 940px;
+    height: 1140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }}
+</style>
+</head>
+<body>
+  <div class="hero-stage">
+    {bag_svg}
+  </div>
+</body>
+</html>"""
+
+
 def wait_for_fonts(driver) -> None:
     driver.execute_async_script(
         """
@@ -713,6 +751,10 @@ def main() -> None:
         tmp_files.append(p)
         single_jobs.append((cfg, fname))
 
+    hero_html_path = BASE_DIR / "_tmp_selected_hero.html"
+    hero_html_path.write_text(build_selected_hero_html(CONCEPTS[0], logo_top, sub1, sub2, boy, girl), encoding="utf-8")
+    tmp_files.append(hero_html_path)
+
     handler = partial(SimpleHTTPRequestHandler, directory=str(BASE_DIR))
     server = HTTPServer(("127.0.0.1", 0), handler)
     port = server.server_address[1]
@@ -738,6 +780,13 @@ def main() -> None:
             capture_png(driver, port, fname, out_png, 1100, 1320, scale=2)
             generated_pngs.append(out_png)
             print("Saved:", out_png.name, Image.open(out_png).size)
+
+        # Full-size high-resolution standalone shareable photo of Selected Option 1 (3000 x 3600 px)
+        hero_png = BASE_DIR / "Hugs_and_Giggles_Selected_School_Bag_HD.png"
+        capture_png(driver, port, hero_html_path.name, hero_png, 1000, 1200, scale=3)
+        im_hero = Image.open(hero_png)
+        im_hero.save(hero_png, "PNG", optimize=True, dpi=(300, 300))
+        print("Saved:", hero_png.name, im_hero.size)
 
         # Build a clean multi-page PDF booklet for easy viewing / sharing on WhatsApp
         pdf_out = BASE_DIR / "Hugs_and_Giggles_School_Bag_Concepts.pdf"
