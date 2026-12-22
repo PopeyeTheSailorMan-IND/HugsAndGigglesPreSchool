@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>100% Original Entry Wall Triptych — 44 × 35 in (Hugs and Giggles)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F6F5F1;
+    color: #0D2B6B;
+    padding: 36px 24px 64px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 12px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 2px solid #E5E1D8;
+  }
+  h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .pill {
+    display: inline-block; background: #0D2B6B; color: #fff; font-size: 12px; font-weight: 700;
+    padding: 6px 14px; border-radius: 999px; letter-spacing: 0.02em;
+  }
+  .pill.orange { background: #F97316; }
+  .pill.green { background: #16A34A; }
+  .section-title { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #F97316; margin: 32px 0 12px; }
+  .hero-card {
+    background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(13,43,107,0.08); margin-bottom: 24px;
+  }
+  .hero-card img { width: 100%; display: block; cursor: zoom-in; }
+  .cap {
+    padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 8px; font-size: 14px; color: #334155;
+  }
+  .cap strong { color: #0D2B6B; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr; } }
+  .card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(13,43,107,0.07);
+  }
+  .card img { width: 100%; display: block; cursor: zoom-in; }
+  .note {
+    margin-top: 28px; background: #FFF7ED; border-left: 5px solid #F97316;
+    border-radius: 12px; padding: 16px 20px; font-size: 14px; color: #431407;
+  }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(10,16,32,0.92); display: none;
+    align-items: center; justify-content: center; padding: 24px; z-index: 999; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Entry &amp; Waiting Wall — 100% Original Creative Triptych</h1>
+      <div style="color:#475569;font-size:14px;margin-top:4px;">Dream Cloud &amp; Bubbles • Origami &amp; Flower Hot-Air Balloon • Giant Rainbow Dandelion — <strong>44 × 35 in</strong> each</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill green">100% ORIGINAL</span>
+      <span class="pill orange">PURE ART • ZERO TEXT</span>
+      <span class="pill">44″ W × 35″ H</span>
+    </div>
+  </header>
+
+  <div class="section-title">1. Realistic Lobby Placement Mockup</div>
+  <div class="hero-card">
+    <img src="Lobby_Mockup_ORIGINAL_PREVIEW.jpg" alt="Original Lobby Mockup" onclick="openLB(this.src)" />
+    <div class="cap">
+      <span><strong>Your Entry Wall (Left side, facing Waiting Area)</strong> — click any image to zoom full screen</span>
+      <span style="color:#64748B;">Matches purple side pillars &amp; existing Dreamy Multi-Pastel indoor posters</span>
+    </div>
+  </div>
+
+  <div class="section-title">2. Before vs. After Comparison</div>
+  <div class="hero-card">
+    <img src="Lobby_Before_After_ORIGINAL_PREVIEW.jpg" alt="Before and After Comparison" onclick="openLB(this.src)" />
+  </div>
+
+  <div class="section-title">3. All 3 Panels Side-by-Side (Exact 44:35 Ratio)</div>
+  <div class="hero-card">
+    <img src="Triptych_Side_by_Side_ORIGINAL_PREVIEW.jpg" alt="Triptych Side by Side" onclick="openLB(this.src)" />
+  </div>
+
+  <div class="section-title">4. Individual Original Artworks</div>
+  <div class="grid3">
+    <div class="card">
+      <img src="1_Dream_Cloud_Bubbles_44x35_PREVIEW.jpg" alt="Dream Cloud and Iridescent Bubbles" onclick="openLB(this.src)" />
+      <div class="cap"><strong>Panel 1 (Left)</strong><span>Dream Cloud &amp; Bubbles</span></div>
+    </div>
+    <div class="card">
+      <img src="2_Origami_Flower_Balloon_44x35_PREVIEW.jpg" alt="Origami and Flower Hot-Air Balloon" onclick="openLB(this.src)" />
+      <div class="cap"><strong>Panel 2 (Center)</strong><span>Origami &amp; Flower Balloon</span></div>
+    </div>
+    <div class="card">
+      <img src="3_Rainbow_Dandelion_44x35_PREVIEW.jpg" alt="Giant Rainbow Dandelion" onclick="openLB(this.src)" />
+      <div class="cap"><strong>Panel 3 (Right)</strong><span>Rainbow Dandelion Wish</span></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Zero copied references:</strong> No trees, no musical notes, no pencils, no books, and zero text. Once the founders approve, I'll color-match the warm-ivory backgrounds identically across all 3 panels and export crisp high-resolution <strong>44 × 35 in</strong> print-ready files!
+  </div>
+</div>
+
+<div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+  <img id="lb-img" src="" alt="Zoomed Preview" />
+</div>
+<script>
+function openLB(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb').classList.add('open');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+</body>
+</html>

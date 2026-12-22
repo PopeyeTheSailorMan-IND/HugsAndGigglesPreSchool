@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Entry Wall Triptych — 44 × 35 in Previews (Hugs and Giggles)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F6F5F1;
+    color: #0D2B6B;
+    padding: 36px 24px 64px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 12px; margin-bottom: 28px; padding-bottom: 18px; border-bottom: 2px solid #E5E1D8;
+  }
+  h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .pill {
+    display: inline-block; background: #0D2B6B; color: #fff; font-size: 12px; font-weight: 700;
+    padding: 6px 14px; border-radius: 999px; letter-spacing: 0.02em;
+  }
+  .pill.orange { background: #F97316; }
+  .section-title { font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #F97316; margin: 32px 0 12px; }
+  .hero-card {
+    background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(13,43,107,0.08); margin-bottom: 24px;
+  }
+  .hero-card img { width: 100%; display: block; cursor: zoom-in; }
+  .cap {
+    padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: center; gap: 8px; font-size: 14px; color: #334155;
+  }
+  .cap strong { color: #0D2B6B; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+  .card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(13,43,107,0.07);
+  }
+  .card img { width: 100%; display: block; cursor: zoom-in; }
+  .note {
+    margin-top: 28px; background: #FFF7ED; border-left: 5px solid #F97316;
+    border-radius: 12px; padding: 16px 20px; font-size: 14px; color: #431407;
+  }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(10,16,32,0.92); display: none;
+    align-items: center; justify-content: center; padding: 24px; z-index: 999; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Entry &amp; Waiting Wall — Three Magical Trees Triptych</h1>
+      <div style="color:#475569;font-size:14px;margin-top:4px;">Preview Review Pack • 3 Panels × <strong>44 × 35 in</strong> each • Pure Art (Zero Text) • Matte Vinyl / Acrylic</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="pill orange">PREVIEWS FOR APPROVAL</span>
+      <span class="pill">44″ W × 35″ H</span>
+    </div>
+  </header>
+
+  <div class="section-title">1. Realistic Lobby Placement Mockup</div>
+  <div class="hero-card">
+    <img src="Lobby_Realistic_Mockup.jpg" alt="Realistic Lobby Mockup" onclick="openLB(this.src)" />
+    <div class="cap">
+      <span><strong>Your Actual Entry Wall (Left-hand side, facing Waiting Area)</strong> — click image to zoom full screen</span>
+      <span style="color:#64748B;">With subtle real-room afternoon sunlight reflection</span>
+    </div>
+  </div>
+
+  <div class="section-title">2. Before vs. After Comparison</div>
+  <div class="hero-card">
+    <img src="Lobby_Before_After_PREVIEW.jpg" alt="Before and After Comparison" onclick="openLB(this.src)" />
+  </div>
+
+  <div class="section-title">3. All 3 Panels Side-by-Side (Exact 44:35 Ratio)</div>
+  <div class="hero-card">
+    <img src="Triptych_Side_by_Side_PREVIEW.jpg" alt="Triptych Side by Side" onclick="openLB(this.src)" />
+  </div>
+
+  <div class="section-title">4. Individual Panel Previews</div>
+  <div class="grid3">
+    <div class="card">
+      <img src="Panel_1_Music_Tree_44x35_PREVIEW.jpg" alt="Panel 1 Music Tree" onclick="openLB(this.src)" />
+      <div class="cap"><strong>Panel 1 (Left)</strong><span>Tree of Music &amp; Joy</span></div>
+    </div>
+    <div class="card">
+      <img src="Panel_2_Stories_Heart_Tree_44x35_PREVIEW.jpg" alt="Panel 2 Stories and Heart Tree" onclick="openLB(this.src)" />
+      <div class="cap"><strong>Panel 2 (Center Hero)</strong><span>Stories &amp; Glowing Heart</span></div>
+    </div>
+    <div class="card">
+      <img src="Panel_3_Pencil_Tree_44x35_PREVIEW.jpg" alt="Panel 3 Rainbow Pencil Tree" onclick="openLB(this.src)" />
+      <div class="cap"><strong>Panel 3 (Right)</strong><span>Tree of Colours &amp; Pencils</span></div>
+    </div>
+  </div>
+
+  <div class="section-title">5. Optional Center Panel Alternate (Without Heart)</div>
+  <div class="grid2">
+    <div class="card">
+      <img src="Panel_2_Stories_Heart_Tree_44x35_PREVIEW.jpg" alt="Primary With Heart" onclick="openLB(this.src)" />
+      <div class="cap"><strong>Primary (Recommended)</strong><span>Subtle glowing golden heart for “Hugs &amp; Giggles”</span></div>
+    </div>
+    <div class="card">
+      <img src="Panel_2_ALT_No_Heart_44x35_PREVIEW.jpg" alt="Alternate Without Heart" onclick="openLB(this.src)" />
+      <div class="cap"><strong>Alternate</strong><span>Open storybook branches without the heart</span></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Next step after you approve:</strong> Reply with any tweaks (or confirm <em>With Heart</em> vs <em>Without Heart</em> for Panel 2), and I will upscale &amp; export all 3 final print-ready high-resolution files at exact <strong>44 × 35 in</strong> (matte vinyl / acrylic print quality) and clean up draft files!
+  </div>
+</div>
+
+<div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+  <img id="lb-img" src="" alt="Zoomed Preview" />
+</div>
+<script>
+function openLB(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb').classList.add('open');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+});
+</script>
+</body>
+</html>
