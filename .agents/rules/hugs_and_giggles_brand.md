@@ -16,6 +16,7 @@ Always apply these verified school details and preferences when creating any pos
 - **Address:** `Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210`
 - **Phone / WhatsApp:** `+91 85117 41151` (`8511741151`)
 - **Official School Email:** `hugsandgigglesahmd@gmail.com`
+- **Official Website:** `https://hugsandgigglespreschool.netlify.app/`
 - **WhatsApp Enquiry URL:** `https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions.`
 - **Academic Launch:** Admissions active after 15 Dec 2026; classes start ~March 2027 (Academic Year 2027–28).
 

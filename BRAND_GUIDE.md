@@ -14,6 +14,7 @@ This guide stores all official details for **Hugs and Giggles® Pre-Primary Scho
 - **Address:** Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210
 - **Phone / WhatsApp:** +91 85117 41151 (`8511741151`)
 - **Official School Email:** `hugsandgigglesahmd@gmail.com`
+- **Official Website:** `https://hugsandgigglespreschool.netlify.app/`
 - **WhatsApp Direct Link (for QR codes & buttons):**
   `https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions.`
 - **Key Milestones:** Admissions push after 15 Dec 2026; New Academic Session starting ~March 2027 (2027–28).

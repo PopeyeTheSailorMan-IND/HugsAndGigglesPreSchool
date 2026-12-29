@@ -14,8 +14,8 @@ _Play • Learn • Explore • Grow_
 🎉 *Admissions Open for Academic Year 2027–28!*
 🎁 *Early-Bird Offer:* FLAT ₹2,000/- OFF on Pre-Primary Admissions (Valid till 28 Feb 2027)
 
-🤖 *Instant 24/7 AI Help, Age Check & Online Inquiry Form:*
-👉 [PASTE_YOUR_ADMISSION_PAGE_LINK_HERE]
+🤖 *Instant Age Check, Fees, Safety & Online Enquiry:*
+👉 https://hugsandgigglespreschool.netlify.app/
 
 Or reply with a number below & our team will assist you right away:
 1️⃣ *Fees & Early-Bird Offer*
@@ -36,8 +36,8 @@ Or reply with a number below & our team will assist you right away:
 Namaste! 🙏 Thank you for messaging *Hugs and Giggles®*, Kasindra.
 
 Our team is currently away from the desk, but you don't have to wait! 🕒
-You can check your child's exact *2027–28 Class (NEP 2020)*, *Fee Details*, *Day Care Info*, and *Book a Campus Visit* right now using our 24/7 Smart Assistant:
-👉 [PASTE_YOUR_ADMISSION_PAGE_LINK_HERE]
+You can check your child's exact *2027–28 Class (NEP 2020)*, *Fee Details*, *Day Care Info*, and *Book a Campus Visit* right now on our website:
+👉 https://hugsandgigglespreschool.netlify.app/
 
 We will also personally call/message you back first thing in the morning! ☀️
 — Team Hugs and Giggles® (+91 85117 41151)
@@ -79,7 +79,7 @@ Would you like to book a 10-minute campus visit this week? 😊
 • *Day Care:* 2+ years *(not below 2 years)*
 
 તમારા બાળકની જન્મતારીખ (Date of Birth) મુજબ કયો વર્ગ લાગુ પડે છે તે તાત્કાલિક ચેક કરવા અહીં ક્લિક કરો અથવા બાળકની જન્મતારીખ અહીં મેસેજ કરો:
-👉 [PASTE_YOUR_ADMISSION_PAGE_LINK_HERE]
+👉 https://hugsandgigglespreschool.netlify.app/#age-checker
 ```
 
 ### Quick Reply 3 — Shortcut: `/daycare`
@@ -113,7 +113,7 @@ Ahmedabad – 382210
 • Mon – Sat: 9:30 AM – 1:00 PM *(or by appointment)*
 
 કૃપા કરીને મુલાકાત માટે તમારો અનુકૂળ દિવસ અને સમય જણાવો, અથવા અહીંથી ૧-મિનિટમાં સ્લોટ બુક કરો:
-👉 [PASTE_YOUR_ADMISSION_PAGE_LINK_HERE]
+👉 https://hugsandgigglespreschool.netlify.app/#visit
 
 *(Tip: Also attach your Google Maps Pin right after sending this message!)*
 ```

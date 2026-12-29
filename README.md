@@ -2,7 +2,10 @@
 
 Official design, printable stationery, brand guide, and project planning repository for **Hugs and Giggles® (H&G) Pre-Primary School & Day Care Facility**, Kasindra, Ahmedabad.
 
+**Official Live Website:** https://hugsandgigglespreschool.netlify.app/ *(published exclusively from `public_site/` via `netlify.toml`)*
+
 ## What's Inside
+- `public_site/` & `netlify.toml` — Live public school website (auto-deployed to Netlify on push to `main`; keeps internal files private)
 - `BRAND_GUIDE.md` — Official school details, colors, sizes, and asset links
 - `PROJECT_TRACKER.md` & `Project_Dashboard.html` — Master tracker and visual dashboard
 - `Poster_Maker.html` — DIY browser-based poster maker
