@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugs and Giggles — Social Media Caption Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D2B6B;
+    --navy-2: #173F94;
+    --orange: #F97316;
+    --orange-dark: #EA580C;
+    --yellow: #FACC15;
+    --green: #16A34A;
+    --wa: #22C55E;
+    --sky: #0EA5E9;
+    --cream: #FEFCE8;
+    --bg: #F3F6FB;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(13, 43, 107, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(105deg, var(--navy) 0%, var(--navy-2) 100%);
+    color: #fff;
+    padding: 18px 24px;
+    border-bottom: 5px solid var(--orange);
+    box-shadow: 0 6px 20px rgba(13,43,107,0.18);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .topbar-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-wrap {
+    background: #fff;
+    border-radius: 12px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+  }
+  .logo-wrap img { height: 40px; width: auto; display: block; }
+  .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand h1 span { color: var(--yellow); }
+  .brand p { font-size: 12.5px; color: #DBEAFE; font-weight: 500; }
+
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform .12s ease, background .15s ease, box-shadow .15s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-orange:hover { background: var(--orange-dark); }
+  .btn-yellow { background: var(--yellow); color: var(--navy); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #15803D; }
+  .btn-ghost {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+  .btn-soft {
+    background: #EFF6FF;
+    color: var(--navy);
+    border: 1px solid #BFDBFE;
+  }
+  .btn-soft:hover { background: #DBEAFE; }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: #F8FAFC; }
+
+  .container {
+    max-width: 1360px;
+    margin: 22px auto 0;
+    padding: 0 20px;
+  }
+
+  /* Founder Workflow Bar */
+  .founder-bar {
+    background: linear-gradient(90deg, #FFF7ED 0%, #FEFCE8 100%);
+    border: 1.5px solid #FDBA74;
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .founder-bar-text { font-size: 13.5px; color: #7C2D12; }
+  .founder-bar-text strong { color: #431407; }
+  .founder-phone-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .founder-phone-wrap input {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 8px 12px;
+    border: 1.5px solid #FDBA74;
+    border-radius: 10px;
+    width: 195px;
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .founder-phone-wrap input:focus { outline: none; border-color: var(--orange); }
+
+  /* KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    cursor: pointer;
+    transition: border-color .15s, transform .12s;
+  }
+  .kpi:hover { border-color: var(--sky); transform: translateY(-1px); }
+  .kpi .label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi .val { font-size: 26px; font-weight: 900; color: var(--navy); margin-top: 2px; }
+  .kpi.ready .val { color: var(--orange-dark); }
+  .kpi.sent .val { color: #0284C7; }
+  .kpi.posted .val { color: var(--green); }
+
+  /* Filter Toolbar */
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .search-input {
+    flex: 1 1 260px;
+    max-width: 380px;
+    padding: 9px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .search-input:focus { outline: none; border-color: var(--navy); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .14s;
+  }
+  .pill:hover { border-color: var(--navy); color: var(--navy); }
+  .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* Post Cards */
+  .cards { display: flex; flex-direction: column; gap: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+  }
+  @media (max-width: 900px) {
+    .card { grid-template-columns: 1fr; }
+  }
+
+  .card-media {
+    background: #F8FAFC;
+    border-right: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .card-media { border-right: none; border-bottom: 1px solid var(--border); } }
+
+  .img-frame {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #E2E8F0;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+    position: relative;
+  }
+  .img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .2s ease;
+  }
+  .img-frame:hover img { transform: scale(1.03); }
+  .img-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(15,23,42,0.75);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  .img-switcher {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+  .img-switcher button {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .img-switcher button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .file-chip {
+    width: 100%;
+    font-size: 11.5px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+    padding: 6px 9px;
+    word-break: break-all;
+    text-align: center;
+  }
+
+  .card-body {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .post-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 5px; }
+  .id-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--navy);
+    background: #EFF6FF;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+  }
+  .cat-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #9A3412;
+    background: #FFEDD5;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .pin-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: #713F12;
+    background: #FEF08A;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .card-head h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.25px;
+  }
+  .sub-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .status-select {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    background: #fff;
+  }
+  .status-select.ready { border-color: #FB923C; color: #C2410C; background: #FFF7ED; }
+  .status-select.sent { border-color: #38BDF8; color: #0369A1; background: #F0F9FF; }
+  .status-select.posted { border-color: #4ADE80; color: #15803D; background: #F0FDF4; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .tab-btn {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tab-btn:hover { background: #F1F5F9; color: var(--navy); }
+  .tab-btn.active { background: var(--navy); color: #fff; }
+
+  .tab-content {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 310px;
+    overflow-y: auto;
+    color: #1E293B;
+    line-height: 1.55;
+  }
+  .kw-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .kw-chip {
+    background: #E0F2FE;
+    color: #075985;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .tip-box {
+    background: #FEFCE8;
+    border: 1px solid #FDE047;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 13px;
+    color: #713F12;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-top: 4px;
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 48px 20px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px dashed #CBD5E1;
+    color: var(--muted);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 90;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+  }
+  .modal h3 { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+  .modal p, .modal li { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+  .modal ol { padding-left: 20px; margin-bottom: 14px; }
+  .modal input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    margin: 6px 0 12px;
+  }
+  .lightbox-img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy);
+    color: #fff;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgba(13,43,107,0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: all .22s ease;
+    z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo-wrap">
+        <img src="../Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png" alt="Hugs and Giggles Logo">
+      </div>
+      <div>
+        <h1>Social Media <span>Caption Library</span></h1>
+        <p>Hugs and Giggles • Kasindra • @hugsandgiggleskasindra • SEO Captions + Google Sheet Hub</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-yellow" onclick="downloadCSV()">⬇ Download Google Sheet CSV</button>
+      <button class="btn btn-green" onclick="openModal('syncModal')">☁ Sync to Google Sheet</button>
+      <button class="btn btn-ghost" onclick="openModal('guideModal')">❓ Founder Phone Guide</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="founder-bar">
+    <div class="founder-bar-text">
+      <strong>Founder Phone Workflow:</strong> Click <strong>"Send to Founder (WhatsApp)"</strong> on any card to send the exact caption straight to Harsha ma'am's phone, or let her open the shared <strong>Google Sheet</strong> tab anytime to copy captions directly into Instagram.
+    </div>
+    <div class="founder-phone-wrap">
+      <input type="text" id="founderPhone" placeholder="Founder WhatsApp (e.g. 9198...)" title="Optional: Enter Founder's 10-digit or 91+ number so the WhatsApp button opens her chat directly">
+      <button class="btn btn-orange" onclick="saveFounderPhone()">Save Number</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="toolbar">
+    <input type="text" class="search-input" id="searchInput" placeholder="Search title, caption, keywords, hashtags...">
+    <div class="pills" id="categoryPills"></div>
+    <div class="pills" id="statusPills"></div>
+  </section>
+
+  <section class="cards" id="cardsWrap"></section>
+
+</main>
+
+<!-- Image Lightbox -->
+<div class="modal-backdrop" id="lightbox" onclick="closeModal('lightbox')">
+  <img src="" alt="Full Poster Preview" class="lightbox-img" id="lightboxImg">
+</div>
+
+<!-- Founder Phone & Google Sheet Guide Modal -->
+<div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeModal('guideModal')">
+  <div class="modal">
+    <h3>📱 How to Share Captions With the Founder (Google Sheet)</h3>
+    <p><strong>Option A — 60-Second Manual Import (Easiest!):</strong></p>
+    <ol>
+      <li>Open <strong>Google Sheets</strong> (logged into <code>hugsandgigglesahmd@gmail.com</code>).</li>
+      <li>Click <strong>File → Import → Upload</strong> and pick <strong><code>Social_Media_Captions_Sheet.csv</code></strong> from your <code>Social Media Posts/</code> folder (or click <strong>"Download Google Sheet CSV"</strong> above).</li>
+      <li>Click <strong>Share → Add Founder's email (Viewer or Editor)</strong> so she can open it in the Google Sheets app on her phone!</li>
+    </ol>
+    <p><strong>Option B — 1-Click Auto-Sync (Recommended Long-Term!):</strong></p>
+    <ol>
+      <li>Follow the 3-minute steps in <code>Social Media Posts/FOUNDER_GOOGLE_SHEET_SETUP.md</code> using <code>Social_Media_Google_Apps_Script.gs</code>.</li>
+      <li>Paste your Web App URL inside <strong>"☁ Sync to Google Sheet"</strong> — then every click pushes ALL captions &amp; statuses straight to the founder's phone sheet automatically!</li>
+    </ol>
+    <p><strong>How Founder Posts on Instagram from Phone:</strong> Open Sheet → Tap <code>IG_FB_Caption_With_Hashtags</code> cell → Copy → Paste into Instagram (and optionally paste <code>IG_Alt_Text</code> into Advanced Settings → Write Alt Text for extra reach!).</p>
+    <div style="text-align:right;margin-top:12px;">
+      <button class="btn btn-orange" onclick="closeModal('guideModal')">Got It</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sync Modal -->
+<div class="modal-backdrop" id="syncModal" onclick="if(event.target===this) closeModal('syncModal')">
+  <div class="modal">
+    <h3>☁ 1-Click Sync to Founder's Google Sheet</h3>
+    <p>Paste your deployed <strong>Google Apps Script Web App URL</strong> below (from <code>FOUNDER_GOOGLE_SHEET_SETUP.md</code>). It saves on this browser so you only paste it once.</p>
+    <input type="text" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/..../exec">
+    <div id="syncResult" style="font-size:13px;font-weight:700;margin-bottom:10px;"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="downloadCSV()">Download CSV Instead</button>
+      <button class="btn btn-green" onclick="syncToGoogleSheet()">Save URL &amp; Sync All Posts Now</button>
+      <button class="btn btn-soft" onclick="closeModal('syncModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script src="social_media_data.js"></script>
+<script>
+  const STORAGE_STATUS_KEY = "hg_sm_statuses_v1";
+  const STORAGE_PHONE_KEY = "hg_sm_founder_phone_v1";
+  const STORAGE_SHEET_URL_KEY = "hg_sm_sheet_url_v1";
+  const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbzoYfJyyhOcMHYL3yq4qsgEaihLdSN0Je4pVz8vKbpvxF9ARM9MFyh1IuzDT1mKCQ/exec";
+
+  const posts = window.HG_SOCIAL_POSTS || [];
+  let activeCategory = "All";
+  let activeStatus = "All";
+  let searchQuery = "";
+  const activeTabByPost = {};
+  const activeImgByPost = {};
+
+  function getSavedStatuses() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_STATUS_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function getPostStatus(post) {
+    const saved = getSavedStatuses();
+    return saved[post.id] || post.status || "Ready to Post";
+  }
+  function setPostStatus(postId, status) {
+    const saved = getSavedStatuses();
+    saved[postId] = status;
+    localStorage.setItem(STORAGE_STATUS_KEY, JSON.stringify(saved));
+    renderAll();
+    showToast(`Status updated → ${status}`);
+  }
+
+  function statusClass(s) {
+    if (s === "Sent to Founder") return "sent";
+    if (s === "Posted") return "posted";
+    return "ready";
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2100);
+  }
+
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(`✓ ${label} copied!`);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast(`✓ ${label} copied!`);
+    }
+  }
+
+  function normalizePhone(raw) {
+    const digits = (raw || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits.length === 10) return "91" + digits;
+    return digits;
+  }
+
+  function saveFounderPhone() {
+    const val = document.getElementById("founderPhone").value.trim();
+    localStorage.setItem(STORAGE_PHONE_KEY, val);
+    showToast(val ? "✓ Founder WhatsApp saved!" : "Cleared — WhatsApp will let you pick contact.");
+  }
+
+  function sendToWhatsApp(post) {
+    const phone = normalizePhone(localStorage.getItem(STORAGE_PHONE_KEY) || "");
+    const header = `📌 *${post.title}* (${post.id})\n🖼 Poster: ${post.igImage.split("/").pop()}\n📍 Location Tag: ${post.locationTag}\n\n`;
+    const msg = header + post.igCaption;
+    const url = phone
+      ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+    if (getPostStatus(post) === "Ready to Post") {
+      setPostStatus(post.id, "Sent to Founder");
+    }
+  }
+
+  function openLightbox(src) {
+    document.getElementById("lightboxImg").src = src;
+    openModal("lightbox");
+  }
+  function openModal(id) {
+    document.getElementById(id).classList.add("open");
+    if (id === "syncModal") {
+      document.getElementById("sheetUrlInput").value = localStorage.getItem(STORAGE_SHEET_URL_KEY) || DEFAULT_SHEET_URL;
+      document.getElementById("syncResult").textContent = "";
+    }
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function csvEscape(v) {
+    const s = String(v == null ? "" : v);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildRowsForSheet() {
+    return posts.map(p => ({
+      Post_ID: p.id,
+      Title: p.title,
+      Category: p.category,
+      Status: getPostStatus(p),
+      Best_Post_Timing: p.bestTiming,
+      Location_Tag: p.locationTag,
+      IG_FB_Caption_With_Hashtags: p.igCaption,
+      WhatsApp_Status_Caption: p.waCaption,
+      IG_Alt_Text: p.altText,
+      Target_SEO_Keywords: p.keywords,
+      IG_Poster_File: p.igImage.split("/").pop(),
+      Status_Poster_File: p.statusImage.split("/").pop(),
+      Posting_Tip: p.postingTip,
+      Last_Updated: p.lastUpdated
+    }));
+  }
+
+  function downloadCSV() {
+    const rows = buildRowsForSheet();
+    const headers = Object.keys(rows[0]);
+    const lines = [
+      headers.join(","),
+      ...rows.map(r => headers.map(h => csvEscape(r[h])).join(","))
+    ];
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Social_Media_Captions_Sheet.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast("✓ Google Sheet CSV downloaded!");
+  }
+
+  async function syncToGoogleSheet() {
+    const url = document.getElementById("sheetUrlInput").value.trim();
+    const out = document.getElementById("syncResult");
+    if (!url || !url.startsWith("https://script.google.com/")) {
+      out.style.color = "#DC2626";
+      out.textContent = "Please paste a valid Google Apps Script Web App URL (https://script.google.com/...).";
+      return;
+    }
+    localStorage.setItem(STORAGE_SHEET_URL_KEY, url);
+    out.style.color = "#0D2B6B";
+    out.textContent = "Syncing all " + posts.length + " posts to Google Sheet...";
+    try {
+      const payload = { action: "sync_all", posts: buildRowsForSheet() };
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch {}
+      if (res.ok && data.ok !== false) {
+        out.style.color = "#16A34A";
+        out.textContent = `✓ Synced ${data.count || posts.length} posts straight to Google Sheet!`;
+        showToast("✓ Synced to Founder's Google Sheet!");
+      } else {
+        out.style.color = "#DC2626";
+        out.textContent = "Sync failed: " + (data.error || text || res.statusText);
+      }
+    } catch (err) {
+      out.style.color = "#DC2626";
+      out.textContent = "Network error — check that Apps Script deployment access is set to 'Anyone'. (" + err.message + ")";
+    }
+  }
+
+  function renderKPIs() {
+    const total = posts.length;
+    const counts = { "Ready to Post": 0, "Sent to Founder": 0, "Posted": 0 };
+    posts.forEach(p => {
+      const s = getPostStatus(p);
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    document.getElementById("kpiGrid").innerHTML = `
+      <div class="kpi" onclick="activeStatus='All';renderAll();">
+        <div class="label">Total Posts</div>
+        <div class="val">${total}</div>
+      </div>
+      <div class="kpi ready" onclick="activeStatus='Ready to Post';renderAll();">
+        <div class="label">Ready to Post</div>
+        <div class="val">${counts["Ready to Post"]}</div>
+      </div>
+      <div class="kpi sent" onclick="activeStatus='Sent to Founder';renderAll();">
+        <div class="label">Sent to Founder</div>
+        <div class="val">${counts["Sent to Founder"]}</div>
+      </div>
+      <div class="kpi posted" onclick="activeStatus='Posted';renderAll();">
+        <div class="label">Posted</div>
+        <div class="val">${counts["Posted"]}</div>
+      </div>
+    `;
+  }
+
+  function renderFilters() {
+    const cats = ["All", ...new Set(posts.map(p => p.category))];
+    document.getElementById("categoryPills").innerHTML = cats.map(c =>
+      `<button class="pill ${activeCategory === c ? 'active' : ''}" onclick="activeCategory='${c.replace(/'/g,"\\'")}';renderAll();">${c}</button>`
+    ).join("");
+
+    const stats = ["All", "Ready to Post", "Sent to Founder", "Posted"];
+    document.getElementById("statusPills").innerHTML = stats.map(s =>
+      `<button class="pill ${activeStatus === s ? 'active' : ''}" onclick="activeStatus='${s}';renderAll();">${s}</button>`
+    ).join("");
+  }
+
+  function getFiltered() {
+    const q = searchQuery.trim().toLowerCase();
+    return posts.filter(p => {
+      if (activeCategory !== "All" && p.category !== activeCategory) return false;
+      if (activeStatus !== "All" && getPostStatus(p) !== activeStatus) return false;
+      if (!q) return true;
+      const hay = [p.id, p.title, p.category, p.igCaption, p.waCaption, p.keywords, p.altText, p.postingTip].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function renderCards() {
+    const list = getFiltered();
+    const wrap = document.getElementById("cardsWrap");
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty"><h3>No matching posts found</h3><p>Try clearing your search or selecting "All" filters.</p></div>`;
+      return;
+    }
+
+    wrap.innerHTML = list.map(p => {
+      const status = getPostStatus(p);
+      const tab = activeTabByPost[p.id] || "ig";
+      const imgMode = activeImgByPost[p.id] || "ig";
+      const currentImg = imgMode === "status" ? p.statusImage : p.igImage;
+      const fileName = currentImg.split("/").pop();
+      const hasDistinctStatus = p.statusImage && p.statusImage !== p.igImage;
+
+      let tabBody = "";
+      if (tab === "ig") {
+        tabBody = `<div class="tab-content">${escapeHtml(p.igCaption)}</div>`;
+      } else if (tab === "wa") {
+        tabBody = `<div class="tab-content">${escapeHtml(p.waCaption)}</div>`;
+      } else if (tab === "seo") {
+        const kwChips = p.keywords.split(",").map(k => `<span class="kw-chip">${escapeHtml(k.trim())}</span>`).join("");
+        tabBody = `<div class="tab-content"><strong>Instagram Alt Text (paste in Advanced Settings → Write Alt Text):</strong>\n${escapeHtml(p.altText)}\n\n<strong>Target Local SEO Keywords:</strong><div class="kw-wrap">${kwChips}</div></div>`;
+      } else {
+        tabBody = `<div class="tip-box"><strong>💡 Posting Tip:</strong> ${escapeHtml(p.postingTip)}<br><br><strong>⏰ Best Time:</strong> ${escapeHtml(p.bestTiming)}<br><strong>📍 Location Tag:</strong> ${escapeHtml(p.locationTag)}${p.alternateFiles && p.alternateFiles.length ? `<br><br><strong>🎨 Alternate Designs in Folder:</strong> ${p.alternateFiles.map(f => escapeHtml(f.split('/').pop())).join(', ')}` : ''}</div>`;
+      }
+
+      return `
+      <article class="card">
+        <div class="card-media">
+          <div class="img-frame" onclick="openLightbox('${escapeHtml(currentImg)}')">
+            <img src="${escapeHtml(currentImg)}" alt="${escapeHtml(p.title)}" loading="lazy">
+            <span class="img-badge">Click to Zoom</span>
+          </div>
+          ${hasDistinctStatus ? `
+          <div class="img-switcher">
+            <button class="${imgMode==='ig'?'active':''}" onclick="activeImgByPost['${p.id}']='ig';renderCards();">IG / FB</button>
+            <button class="${imgMode==='status'?'active':''}" onclick="activeImgByPost['${p.id}']='status';renderCards();">Status (9:16)</button>
+          </div>` : ""}
+          <div class="file-chip" title="Click to copy filename" style="cursor:pointer" onclick="copyText('${escapeHtml(fileName)}','Filename')">📄 ${escapeHtml(fileName)}</div>
+        </div>
+
+        <div class="card-body">
+          <div class="card-head">
+            <div>
+              <div class="post-meta">
+                <span class="id-tag">${escapeHtml(p.id)}</span>
+                <span class="cat-tag">${escapeHtml(p.category)}</span>
+                ${p.featured ? `<span class="pin-tag">★ High Priority</span>` : ""}
+              </div>
+              <h2>${escapeHtml(p.title)}</h2>
+              <div class="sub-meta">⏰ ${escapeHtml(p.bestTiming)} • 📍 ${escapeHtml(p.locationTag)}</div>
+            </div>
+            <select class="status-select ${statusClass(status)}" onchange="setPostStatus('${p.id}', this.value)">
+              <option value="Ready to Post" ${status==='Ready to Post'?'selected':''}>Ready to Post</option>
+              <option value="Sent to Founder" ${status==='Sent to Founder'?'selected':''}>Sent to Founder</option>
+              <option value="Posted" ${status==='Posted'?'selected':''}>Posted</option>
+            </select>
+          </div>
+
+          <div class="tabs">
+            <button class="tab-btn ${tab==='ig'?'active':''}" onclick="activeTabByPost['${p.id}']='ig';renderCards();">IG / FB Caption</button>
+            <button class="tab-btn ${tab==='wa'?'active':''}" onclick="activeTabByPost['${p.id}']='wa';renderCards();">WhatsApp Status</button>
+            <button class="tab-btn ${tab==='seo'?'active':''}" onclick="activeTabByPost['${p.id}']='seo';renderCards();">Alt Text &amp; Keywords</button>
+            <button class="tab-btn ${tab==='tip'?'active':''}" onclick="activeTabByPost['${p.id}']='tip';renderCards();">Posting Tip</button>
+          </div>
+
+          ${tabBody}
+
+          <div class="card-actions">
+            <button class="btn btn-orange" onclick="copyPostField('${p.id}','ig')">📋 Copy IG Caption</button>
+            <button class="btn btn-green" onclick="sendPostWA('${p.id}')">📲 Send to Founder (WhatsApp)</button>
+            <button class="btn btn-soft" onclick="copyPostField('${p.id}','wa')">Copy WhatsApp Short</button>
+            <button class="btn btn-outline" onclick="copyPostField('${p.id}','alt')">Copy Alt Text</button>
+            <a class="btn btn-outline" href="${escapeHtml(p.captionFile)}" target="_blank">Open .md</a>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function findPost(id) { return posts.find(p => p.id === id); }
+  function copyPostField(id, field) {
+    const p = findPost(id);
+    if (!p) return;
+    if (field === "ig") copyText(p.igCaption, "IG / FB Caption");
+    if (field === "wa") copyText(p.waCaption, "WhatsApp Status Caption");
+    if (field === "alt") copyText(p.altText, "Instagram Alt Text");
+  }
+  function sendPostWA(id) {
+    const p = findPost(id);
+    if (p) sendToWhatsApp(p);
+  }
+
+  function renderAll() {
+    renderKPIs();
+    renderFilters();
+    renderCards();
+  }
+
+  document.getElementById("searchInput").addEventListener("input", e => {
+    searchQuery = e.target.value;
+    renderCards();
+  });
+
+  // Init
+  document.getElementById("founderPhone").value = localStorage.getItem(STORAGE_PHONE_KEY) || "";
+  renderAll();
+</script>
+</body>
+</html>
