@@ -436,6 +436,105 @@
     padding-top: 4px;
   }
 
+  /* View Switcher Tabs */
+  .view-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .view-tab {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .view-tab:hover { border-color: var(--navy); }
+  .view-tab.active {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+    box-shadow: 0 6px 16px rgba(13,43,107,0.22);
+  }
+  .hidden { display: none !important; }
+
+  /* 30-Day Calendar Table */
+  .cal-wrap {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  .cal-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 920px;
+    font-size: 13px;
+  }
+  .cal-table th {
+    background: var(--navy);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cal-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .cal-table tr:hover td { background: #F8FAFC; }
+  .pillar-chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pillar-Trust { background: #DBEAFE; color: #1E40AF; }
+  .pillar-Offer { background: #FFEDD5; color: #9A3412; }
+  .pillar-Festival { background: #FEF08A; color: #854D0E; }
+  .pillar-Value { background: #DCFCE7; color: #166534; }
+  .pillar-Community { background: #F3E8FF; color: #6B21A8; }
+  .pillar-Admissions { background: #E0F2FE; color: #075985; }
+  .reel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 18px;
+  }
+  .reel-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .script-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #0F172A;
+  }
+  .script-box.gu { background: #FFF7ED; border-color: #FED7AA; }
+
   /* Empty state */
   .empty {
     text-align: center;
@@ -541,15 +640,38 @@
     </div>
   </section>
 
-  <section class="kpi-grid" id="kpiGrid"></section>
-
-  <section class="toolbar">
-    <input type="text" class="search-input" id="searchInput" placeholder="Search title, caption, keywords, hashtags...">
-    <div class="pills" id="categoryPills"></div>
-    <div class="pills" id="statusPills"></div>
+  <section class="view-tabs">
+    <button class="view-tab active" id="vtab-library" onclick="switchView('library')">📚 Post Library (12)</button>
+    <button class="view-tab" id="vtab-calendar" onclick="switchView('calendar')">📅 30-Day Calendar (20)</button>
+    <button class="view-tab" id="vtab-reels" onclick="switchView('reels')">🎬 Weekly Reels Scripts (4)</button>
+    <a class="view-tab" href="30_DAY_FOUNDER_PLAYBOOK.md" target="_blank" style="text-decoration:none;margin-left:auto;">📖 Open Full Playbook</a>
   </section>
 
-  <section class="cards" id="cardsWrap"></section>
+  <div id="view-library">
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="toolbar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search title, caption, keywords, hashtags...">
+      <div class="pills" id="categoryPills"></div>
+      <div class="pills" id="statusPills"></div>
+    </section>
+
+    <section class="cards" id="cardsWrap"></section>
+  </div>
+
+  <div id="view-calendar" class="hidden">
+    <div style="background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:14px;padding:13px 16px;margin-bottom:14px;font-size:13.5px;color:#0D2B6B;">
+      <strong>30-Day Schedule (30 Dec 2026 – 28 Jan 2027 • 4–5 posts/week):</strong> Queue <strong>IG / FB</strong> posts weekly inside free <strong>Meta Business Suite</strong>. Click <strong>"View Post"</strong> to jump right to the caption &amp; poster! Daily <strong>8:30 AM Email Reminders</strong> fire automatically from your Google Sheet.
+    </div>
+    <div class="cal-wrap" id="calendarWrap"></div>
+  </div>
+
+  <div id="view-reels" class="hidden">
+    <div style="background:#FEFCE8;border:1.5px solid #FDE047;border-radius:14px;padding:13px 16px;margin-bottom:16px;font-size:13.5px;color:#713F12;">
+      <strong>Simple Phone-Shoot Tip:</strong> Film vertical (<strong>9:16</strong>), wipe lens, stand facing a bright window, speak warmly in 1–2 takes (20–30 sec). Pick <strong>English OR ગુજરાતી</strong> — whichever feels most natural to Harsha ma'am!
+    </div>
+    <div class="reel-grid" id="reelsWrap"></div>
+  </div>
 
 </main>
 
@@ -605,11 +727,135 @@
   const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbzoYfJyyhOcMHYL3yq4qsgEaihLdSN0Je4pVz8vKbpvxF9ARM9MFyh1IuzDT1mKCQ/exec";
 
   const posts = window.HG_SOCIAL_POSTS || [];
+  const calendarItems = window.HG_30DAY_CALENDAR || [];
+  const reelScripts = window.HG_REELS_SCRIPTS || [];
+  const STORAGE_CAL_STATUS_KEY = "hg_sm_cal_statuses_v1";
   let activeCategory = "All";
   let activeStatus = "All";
   let searchQuery = "";
   const activeTabByPost = {};
   const activeImgByPost = {};
+
+  function switchView(name) {
+    ["library", "calendar", "reels"].forEach(v => {
+      document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+      document.getElementById("vtab-" + v).classList.toggle("active", v === name);
+    });
+    if (name === "calendar") renderCalendar();
+    if (name === "reels") renderReels();
+  }
+
+  function getSavedCalStatuses() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_CAL_STATUS_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function getCalStatus(c) {
+    const saved = getSavedCalStatuses();
+    return saved[c.dateIso + "|" + c.postId] || c.status || "Ready to Post";
+  }
+  function setCalStatus(key, val) {
+    const saved = getSavedCalStatuses();
+    saved[key] = val;
+    localStorage.setItem(STORAGE_CAL_STATUS_KEY, JSON.stringify(saved));
+    renderCalendar();
+    showToast(`Calendar status → ${val}`);
+  }
+  function jumpToPost(postId) {
+    activeCategory = "All";
+    activeStatus = "All";
+    searchQuery = postId;
+    document.getElementById("searchInput").value = postId;
+    switchView("library");
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function calStatusClass(s) {
+    if (s === "Posted") return "posted";
+    if (s === "Scheduled in Meta" || s === "Sent to Founder") return "sent";
+    return "ready";
+  }
+  function renderCalendar() {
+    const rows = calendarItems.map(c => {
+      const st = getCalStatus(c);
+      const key = c.dateIso + "|" + c.postId;
+      const isReel = String(c.postId).startsWith("HG-RL-");
+      const jumpBtn = isReel
+        ? `<button class="btn btn-soft" style="padding:6px 10px;font-size:11.5px;" onclick="switchView('reels')">Script →</button>`
+        : `<button class="btn btn-outline" style="padding:6px 10px;font-size:11.5px;" onclick="jumpToPost('${c.postId}')">Post →</button>`;
+      return `<tr>
+        <td style="white-space:nowrap;font-weight:800;color:#0D2B6B;">${escapeHtml(c.displayDate)}</td>
+        <td style="color:#475569;font-weight:600;">${escapeHtml(c.day)}</td>
+        <td style="white-space:nowrap;color:#475569;">${escapeHtml(c.time)}</td>
+        <td><span class="pillar-chip pillar-${escapeHtml(c.pillar)}">${escapeHtml(c.pillar)}</span></td>
+        <td style="font-weight:700;white-space:nowrap;">${escapeHtml(c.format)}</td>
+        <td><strong>${escapeHtml(c.topic)}</strong><div style="font-size:11.5px;color:#64748B;margin-top:2px;">${escapeHtml(c.notes)}</div></td>
+        <td style="white-space:nowrap;font-size:12px;font-weight:700;color:#0D2B6B;">${escapeHtml(c.channels)}</td>
+        <td>
+          <select class="status-select ${calStatusClass(st)}" style="font-size:11.5px;padding:5px 8px;" onchange="setCalStatus('${key}', this.value)">
+            ${["Ready to Post","Need Shoot","Quick Photo","Scheduled in Meta","Posted"].map(o => `<option value="${o}" ${st===o?'selected':''}>${o}</option>`).join("")}
+          </select>
+        </td>
+        <td>${jumpBtn}</td>
+      </tr>`;
+    }).join("");
+    document.getElementById("calendarWrap").innerHTML = `
+      <table class="cal-table">
+        <thead>
+          <tr><th>Date</th><th>Day</th><th>Time</th><th>Pillar</th><th>Format</th><th>Topic &amp; Tip</th><th>Channels</th><th>Status</th><th>Open</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+  function renderReels() {
+    document.getElementById("reelsWrap").innerHTML = reelScripts.map(r => `
+      <div class="reel-card">
+        <div>
+          <div class="post-meta">
+            <span class="id-tag">${escapeHtml(r.id)}</span>
+            <span class="cat-tag">${escapeHtml(r.week)}</span>
+          </div>
+          <h2 style="font-size:18px;font-weight:900;color:#0D2B6B;margin-top:4px;">${escapeHtml(r.title)}</h2>
+          <div style="font-size:12.5px;color:#475569;margin-top:4px;"><strong>On-Screen Hook:</strong> ${escapeHtml(r.hookText)}</div>
+          <div style="font-size:12.5px;color:#475569;margin-top:2px;"><strong>Shots:</strong> ${escapeHtml(r.shotList)}</div>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:#0D2B6B;margin-bottom:4px;text-transform:uppercase;">English Script (20–30 sec)</div>
+          <div class="script-box">${escapeHtml(r.scriptEn)}</div>
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:#9A3412;margin-bottom:4px;text-transform:uppercase;">ગુજરાતી Script (20–30 sec)</div>
+          <div class="script-box gu">${escapeHtml(r.scriptGu)}</div>
+        </div>
+        <div style="font-size:12.5px;background:#F0FDF4;border:1px solid #86EFAC;border-radius:8px;padding:8px 11px;color:#166534;"><strong>CTA:</strong> ${escapeHtml(r.cta)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+          <button class="btn btn-orange" onclick="copyReel('${r.id}','en')">Copy EN Script</button>
+          <button class="btn btn-soft" onclick="copyReel('${r.id}','gu')">Copy ગુજરાતી Script</button>
+          <button class="btn btn-outline" onclick="copyReel('${r.id}','cta')">Copy CTA</button>
+        </div>
+      </div>`).join("");
+  }
+  function copyReel(id, lang) {
+    const r = reelScripts.find(x => x.id === id);
+    if (!r) return;
+    if (lang === "en") copyText(r.scriptEn, "English Reel Script");
+    if (lang === "gu") copyText(r.scriptGu, "Gujarati Reel Script");
+    if (lang === "cta") copyText(r.cta, "Reel CTA");
+  }
+  function buildCalendarForSheet() {
+    return calendarItems.map(c => ({
+      Date_ISO: c.dateIso,
+      Display_Date: c.displayDate,
+      Day: c.day,
+      Post_Time: c.time,
+      Pillar: c.pillar,
+      Post_ID: c.postId,
+      Format: c.format,
+      Topic: c.topic,
+      Channels: c.channels,
+      Status: getCalStatus(c),
+      Notes: c.notes
+    }));
+  }
 
   function getSavedStatuses() {
     try { return JSON.parse(localStorage.getItem(STORAGE_STATUS_KEY) || "{}"); }
@@ -751,7 +997,7 @@
     out.style.color = "#0D2B6B";
     out.textContent = "Syncing all " + posts.length + " posts to Google Sheet...";
     try {
-      const payload = { action: "sync_all", posts: buildRowsForSheet() };
+      const payload = { action: "sync_all", posts: buildRowsForSheet(), calendar: buildCalendarForSheet() };
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -936,6 +1182,9 @@
 
   // Init
   document.getElementById("founderPhone").value = localStorage.getItem(STORAGE_PHONE_KEY) || "";
+  document.getElementById("vtab-library").textContent = `📚 Post Library (${posts.length})`;
+  document.getElementById("vtab-calendar").textContent = `📅 30-Day Calendar (${calendarItems.length})`;
+  document.getElementById("vtab-reels").textContent = `🎬 Weekly Reels Scripts (${reelScripts.length})`;
   renderAll();
 </script>
 </body>
