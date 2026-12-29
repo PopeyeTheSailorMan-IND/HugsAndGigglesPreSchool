@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hugs and Giggles | Pre-Primary School & Day Care in Kasindra, Ahmedabad</title>
+  <meta name="description" content="Hugs and Giggles Pre-Primary School & Day Care Facility in Kasindra, Ahmedabad (Opp. Kasindra Gate, Parthvi Prime). Admissions Open 2027–28 for Playgroup, Nursery, Junior KG, Senior KG & Day Care. Play • Learn • Explore • Grow." />
+  <meta name="theme-color" content="#0D2B6B" />
+  <link rel="icon" type="image/png" href="website_assets/favicon.png" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hugs and Giggles | Pre-Primary School & Day Care — Kasindra" />
+  <meta property="og:description" content="Admissions Open 2027–28 • Playgroup, Nursery, Jr. KG, Sr. KG & Day Care (8:30 AM – 6:30 PM). Free Admission Kit + Early-Bird ₹2,000 OFF till 28 Feb 2027!" />
+  <meta property="og:image" content="website_assets/uniform_showcase.webp" />
+
+  <!-- Official Inter Font (Mandatory Brand Standard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0D2B6B;
+      --navy-deep: #081C47;
+      --orange: #F97316;
+      --orange-dark: #EA580C;
+      --yellow: #FACC15;
+      --yellow-soft: #FEF9C3;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --sky: #0EA5E9;
+      --sky-soft: #E0F2FE;
+      --cream: #FEFCE8;
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 6px 20px rgba(13, 43, 107, 0.06);
+      --shadow-md: 0 16px 42px rgba(13, 43, 107, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg); }
+    body { overflow-x: hidden; line-height: 1.55; -webkit-font-smoothing: antialiased; padding-bottom: 72px; }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Announcement Ribbon */
+    .top-ribbon {
+      background: linear-gradient(90deg, var(--navy-deep), var(--navy), #153E90);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-ribbon strong { color: var(--yellow); }
+    .top-ribbon a {
+      background: var(--orange);
+      color: #fff;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(13, 43, 107, 0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-stack { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+    .brand-stack img.logo-main { height: 38px; width: auto; }
+    .brand-stack img.logo-sub { height: 11px; width: auto; margin-top: 2px; }
+    .nav-links { display: none; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--navy); }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 10px 24px rgba(249, 115, 22, 0.3); }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .btn-whatsapp { background: var(--green); color: #fff; box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28); }
+    .btn-whatsapp:hover { background: #15803D; transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-deep); transform: translateY(-1px); }
+    .btn-outline { background: #fff; color: var(--navy); border: 2px solid rgba(13, 43, 107, 0.18); }
+    .btn-outline:hover { border-color: var(--navy); background: var(--sky-soft); }
+    .btn-sm { padding: 9px 16px; font-size: 13.5px; }
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .mobile-menu {
+      display: none;
+      padding: 12px 20px 18px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .mobile-menu.open { display: flex; }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .menu-toggle { display: none; }
+      .mobile-menu { display: none !important; }
+      .brand-stack img.logo-main { height: 42px; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(250, 204, 21, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.26) 0%, transparent 45%),
+        linear-gradient(180deg, #E0F2FE 0%, #FEFCE8 62%, #FFFDF7 100%);
+      padding: 40px 0 36px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (min-width: 920px) {
+      .hero { padding: 58px 0 54px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 40px; }
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .pill-orange { background: var(--orange); color: #fff; box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25); }
+    .pill-yellow { background: var(--yellow); color: var(--navy); }
+    .pill-navy { background: var(--navy); color: #fff; }
+    .pill-green { background: var(--green-soft); color: #166534; }
+    .hero h1 {
+      font-size: clamp(32px, 5.2vw, 56px);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .hero h1 span.accent { color: var(--orange); }
+    .hero-motto {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      background: rgba(250, 204, 21, 0.38);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero p.lead {
+      font-size: clamp(15.5px, 2vw, 18px);
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Hero Visual Stage */
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(155deg, #0D2B6B 0%, #17439C 62%, #0EA5E9 100%);
+      border-radius: 32px;
+      padding: 26px 20px 0;
+      box-shadow: 0 24px 60px rgba(13, 43, 107, 0.22);
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.2);
+      top: -60px;
+      right: -60px;
+    }
+    .hero-offer-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(8, 28, 71, 0.18);
+    }
+    .hero-offer-card .big { font-size: 20px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+    .hero-offer-card .big span { color: var(--orange); }
+    .hero-offer-card .small { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .offer-tag {
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      text-align: center;
+      white-space: nowrap;
+      transform: rotate(3deg);
+    }
+    .mascots-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 12px;
+      padding-top: 6px;
+    }
+    .mascots-stage img {
+      width: 48%;
+      max-width: 215px;
+      height: auto;
+      filter: drop-shadow(0 12px 18px rgba(8, 28, 71, 0.35));
+      transform-origin: bottom center;
+    }
+    .hero-ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: var(--green);
+      z-index: 1;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--surface);
+      border-top: 1px solid rgba(13, 43, 107, 0.06);
+      border-bottom: 1px solid rgba(13, 43, 107, 0.06);
+      padding: 18px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 680px) { .trust-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .trust-grid { grid-template-columns: repeat(6, 1fr); } }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid #EEF2F7;
+    }
+    .trust-icon { font-size: 18px; flex-shrink: 0; }
+
+    /* Sections */
+    section { padding: 62px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      background: #FFF7ED;
+      border: 1px solid #FFEDD5;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.8vw, 40px);
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    .section-head p { font-size: 15.5px; color: var(--muted); }
+
+    /* Age Checker Card */
+    .checker-wrap {
+      background: linear-gradient(135deg, #0D2B6B 0%, #143C8F 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 32px 22px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .checker-wrap { grid-template-columns: 1fr 1fr; padding: 42px 44px; }
+    }
+    .checker-wrap h2 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
+    .checker-wrap h2 span { color: var(--yellow); }
+    .checker-wrap p { color: #DBEAFE; font-size: 15px; margin-bottom: 16px; }
+    .checker-note { font-size: 12.5px; color: #BFDBFE; display: flex; gap: 8px; align-items: flex-start; }
+    .checker-panel {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .checker-panel label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .checker-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .checker-input-row input[type="date"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      outline: none;
+    }
+    .checker-input-row input[type="date"]:focus { border-color: var(--orange); }
+    .checker-result {
+      margin-top: 16px;
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--cream);
+      border: 2px solid #FDE047;
+      display: none;
+    }
+    .checker-result.show { display: block; animation: fadeIn 0.25s ease; }
+    .checker-result .res-class { font-size: 22px; font-weight: 900; color: var(--navy); }
+    .checker-result .res-sub { font-size: 13.5px; color: var(--muted); margin: 4px 0 12px; font-weight: 500; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Programs Grid */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 640px) { .programs-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .programs-grid { grid-template-columns: repeat(5, 1fr); } }
+    .prog-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .prog-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .prog-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--accent-bar, var(--navy)); }
+    .prog-age {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--navy);
+    }
+    .prog-card h3 { font-size: 19px; font-weight: 900; color: var(--navy); }
+    .prog-time { font-size: 12.5px; font-weight: 700; color: var(--orange); }
+    .prog-card p { font-size: 13.5px; color: var(--muted); flex: 1; }
+    .prog-dob { font-size: 11.5px; font-weight: 600; color: #64748B; background: #F8FAFC; padding: 6px 9px; border-radius: 8px; }
+
+    /* Safety & Day Care */
+    .safety-section { background: linear-gradient(180deg, #F0F9FF 0%, #FFFDF7 100%); }
+    .safety-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 900px) { .safety-grid { grid-template-columns: 1fr 1.1fr; gap: 44px; } }
+    .safety-art {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      background: #fff;
+      border: 4px solid #fff;
+    }
+    .safety-art img { width: 100%; height: auto; object-fit: cover; }
+    .safety-art-caption {
+      padding: 16px 20px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .safety-art-caption span.time { color: var(--yellow); }
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    @media (min-width: 560px) { .feature-list { grid-template-columns: 1fr 1fr; } }
+    .feat-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid #E0F2FE;
+      box-shadow: var(--shadow-sm);
+    }
+    .feat-card h4 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .feat-card p { font-size: 13px; color: var(--muted); }
+
+    /* Fees & Free Kit & Uniform/Bag */
+    .fees-banner {
+      background: linear-gradient(120deg, #F97316, #FB923C);
+      color: #fff;
+      border-radius: 22px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 30px rgba(249, 115, 22, 0.25);
+    }
+    .fees-banner h3 { font-size: clamp(19px, 2.8vw, 25px); font-weight: 900; line-height: 1.2; }
+    .fees-banner p { font-size: 14px; opacity: 0.95; margin-top: 4px; }
+    .fees-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    @media (min-width: 600px) { .fees-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .fees-grid { grid-template-columns: repeat(4, 1fr); } }
+    .fee-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px 18px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fee-card.popular { border-color: var(--orange); background: #FFFBF5; }
+    .fee-card h3 { font-size: 19px; font-weight: 900; color: var(--navy); }
+    .fee-price { font-size: 32px; font-weight: 900; color: var(--navy); line-height: 1; margin: 4px 0; }
+    .fee-price small { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .fee-early {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #166534;
+      background: var(--green-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      align-self: center;
+    }
+    .fee-inst { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .kit-inclusions {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 34px;
+    }
+    .kit-inclusions span { display: inline-flex; align-items: center; gap: 6px; }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 780px) { .showcase-grid { grid-template-columns: repeat(3, 1fr); } }
+    .showcase-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .showcase-img {
+      aspect-ratio: 4 / 5;
+      background: #F1F5F9;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .showcase-img img { width: 100%; height: 100%; object-fit: contain; background: #FAFBFD; }
+    .showcase-body { padding: 16px 18px; }
+    .showcase-body h4 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .showcase-body p { font-size: 13px; color: var(--muted); }
+
+    /* Founder */
+    .founder-section { background: var(--cream); }
+    .founder-card {
+      background: #fff;
+      border-radius: 30px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #FEF08A;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 860px) { .founder-card { grid-template-columns: 360px 1fr; padding: 40px 44px; gap: 44px; } }
+    .founder-photo-wrap {
+      background: linear-gradient(160deg, #E0F2FE 0%, #FEF9C3 100%);
+      border-radius: 24px;
+      padding: 18px 18px 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+      height: 400px;
+    }
+    .founder-photo-wrap img { width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: top center; filter: drop-shadow(0 12px 24px rgba(13, 43, 107, 0.16)); }
+    .founder-creds { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .cred-chip {
+      background: #EFF6FF;
+      color: var(--navy);
+      border: 1px solid #BFDBFE;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .founder-quote {
+      border-left: 4px solid var(--orange);
+      padding-left: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 16px 0 22px;
+      font-style: italic;
+    }
+
+    /* Visit / Map / Quick Form */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 900px) { .visit-grid { grid-template-columns: 1.05fr 0.95fr; gap: 30px; } }
+    .map-card, .form-card {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .map-frame { width: 100%; height: 300px; border: 0; display: block; }
+    .contact-details { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .contact-row { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--ink); }
+    .contact-row strong { color: var(--navy); display: block; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .form-card { padding: 26px 22px; }
+    .form-card h3 { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+    .form-card p.sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--orange); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 520px) { .form-row-2 { grid-template-columns: 1fr 1fr; } }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details.faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    details.faq-item summary {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::after { content: '+'; font-size: 22px; color: var(--orange); font-weight: 800; line-height: 1; }
+    details.faq-item[open] summary::after { content: '−'; }
+    details.faq-item p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: #CBD5E1;
+      padding: 46px 0 28px;
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1.2fr; } }
+    .footer-logo-card {
+      background: #fff;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+    .footer-logo-card img.logo-main { height: 40px; width: auto; }
+    .footer-logo-card img.logo-sub { height: 11px; width: auto; margin-top: 2px; }
+    footer h4 { color: #fff; font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    footer a:hover { color: var(--yellow); }
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #94A3B8;
+    }
+
+    /* Floating WhatsApp (Desktop) */
+    .wa-float {
+      display: none;
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 95;
+      background: var(--green);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14.5px;
+      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.42);
+      align-items: center;
+      gap: 8px;
+    }
+    .wa-float:hover { transform: translateY(-2px); background: #15803D; }
+    @media (min-width: 768px) { .wa-float { display: inline-flex; } }
+
+    /* Sticky Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 96;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      box-shadow: 0 -8px 24px rgba(13, 43, 107, 0.1);
+    }
+    .mobile-bar a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .mobile-bar a.mid { background: var(--green); color: #fff; }
+    .mobile-bar span.ico { font-size: 17px; line-height: 1; }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Ribbon -->
+  <div class="top-ribbon">
+    <span><strong>ADMISSION OPEN 2027–28</strong> • Early-Bird <strong>Flat ₹2,000 OFF</strong> till 28 Feb 2027 + <strong>FREE Admission Kit</strong>!</span>
+    <a href="#visit">Book Campus Visit →</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand-lockup" aria-label="Hugs and Giggles Home">
+        <div class="brand-stack">
+          <img class="logo-main" src="website_assets/logo_top_noR.png" alt="Hugs and Giggles" />
+          <img class="logo-sub" src="website_assets/logo_sub1.png" alt="Pre-Primary School" />
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#programs">Programs</a>
+        <a href="#age-checker">Age Checker</a>
+        <a href="#safety">Safety &amp; Day Care</a>
+        <a href="#fees">Fees &amp; Kit</a>
+        <a href="#founder">Founder</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-whatsapp btn-sm" href="https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions." target="_blank" rel="noopener">WhatsApp</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#programs">Programs (Playgroup to Day Care)</a>
+      <a href="#age-checker">NEP 2020 Age Checker</a>
+      <a href="#safety">2nd-Floor Safety &amp; Day Care</a>
+      <a href="#fees">Fees, Free Kit &amp; Uniform</a>
+      <a href="#founder">Meet Founder Harsha Lakhani</a>
+      <a href="#visit">Location, Map &amp; Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badges">
+          <span class="pill-badge pill-orange">Admission Open • 2027–28</span>
+          <span class="pill-badge pill-yellow">Kasindra, Ahmedabad</span>
+        </div>
+        <h1>Where Little Minds <span class="accent">Play, Learn</span> &amp; Thrive!</h1>
+        <div class="hero-motto">Play • Learn • Explore • Grow</div>
+        <p class="lead">A warm, AC &amp; CCTV-monitored Pre-Primary School &amp; Day Care Facility right opposite Kasindra Gate. NEP 2020 aligned foundational learning for ages 2 to 6 years — starting March 2027.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-whatsapp" href="https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="btn btn-navy" href="#age-checker">Check Child's Class</a>
+          <a class="btn btn-outline" href="tel:+918511741151">Call +91 85117 41151</a>
+        </div>
+        <div class="hero-meta">
+          <span>🏫 School: 8:30 AM – 12:30 PM</span>
+          <span>🏡 Day Care: 8:30 AM – 6:30 PM</span>
+          <span>📍 Parthvi Prime, Opp. Kasindra Gate</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-offer-card">
+          <div>
+            <div class="big"><span>FREE</span> Admission Kit!</div>
+            <div class="small">First Year Special + Early-Bird ₹2,000 OFF <span style="white-space:nowrap;">till 28 Feb '27</span></div>
+          </div>
+          <div class="offer-tag">AY<br />2027–28</div>
+        </div>
+        <div class="mascots-stage">
+          <img src="website_assets/boy_mascot.webp" alt="Hugs and Giggles boy mascot" />
+          <img src="website_assets/girl_mascot.webp" alt="Hugs and Giggles girl mascot" />
+        </div>
+        <div class="hero-ground"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Trust Strip -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item"><span class="trust-icon">❄️</span><span>AC Classrooms</span></div>
+      <div class="trust-item"><span class="trust-icon">📹</span><span>24×7 CCTV Campus</span></div>
+      <div class="trust-item"><span class="trust-icon">🛝</span><span>Indoor Play Area</span></div>
+      <div class="trust-item"><span class="trust-icon">👩‍🏫</span><span>Small Batch Sizes</span></div>
+      <div class="trust-item"><span class="trust-icon">🏡</span><span>Day Care till 6:30 PM</span></div>
+      <div class="trust-item"><span class="trust-icon">📘</span><span>NEP 2020 Ready</span></div>
+    </div>
+  </div>
+
+  <!-- Interactive NEP 2020 Age Checker -->
+  <section id="age-checker">
+    <div class="container">
+      <div class="checker-wrap">
+        <div>
+          <span class="pill-badge pill-yellow" style="margin-bottom:12px;">NEP 2020 / Gujarat Rules</span>
+          <h2>Confused Which Class Fits? <span>Check in 5 Seconds!</span></h2>
+          <p>Enter your child's Date of Birth to instantly see their eligible class for Academic Year 2027–28 (official cut-off date: <strong>1st June, 2027</strong>), annual fee, and Early-Bird savings.</p>
+          <div class="checker-note">
+            <span>📌</span>
+            <span>Pre-Primary programs are for ages 2–6 years. Our full-day <strong>Day Care Facility</strong> welcomes children aged <strong>2+ years</strong> (not below 2 years).</span>
+          </div>
+        </div>
+
+        <div class="checker-panel">
+          <label for="dobInput">Select Child's Date of Birth</label>
+          <div class="checker-input-row">
+            <input type="date" id="dobInput" min="2019-01-01" max="2026-12-31" />
+            <button class="btn btn-primary" type="button" onclick="checkAge()">Check Class</button>
+          </div>
+          <div class="checker-result" id="ageResult">
+            <div class="res-class" id="resClass"></div>
+            <div class="res-sub" id="resSub"></div>
+            <a class="btn btn-whatsapp btn-sm" id="resWaBtn" href="#" target="_blank" rel="noopener">Send Enquiry on WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section id="programs" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Our Programs</span>
+        <h2>Joyful Early Learning for Every Stage</h2>
+        <p>Age-appropriate play-way, phonics, storytelling, art &amp; life-skills learning — designed with zero stress on parents.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="prog-card" style="--accent-bar: #0EA5E9;">
+          <span class="prog-age">2 – 3 Years</span>
+          <h3>Playgroup</h3>
+          <div class="prog-time">8:30 AM – 12:30 PM</div>
+          <p>Gentle first steps into school through sensory play, rhymes, social bonding, pre-writing lines, shapes, fruits &amp; colours.</p>
+          <div class="prog-dob">DOB: 02 Jun 2024 – 01 Jun 2025</div>
+        </div>
+        <div class="prog-card" style="--accent-bar: #16A34A;">
+          <span class="prog-age">3 – 4 Years</span>
+          <h3>Nursery</h3>
+          <div class="prog-time">8:30 AM – 12:30 PM</div>
+          <p>Strong foundation in A–Z sounds, numbers 1–50, patterns, speaking confidence, art &amp; fun discovery activities.</p>
+          <div class="prog-dob">DOB: 02 Jun 2023 – 01 Jun 2024</div>
+        </div>
+        <div class="prog-card" style="--accent-bar: #F97316;">
+          <span class="prog-age">4 – 5 Years</span>
+          <h3>Junior KG</h3>
+          <div class="prog-time">8:30 AM – 12:30 PM</div>
+          <p>Phonics blending, Hindi Swar, nature &amp; animal world, early math concepts, teamwork &amp; independent habits.</p>
+          <div class="prog-dob">DOB: 02 Jun 2022 – 01 Jun 2023</div>
+        </div>
+        <div class="prog-card" style="--accent-bar: #0D2B6B;">
+          <span class="prog-age">5 – 6 Years</span>
+          <h3>Senior KG</h3>
+          <div class="prog-time">8:30 AM – 12:30 PM</div>
+          <p>Primary-school readiness with sight words, tables 2–5, Hindi Varnmala, body &amp; solar system concepts, and confidence building.</p>
+          <div class="prog-dob">DOB: 02 Jun 2021 – 01 Jun 2022</div>
+        </div>
+        <div class="prog-card" style="--accent-bar: #FACC15;">
+          <span class="prog-age">2+ Years</span>
+          <h3>Day Care</h3>
+          <div class="prog-time">8:30 AM – 6:30 PM</div>
+          <p>Safe, loving, screen-free full-day care for working parents — structured play, nap/rest care, meal support &amp; CCTV security.</p>
+          <div class="prog-dob">Separate Day Care Plan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2nd-Floor Safety & Day Care -->
+  <section id="safety" class="safety-section">
+    <div class="container safety-grid">
+      <div class="safety-art">
+        <img src="website_assets/learning_journey.webp" alt="Warm joyful early learning journey at Hugs and Giggles" loading="lazy" />
+        <div class="safety-art-caption">
+          <span>🛡️ Safe, Hygienic &amp; Screen-Free Campus</span>
+          <span class="time">Day Care: 8:30 AM – 6:30 PM</span>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Safety &amp; Working-Parents Day Care</span>
+        <h2 style="font-size: clamp(26px, 3.6vw, 38px); font-weight: 900; color: var(--navy); letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 12px;">Complete Peace of Mind on Our 2nd-Floor Campus</h2>
+        <p style="color: var(--muted); font-size: 15.5px;">Located away from dusty ground-floor road noise at <strong>Hall 2, 2nd Floor, Parthvi Prime</strong>, our campus is purpose-built for toddler safety, hygiene, and calm joyful learning.</p>
+        <div class="feature-list">
+          <div class="feat-card">
+            <h4>📹 24×7 CCTV Monitoring</h4>
+            <p>Full camera coverage across classrooms, play zone &amp; supervised entry/exit.</p>
+          </div>
+          <div class="feat-card">
+            <h4>❄️ AC &amp; Bigger Play Area</h4>
+            <p>Bright air-conditioned classrooms with spacious, child-safe indoor play.</p>
+          </div>
+          <div class="feat-card">
+            <h4>💛 Trained Female Staff</h4>
+            <p>Warm, attentive caregivers &amp; teachers with small batch ratios for personal care.</p>
+          </div>
+          <div class="feat-card">
+            <h4>🌿 Calm &amp; Screen-Free</h4>
+            <p>Clean child-friendly hygiene, rest/nap routine &amp; zero mobile/TV dependency.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fees, Free Kit & Uniform/Bag Showcase -->
+  <section id="fees">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Transparent Fees &amp; First Year Special</span>
+        <h2>All-Inclusive Annual Fee Structure</h2>
+        <p>Academic Year 2027–28 • Easy 3-instalment payment plan with zero hidden charges.</p>
+      </div>
+
+      <div class="fees-banner">
+        <div>
+          <h3>🎁 This year, the Admission Kit is FREE from us!</h3>
+          <p>Plus get <strong>FLAT ₹2,000/- Early-Bird OFF</strong> per admission on Pre-Primary classes — valid till <strong>28th Feb 2027</strong>.</p>
+        </div>
+        <a class="btn btn-navy" href="https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20please%20share%20Early-Bird%20Offer%20and%20Admission%20details." target="_blank" rel="noopener">Claim Early-Bird Offer</a>
+      </div>
+
+      <div class="fees-grid">
+        <div class="fee-card">
+          <h3>Playgroup</h3>
+          <div class="fee-price">₹25,000 <small>/ year</small></div>
+          <span class="fee-early">₹23,000 with Early-Bird</span>
+          <div class="fee-inst">3 Instalments: ₹10k / ₹8k / ₹7k</div>
+        </div>
+        <div class="fee-card popular">
+          <h3>Nursery</h3>
+          <div class="fee-price">₹27,000 <small>/ year</small></div>
+          <span class="fee-early">₹25,000 with Early-Bird</span>
+          <div class="fee-inst">3 Instalments: ₹10k / ₹8k / ₹9k</div>
+        </div>
+        <div class="fee-card">
+          <h3>Junior KG</h3>
+          <div class="fee-price">₹28,000 <small>/ year</small></div>
+          <span class="fee-early">₹26,000 with Early-Bird</span>
+          <div class="fee-inst">3 Instalments: ₹10k / ₹8k / ₹10k</div>
+        </div>
+        <div class="fee-card">
+          <h3>Senior KG</h3>
+          <div class="fee-price">₹30,000 <small>/ year</small></div>
+          <span class="fee-early">₹28,000 with Early-Bird</span>
+          <div class="fee-inst">3 Instalments: ₹10k / ₹8k / ₹12k</div>
+        </div>
+      </div>
+
+      <div class="kit-inclusions">
+        <span>✅ Admission Fee</span>
+        <span>🎁 Learning Kit (FREE!)</span>
+        <span>👕 Official School Uniform</span>
+        <span>🎒 School Bag</span>
+        <span>✏️ Stationery</span>
+        <span>🚌 Field Trips</span>
+        <span style="color: var(--yellow);">• Day Care charges applicable separately</span>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="showcase-card">
+          <div class="showcase-img"><img src="website_assets/free_kit_3d.webp" alt="Free Admission Kit at Hugs and Giggles" loading="lazy" /></div>
+          <div class="showcase-body">
+            <h4>Free Admission Kit</h4>
+            <p>First-year special gift included with every new 2027–28 Pre-Primary admission.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-img"><img src="website_assets/uniform_showcase.webp" alt="Hugs and Giggles Official School Uniform" loading="lazy" /></div>
+          <div class="showcase-body">
+            <h4>Official School Uniform</h4>
+            <p>Breathable Bright Orange cotton polo with Royal Navy white-tipped trim &amp; comfy ribbed jogger.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <div class="showcase-img"><img src="website_assets/school_bag.webp" alt="Hugs and Giggles Sky Blue School Bag" loading="lazy" /></div>
+          <div class="showcase-body">
+            <h4>Official School Bag</h4>
+            <p>Cheerful Sky Blue, Sunny Yellow &amp; Grey toddler-friendly backpack included in annual fee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet Our Founder -->
+  <section id="founder" class="founder-section">
+    <div class="container">
+      <div class="founder-card">
+        <div class="founder-photo-wrap">
+          <img src="website_assets/founder_harsha.webp" alt="Harsha Lakhani, Founder of Hugs and Giggles" loading="lazy" />
+        </div>
+        <div>
+          <span class="eyebrow">Meet Our Founder</span>
+          <h2 style="font-size: clamp(26px, 3.6vw, 38px); font-weight: 900; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 4px;">Harsha Lakhani</h2>
+          <p style="font-size: 15px; font-weight: 700; color: var(--orange);">Founder &amp; Dedicated Early-Childhood Educator</p>
+          <div class="founder-creds">
+            <span class="cred-chip">🎓 M.Com., B.Ed. (Child Psychology)</span>
+            <span class="cred-chip">🏫 Led Podar Jumbo Kids, Gota</span>
+            <span class="cred-chip">⭐ Educator Since 2014</span>
+          </div>
+          <p style="color: var(--muted); font-size: 15px;">With over a decade of hands-on preschool leadership and child psychology training, Harsha Lakhani personally oversees curriculum quality, teacher warmth, and every child's day-to-day comfort.</p>
+          <blockquote class="founder-quote">
+            “Strong foundations aren't built with pressure — they're built when a child feels safe, loved, curious, and proud to come to school every morning.”
+          </blockquote>
+          <a class="btn btn-primary" href="#visit">Meet Us at Parthvi Prime →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Us, Google Map & Quick WhatsApp Inquiry Form -->
+  <section id="visit">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Visit Our Campus</span>
+        <h2>Book a Quick 10-Minute Campus Tour</h2>
+        <p>Come see our classrooms, play area, and safety setup personally — right opposite Kasindra Gate!</p>
+      </div>
+
+      <div class="visit-grid">
+        <div class="map-card">
+          <iframe
+            class="map-frame"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Hugs and Giggles Location Map — Parthvi Prime, Kasindra"
+            src="https://www.google.com/maps?q=Parthvi%20Prime%2C%20Opp.%20Kasindra%20Gate%2C%20Kasindra%2C%20Ahmedabad%20382210&output=embed">
+          </iframe>
+          <div class="contact-details">
+            <div class="contact-row">
+              <span>📍</span>
+              <div><strong>Address</strong>Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210</div>
+            </div>
+            <div class="contact-row">
+              <span>📞</span>
+              <div><strong>Phone / WhatsApp</strong><a href="tel:+918511741151" style="font-weight:700;color:var(--navy);">+91 85117 41151</a></div>
+            </div>
+            <div class="contact-row">
+              <span>🕒</span>
+              <div><strong>Timings</strong>School: 8:30 AM – 12:30 PM &nbsp;|&nbsp; Day Care: 8:30 AM – 6:30 PM</div>
+            </div>
+            <div class="contact-row">
+              <span>✉️</span>
+              <div><strong>Email &amp; Instagram</strong><a href="mailto:hugsandgigglesahmd@gmail.com">hugsandgigglesahmd@gmail.com</a> • <a href="https://instagram.com/hugsandgiggleskasindra" target="_blank" rel="noopener" style="color:var(--orange);font-weight:700;">@hugsandgiggleskasindra</a></div>
+            </div>
+            <a class="btn btn-navy btn-sm" style="align-self:flex-start;margin-top:4px;" href="https://www.google.com/maps/search/?api=1&query=Parthvi+Prime+Opp+Kasindra+Gate+Kasindra+Ahmedabad+382210" target="_blank" rel="noopener">Open in Google Maps →</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Quick Admission Enquiry</h3>
+          <p class="sub">Fill this 15-second form — it opens WhatsApp with your details ready to send to our team!</p>
+          <form id="enquiryForm" onsubmit="sendWhatsAppEnquiry(event)">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="parentName">Parent's Name *</label>
+                <input type="text" id="parentName" required placeholder="e.g., Priya Patel" />
+              </div>
+              <div class="field">
+                <label for="parentPhone">Mobile Number *</label>
+                <input type="tel" id="parentPhone" required placeholder="e.g., 98765 43210" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="childName">Child's Name *</label>
+                <input type="text" id="childName" required placeholder="e.g., Aarav" />
+              </div>
+              <div class="field">
+                <label for="childProgram">Interested Program *</label>
+                <select id="childProgram" required>
+                  <option value="Playgroup (2–3 yrs)">Playgroup (2–3 yrs)</option>
+                  <option value="Nursery (3–4 yrs)">Nursery (3–4 yrs)</option>
+                  <option value="Junior KG (4–5 yrs)">Junior KG (4–5 yrs)</option>
+                  <option value="Senior KG (5–6 yrs)">Senior KG (5–6 yrs)</option>
+                  <option value="Day Care (2+ yrs)">Day Care (2+ yrs)</option>
+                  <option value="Pre-Primary + Day Care">Pre-Primary + Day Care</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="visitNote">Preferred Visit Day / Message (Optional)</label>
+              <textarea id="visitNote" rows="3" placeholder="e.g., Would like to visit this Saturday morning at 10:30 AM."></textarea>
+            </div>
+            <button type="submit" class="btn btn-whatsapp" style="width:100%;">Send Enquiry on WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Parent FAQs</span>
+        <h2>Quick Answers Before You Visit</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>When do classes start for Academic Year 2027–28?</summary>
+          <p>Admissions are open now! The new academic session for 2027–28 starts around <strong>March 2027</strong>. Enroll before <strong>28th Feb 2027</strong> to claim the Early-Bird ₹2,000 OFF discount.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the NEP 2020 age criteria for admission?</summary>
+          <p>As of the official Gujarat cut-off date <strong>1st June, 2027</strong>: Playgroup is 2–3 yrs, Nursery is 3–4 yrs, Junior KG is 4–5 yrs, and Senior KG is 5–6 yrs. Day Care accepts children aged <strong>2+ years</strong> (not below 2 years).</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is included in the annual school fee?</summary>
+          <p>Our Pre-Primary annual fee is all-inclusive: Admission Fee, Learning Kit (FREE this year!), Official School Uniform, School Bag, Stationery, and Field Trips — payable in 3 easy instalments. Day Care charges are separate.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the 2nd-floor campus safe for toddlers?</summary>
+          <p>Yes! Being on the 2nd floor at Parthvi Prime keeps children away from road traffic and dust, while offering full 24×7 CCTV monitoring, supervised entry/exit, AC classrooms, child-safe interiors, and trained caring female staff.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What documents are needed during admission?</summary>
+          <p>Typically: Child's Birth Certificate, 3 passport-size photos of the child, child's &amp; parents' Aadhaar card copies, and basic emergency contact/medical notes. Our office will guide you step by step during your visit.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-card">
+            <img class="logo-main" src="website_assets/logo_top_noR.png" alt="Hugs and Giggles" />
+            <img class="logo-sub" src="website_assets/logo_sub2.png" alt="Pre-Primary School & Day Care Facility" />
+          </div>
+          <p style="font-weight:700;color:var(--yellow);margin-bottom:8px;">Play • Learn • Explore • Grow</p>
+          <p style="max-width:340px;">A joyful Pre-Primary School &amp; Day Care Facility in Kasindra, Ahmedabad focused on strong early foundations and zero stress on parents.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#age-checker">NEP 2020 Age Checker</a></li>
+            <li><a href="#safety">Safety &amp; Day Care</a></li>
+            <li><a href="#fees">Fees &amp; Free Kit</a></li>
+            <li><a href="#founder">Meet Our Founder</a></li>
+            <li><a href="#visit">Book a Campus Visit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact &amp; Location</h4>
+          <ul>
+            <li>📍 Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210</li>
+            <li>📞 <a href="tel:+918511741151">+91 85117 41151</a></li>
+            <li>✉️ <a href="mailto:hugsandgigglesahmd@gmail.com">hugsandgigglesahmd@gmail.com</a></li>
+            <li>📸 <a href="https://instagram.com/hugsandgiggleskasindra" target="_blank" rel="noopener">@hugsandgiggleskasindra</a></li>
+            <li>🕒 School: 8:30 AM – 12:30 PM | Day Care: 8:30 AM – 6:30 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026–27 Hugs and Giggles — Pre-Primary School &amp; Day Care Facility, Kasindra.</span>
+        <span>Admissions Open for AY 2027–28</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Desktop WhatsApp Button -->
+  <a class="wa-float" href="https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions." target="_blank" rel="noopener">
+    <span>💬</span><span>WhatsApp Admissions</span>
+  </a>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <nav class="mobile-bar" aria-label="Quick contact actions">
+    <a href="tel:+918511741151"><span class="ico">📞</span><span>Call Now</span></a>
+    <a class="mid" href="https://wa.me/918511741151?text=Hi%20Hugs%20and%20Giggles%2C%20I%20would%20like%20to%20enquire%20about%20Admissions." target="_blank" rel="noopener"><span class="ico">💬</span><span>WhatsApp</span></a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Parthvi+Prime+Opp+Kasindra+Gate+Kasindra+Ahmedabad+382210" target="_blank" rel="noopener"><span class="ico">📍</span><span>Directions</span></a>
+  </nav>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    // NEP 2020 Age Checker (Cut-off: 1st June, 2027)
+    function checkAge() {
+      const val = document.getElementById('dobInput').value;
+      if (!val) {
+        alert('Please select your child\'s Date of Birth first.');
+        return;
+      }
+      const dob = new Date(val + 'T00:00:00');
+      const d = (s) => new Date(s + 'T00:00:00');
+
+      let cls = '';
+      let sub = '';
+      let waText = '';
+
+      if (dob >= d('2024-06-02') && dob <= d('2025-06-01')) {
+        cls = '🎉 Eligible for Playgroup (2–3 yrs)';
+        sub = 'Annual Fee: ₹25,000 → ₹23,000 with Early-Bird ₹2,000 OFF (till 28 Feb 2027) + FREE Admission Kit! Morning: 8:30 AM – 12:30 PM.';
+        waText = `Hi Hugs and Giggles, my child's DOB is ${val} (eligible for Playgroup 2027–28). Please share admission details.`;
+      } else if (dob >= d('2023-06-02') && dob <= d('2024-06-01')) {
+        cls = '🎉 Eligible for Nursery (3–4 yrs)';
+        sub = 'Annual Fee: ₹27,000 → ₹25,000 with Early-Bird ₹2,000 OFF (till 28 Feb 2027) + FREE Admission Kit! Morning: 8:30 AM – 12:30 PM.';
+        waText = `Hi Hugs and Giggles, my child's DOB is ${val} (eligible for Nursery 2027–28). Please share admission details.`;
+      } else if (dob >= d('2022-06-02') && dob <= d('2023-06-01')) {
+        cls = '🎉 Eligible for Junior KG (4–5 yrs)';
+        sub = 'Annual Fee: ₹28,000 → ₹26,000 with Early-Bird ₹2,000 OFF (till 28 Feb 2027) + FREE Admission Kit! Morning: 8:30 AM – 12:30 PM.';
+        waText = `Hi Hugs and Giggles, my child's DOB is ${val} (eligible for Junior KG 2027–28). Please share admission details.`;
+      } else if (dob >= d('2021-06-02') && dob <= d('2022-06-01')) {
+        cls = '🎉 Eligible for Senior KG (5–6 yrs)';
+        sub = 'Annual Fee: ₹30,000 → ₹28,000 with Early-Bird ₹2,000 OFF (till 28 Feb 2027) + FREE Admission Kit! Morning: 8:30 AM – 12:30 PM.';
+        waText = `Hi Hugs and Giggles, my child's DOB is ${val} (eligible for Senior KG 2027–28). Please share admission details.`;
+      } else if (dob > d('2025-06-01')) {
+        cls = '🌱 Little Early for Pre-Primary!';
+        sub = 'Pre-Primary begins at 2 years (as of 1st June, 2027). Message us on WhatsApp to check Day Care (2+ yrs) or reserve future batch info!';
+        waText = `Hi Hugs and Giggles, my child's DOB is ${val}. Please let me know when they can join Playgroup or Day Care.`;
+      } else {
+        cls = '📚 Above Senior KG Age Cutoff';
+        sub = 'Your child may be ready for Grade 1+, or contact us for after-school Day Care availability (8:30 AM – 6:30 PM).';
+        waText = `Hi Hugs and Giggles, my child's DOB is ${val}. Please let me know about Day Care or program guidance.`;
+      }
+
+      document.getElementById('resClass').textContent = cls;
+      document.getElementById('resSub').textContent = sub;
+      document.getElementById('resWaBtn').href = `https://wa.me/918511741151?text=${encodeURIComponent(waText)}`;
+      document.getElementById('ageResult').classList.add('show');
+    }
+
+    // Quick WhatsApp Inquiry Form
+    function sendWhatsAppEnquiry(e) {
+      e.preventDefault();
+      const parent = document.getElementById('parentName').value.trim();
+      const phone = document.getElementById('parentPhone').value.trim();
+      const child = document.getElementById('childName').value.trim();
+      const prog = document.getElementById('childProgram').value;
+      const note = document.getElementById('visitNote').value.trim();
+
+      let msg = `Hi Hugs and Giggles! I would like to enquire about Admissions 2027–28.\n\n`;
+      msg += `Parent Name: ${parent}\n`;
+      msg += `Mobile: ${phone}\n`;
+      msg += `Child Name: ${child}\n`;
+      msg += `Program: ${prog}`;
+      if (note) msg += `\nNote/Visit Time: ${note}`;
+
+      window.open(`https://wa.me/918511741151?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
