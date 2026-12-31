@@ -9,6 +9,11 @@ This guide stores all official details for **Hugs and Giggles® Pre-Primary Scho
 - **Full Subtitle:** Pre-Primary School & Day Care Facility
 - **Motto / Tagline:** Play • Learn • Explore • Grow
 - **Programs:** Playgroup • Nursery • Junior KG • Senior KG • Day Care
+- **Program Creative Name Tags (Locked 30 Dec 2026):**
+  - **Playgroup:** Nanhe Nawab
+  - **Nursery:** Natkhat Ninjas
+  - **Jr. KG:** Jabardast Juniors
+  - **Sr. KG:** Super Seniors
 - **School Timings:** 8:30 AM – 12:30 PM (Morning)
 - **Day Care Timings:** 8:30 AM – 6:30 PM
 - **Address:** Hall 2, 2nd Floor, Parthvi Prime, Opp. Kasindra Gate, Kasindra, Ahmedabad – 382210

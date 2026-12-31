@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hugs and Giggles — Office Glass Wall Previews (46 | 10 | 37 x 43 in)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #F4EFE3; color: #0D2B6B;
+    padding: 36px 40px 60px; max-width: 1480px; margin: 0 auto;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    padding-bottom: 20px; border-bottom: 2px solid rgba(13,43,107,0.12); margin-bottom: 28px;
+  }
+  h1 { font-size: 28px; font-weight: 800; }
+  .sub { font-size: 14px; color: #4A6084; margin-top: 4px; }
+  .toggle-btn {
+    background: #0D2B6B; color: #fff; border: none; padding: 12px 20px;
+    border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(13,43,107,0.18);
+  }
+  .toggle-btn.off { background: #fff; color: #0D2B6B; border: 2px solid #0D2B6B; }
+  .card {
+    background: #fff; border-radius: 18px; padding: 24px 26px; margin-bottom: 28px;
+    box-shadow: 0 12px 32px rgba(13,43,107,0.07);
+  }
+  .card h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .card p { font-size: 14px; color: #4A6084; margin-bottom: 14px; }
+  .dims { display: flex; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+  .dims div { text-align: center; background: #F8FAFC; border: 1px solid #CBD5E1; padding: 4px 0; }
+  img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(13,43,107,0.14); display: block; }
+  .links { margin-top: 10px; font-size: 13px; }
+  .links a { color: #D96518; font-weight: 600; text-decoration: none; margin-right: 18px; }
+  .links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Hugs and Giggles — Office Glass Wall Previews</h1>
+      <div class="sub">Left &rarr; Right: <b>46&Prime; | 10&Prime; | 37&Prime;</b> &times; 43&Prime; tall (Total 93&Prime; &times; 43&Prime;) &bull; Edge-to-Edge Touching &bull; Warm Editorial Watercolor</div>
+    </div>
+    <button id="seamToggle" class="toggle-btn" onclick="toggleSeams()">Showing Glass Seam Guides (Click for Clean View)</button>
+  </header>
+
+  <div class="card">
+    <h2>Option A — PLAY | EXPLORE | LEARN</h2>
+    <p>Exact 3-word concept with vertical stacked <b>EXPLORE</b> + rising hot-air balloon &amp; spyglass in the 10&Prime; middle strip.</p>
+    <div class="dims">
+      <div style="width:49.462%">46&Prime; &times; 43&Prime;</div>
+      <div style="width:10.753%;background:#FFF7ED;color:#C2410C">10&Prime;</div>
+      <div style="width:39.785%">37&Prime; &times; 43&Prime;</div>
+    </div>
+    <img id="imgA" src="Option_A_PLAY_EXPLORE_LEARN_WITH_SEAMS.jpg" alt="Option A">
+    <div class="links">
+      <a href="Option_A_PLAY_EXPLORE_LEARN_PREVIEW.jpg" target="_blank">Open Clean Full-Res JPG</a>
+      <a href="Option_A_PLAY_EXPLORE_LEARN_WITH_SEAMS.jpg" target="_blank">Open With Seam Guides</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Option B — PLAY &bull; EXPLORE | GROW | LEARN</h2>
+    <p>Balanced 2-wide + botanical spine layout featuring H&amp;G logo + vertical <b>GROW</b> + blooming sunflower stem in the 10&Prime; middle strip.</p>
+    <div class="dims">
+      <div style="width:49.462%">46&Prime; &times; 43&Prime;</div>
+      <div style="width:10.753%;background:#F0FDF4;color:#166534">10&Prime;</div>
+      <div style="width:39.785%">37&Prime; &times; 43&Prime;</div>
+    </div>
+    <img id="imgB" src="Option_B_PLAY_EXPLORE_GROW_LEARN_WITH_SEAMS.jpg" alt="Option B">
+    <div class="links">
+      <a href="Option_B_PLAY_EXPLORE_GROW_LEARN_PREVIEW.jpg" target="_blank">Open Clean Full-Res JPG</a>
+      <a href="Option_B_PLAY_EXPLORE_GROW_LEARN_WITH_SEAMS.jpg" target="_blank">Open With Seam Guides</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Comparison Board (Single Shareable Image)</h2>
+    <p>Both options stacked with exact architectural dimensions for easy WhatsApp sharing &amp; quick approval.</p>
+    <img src="BOTH_OPTIONS_COMPARISON_BOARD.jpg" alt="Comparison Board">
+  </div>
+
+<script>
+  let show = true;
+  function toggleSeams() {
+    show = !show;
+    document.getElementById('imgA').src = show ? 'Option_A_PLAY_EXPLORE_LEARN_WITH_SEAMS.jpg' : 'Option_A_PLAY_EXPLORE_LEARN_PREVIEW.jpg';
+    document.getElementById('imgB').src = show ? 'Option_B_PLAY_EXPLORE_GROW_LEARN_WITH_SEAMS.jpg' : 'Option_B_PLAY_EXPLORE_GROW_LEARN_PREVIEW.jpg';
+    const btn = document.getElementById('seamToggle');
+    btn.textContent = show ? 'Showing Glass Seam Guides (Click for Clean View)' : 'Showing Clean Seamless View (Click for Seams)';
+    btn.classList.toggle('off', !show);
+  }
+</script>
+</body></html>

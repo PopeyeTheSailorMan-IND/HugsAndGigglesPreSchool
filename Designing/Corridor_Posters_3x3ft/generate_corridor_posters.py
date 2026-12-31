@@ -17,7 +17,7 @@ import posters_builder as pb
 
 BASE_DIR = Path(__file__).resolve().parent
 PREVIEWS_DIR = BASE_DIR / "previews"
-FINAL_DIR = BASE_DIR / "final_3x3ft_300DPI"
+FINAL_DIR = BASE_DIR
 CHROME_PATHS = [
     Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
@@ -44,7 +44,7 @@ def render_html_to_png(browser: Path, html_path: Path, out_png: Path, scale: flo
         f"--screenshot={out_png}",
         html_path.as_uri(),
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
     if not out_png.exists():
         raise RuntimeError(f"Failed rendering {out_png.name}: {res.stderr}")
 
@@ -107,7 +107,8 @@ def main() -> None:
     args = ap.parse_args()
 
     browser = find_browser()
-    PREVIEWS_DIR.mkdir(parents=True, exist_ok=True)
+    if args.full_dpi == 0:
+        PREVIEWS_DIR.mkdir(parents=True, exist_ok=True)
 
     selected = pb.ALL_POSTERS
     if args.only:
@@ -123,13 +124,14 @@ def main() -> None:
                 FINAL_DIR.mkdir(parents=True, exist_ok=True)
                 target_px = 36 * args.full_dpi
                 tmp_png = tmp_dir / f"{slug}_hi.png"
-                render_html_to_png(browser, html_file, tmp_png, scale=3.0)
+                render_html_to_png(browser, html_file, tmp_png, scale=4.5)
                 img = Image.open(tmp_png).convert("RGB")
                 if img.size != (target_px, target_px):
                     img = img.resize((target_px, target_px), Image.Resampling.LANCZOS)
                 out_jpg = FINAL_DIR / f"{slug}_36x36in_{args.full_dpi}DPI.jpg"
-                img.save(out_jpg, "JPEG", quality=93, dpi=(args.full_dpi, args.full_dpi), optimize=True)
-                print(f"[FINAL] {out_jpg.name} ({target_px}x{target_px} px)")
+                img.save(out_jpg, "JPEG", quality=92, dpi=(args.full_dpi, args.full_dpi), optimize=True)
+                size_mb = out_jpg.stat().st_size / (1024 * 1024)
+                print(f"[FINAL] {out_jpg.name} ({target_px}x{target_px} px, {args.full_dpi} DPI, {size_mb:.2f} MB)", flush=True)
             else:
                 out_png = PREVIEWS_DIR / f"{slug}_PREVIEW_1200x1200.png"
                 render_html_to_png(browser, html_file, out_png, scale=1.0)
