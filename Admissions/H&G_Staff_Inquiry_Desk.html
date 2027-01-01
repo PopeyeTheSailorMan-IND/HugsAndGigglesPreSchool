@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hugs and Giggles® — Staff Inquiry &amp; Follow-Up Desk (AY 2027–28)</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Hugs and Giggles — Staff Inquiry &amp; Follow-Up Desk (AY 2027–28)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #0D2B6B;
@@ -28,7 +32,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.45;
@@ -539,7 +543,7 @@
       display: block !important;
       width: 100%;
       color: #0F172A;
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
     }
     @page { size: A4 portrait; margin: 10mm; }
   }
@@ -615,10 +619,10 @@
     <div class="topbar-inner">
       <div class="brand-box">
         <div class="logo-pill">
-          <img src="../Designing/Launch_Poster_Pack_Antigravity/Logo_Transparent.png"
+          <img src="../Designing/Name_Display_Board_50x4ft/assets/logo_top_noR.png"
                alt="Hugs and Giggles"
                onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';">
-          <span id="logoFallback" class="logo-fallback">Hugs &amp; Giggles®</span>
+          <span id="logoFallback" class="logo-fallback">Hugs &amp; Giggles</span>
         </div>
         <div class="brand-title">
           <h1>Staff Inquiry &amp; Follow-Up Desk <span>• AY 2027–28</span></h1>
@@ -943,15 +947,15 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>How to Use From Any PC or Phone (5-Min Setup)</h2>
-            <small>Step-by-step for Hugs and Giggles® Staff (`hugsandgigglesahmd@gmail.com`)</small>
+            <h2>How to Use on Any Laptop / PC (Netlify + Google Sheet)</h2>
+            <small>Step-by-step for Hugs and Giggles Staff (hugsandgigglesahmd@gmail.com)</small>
           </div>
         </div>
         <ol style="padding-left:20px; font-size:13.5px; line-height:1.8;">
-          <li><strong>Google Sheet Backend:</strong> Open Google Sheets under <code>hugsandgigglesahmd@gmail.com</code>, create <strong>H&amp;G Admissions 2027-28</strong>, paste <code>Admissions/Admissions_Google_Apps_Script.gs</code>, set your <code>STAFF_PIN</code> in Script Properties (default: <code>2027</code>), run <code>setupSheets</code>, and Deploy as Web App (<em>Anyone</em>).</li>
-          <li><strong>Connect Here:</strong> Click <strong>⚙️ Connect</strong> above, paste your Web App URL + Staff PIN, and click <strong>Save &amp; Unlock</strong>.</li>
-          <li><strong>Work From Any PC / Phone:</strong> Run <code>Upload_to_GitHub.bat</code> and enable <strong>GitHub Pages</strong> in repo Settings (or drop <code>Admissions/</code> on Netlify). Bookmark your private link on your office PC, home laptop, and phone — protected by your Staff PIN!</li>
-          <li><strong>Offline Safety:</strong> If Wi-Fi drops, open this HTML file locally on your PC, save enquiries as usual (saved in browser + downloadable as Excel/CSV), and click <strong>🔄 Sync</strong> once back online.</li>
+          <li><strong>Master Google Sheet (Already Connected!):</strong> Your live Web App URL is built into this desk and points to your <strong>H&amp;G Admissions &amp; Finance 2027-28</strong> Master Sheet. Staff using the <strong>6-digit <code>STAFF_PIN</code></strong> can <strong>only</strong> view/add/update Enquiries &amp; Follow-Ups — Finance, Fees, Expenses &amp; Salaries stay completely blocked on Google's server!</li>
+          <li><strong>Unlock:</strong> Enter your <strong>6-digit <code>STAFF_PIN</code></strong> on the unlock screen (no PIN is ever stored in the app code).</li>
+          <li><strong>Host on Separate Private Netlify Site:</strong> Drag and drop the standalone <code>Admissions/Staff_Desk_Netlify/</code> folder onto Netlify Drop (keep it <strong>separate</strong> from your public website <code>public_site/</code>!). It includes <code>noindex</code> + <code>robots.txt</code> so search engines never index it.</li>
+          <li><strong>Offline Safety:</strong> If Wi-Fi drops, click <strong>Work Offline</strong> or open <code>Admissions/H&amp;G_Staff_Inquiry_Desk.html</code> locally on the reception laptop. Click <strong>🔄 Sync</strong> when internet returns — all pending slips upload safely to Google Sheets and send a single Telegram summary alert!</li>
         </ol>
       </div>
     </section>
@@ -1076,7 +1080,7 @@
     </div>
     <div class="modal-body">
       <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
-        Paste your deployed Google Apps Script <strong>Web App URL</strong> (from <code>H&amp;G Admissions 2027-28</code>) and enter your <strong>Staff PIN</strong> (default in script: <code>2027</code>).
+        Pre-connected to your live <strong>H&amp;G Admissions &amp; Finance 2027-28</strong> Master Sheet. Enter your <strong>6-digit Staff PIN</strong> (set in Apps Script Properties as <code>STAFF_PIN</code>). Staff PIN blocks all Finance &amp; Salary data on the server.
       </p>
       <div class="field" style="margin-bottom:12px;">
         <label>Google Apps Script Web App URL</label>
@@ -1084,7 +1088,7 @@
       </div>
       <div class="field" style="margin-bottom:12px;">
         <label>Staff PIN</label>
-        <input type="password" id="cfgStaffPin" placeholder="Enter Staff PIN (e.g. 2027)">
+        <input type="password" id="cfgStaffPin" placeholder="Enter 6-digit Staff PIN">
       </div>
       <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; margin-bottom:12px;">
         <input type="checkbox" id="cfgRememberPin" checked> Remember PIN on this trusted device
@@ -1102,7 +1106,7 @@
 <div id="pinGateModal" class="modal-backdrop no-print">
   <div class="modal-box" style="max-width:420px;">
     <div class="modal-head">
-      <h3>🔒 Hugs and Giggles® Staff Unlock</h3>
+      <h3>🔒 Hugs and Giggles Staff Unlock</h3>
     </div>
     <div class="modal-body">
       <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">
@@ -1130,8 +1134,8 @@
 <div id="toast" class="toast no-print"></div>
 
 <script>
-// Optional: Once deployed, paste your Apps Script Web App URL inside quotes below so hosted copies connect automatically!
-const DEFAULT_SCRIPT_URL = '';
+// Live Master Google Sheet Web App URL (NO PIN is ever stored in this file — verified server-side!)
+const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxD_ItvRB7LlQVpgYX0XYLCH3GfOvbFirNUk6UXx5j3Wx9X1UoipiqaIKyo0cOVenl0/exec';
 
 const LS_URL_KEY = 'hg_staff_script_url_v1';
 const LS_PIN_KEY = 'hg_staff_pin_v1';
@@ -1610,7 +1614,7 @@ function openFollowUpModal(syncKey) {
   const waBtn = document.getElementById('fuWaBtn');
   const callBtn = document.getElementById('fuCallBtn');
   if (p10.length === 10) {
-    const waText = encodeURIComponent(`Namaste! Greetings from Hugs and Giggles® Pre-Primary School & Day Care (Parthvi Prime, Kasindra). Thank you for your enquiry for ${rec.childName}.`);
+    const waText = encodeURIComponent(`Namaste! Greetings from Hugs and Giggles Pre-Primary School & Day Care (Parthvi Prime, Kasindra). Thank you for your enquiry for ${rec.childName}.`);
     waBtn.href = `https://wa.me/91${p10}?text=${waText}`;
     waBtn.style.display = 'inline-flex';
     callBtn.href = `tel:+91${p10}`;
@@ -1730,7 +1734,7 @@ function printLeadRecord(rec) {
 
       <div class="print-head">
         <div>
-          <div style="font-size:17px; font-weight:900; color:#0D2B6B;">Hugs and Giggles®</div>
+          <div style="font-size:17px; font-weight:900; color:#0D2B6B;">Hugs and Giggles</div>
           <div style="font-size:11px; font-weight:700; color:#F97316;">Pre-Primary School &amp; Day Care • Play • Learn • Explore • Grow</div>
         </div>
         <div style="text-align:right;">
@@ -1966,12 +1970,14 @@ async function saveSettingsAndTest() {
 
       isUnlocked = true;
       pending.forEach(p => { p.syncStatus = 'synced'; });
-      mergeCloudAndLocalLeads(res.leads || []);
+      mergeCloudAndLocalLeads(res.leads || res.inquiries || []);
       closeSettingsModal();
-      showToast('✅ Connected & synced with H&G Admissions Google Sheet!');
+      showToast('✅ Connected & synced with H&G Master Google Sheet!');
     } else {
       msg.style.color = '#DC2626';
-      msg.textContent = res && res.error ? res.error : 'Verification failed.';
+      msg.textContent = (res && res.error && String(res.error).includes('INVALID_PIN'))
+        ? 'Incorrect Staff PIN. Please try again.'
+        : (res && res.error ? res.error : 'Verification failed.');
     }
   } catch (err) {
     msg.style.color = '#DC2626';
@@ -2008,11 +2014,13 @@ async function unlockWithGatePin() {
       if (rem) localStorage.setItem(LS_PIN_KEY, staffPin);
       isUnlocked = true;
       document.getElementById('pinGateModal').classList.remove('open');
-      mergeCloudAndLocalLeads(res.leads || []);
+      mergeCloudAndLocalLeads(res.leads || res.inquiries || []);
       showToast('🔓 Desk unlocked & synced!');
     } else {
       errEl.style.color = '#DC2626';
-      errEl.textContent = (res && res.error) ? res.error : 'Invalid Staff PIN.';
+      errEl.textContent = (res && res.error && String(res.error).includes('INVALID_PIN'))
+        ? 'Incorrect Staff PIN. Please try again.'
+        : (res && res.error ? res.error : 'Invalid Staff PIN.');
       staffPin = '';
     }
   } catch (e) {

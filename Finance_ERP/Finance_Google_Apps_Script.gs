@@ -10,10 +10,13 @@
  * 1. Create or open Google Sheet "H&G Admissions & Finance 2027-28" under hugsandgigglesahmd@gmail.com
  * 2. Extensions -> Apps Script -> paste this entire file -> Save.
  * 3. Project Settings (gear) -> Script Properties -> Add:
- *      STAFF_PIN = your chosen 4-6 digit PIN (default if omitted: 2027)
- * 4. Select "setupAllSheets" in top toolbar -> Run once -> approve permissions.
- * 5. Deploy -> New deployment -> Type: Web app -> Execute as: Me | Who has access: Anyone.
- * 6. Copy the Web App URL into H&G_Finance_Suite.html (Settings / Connect).
+ *      FOUNDER_PIN        = your private 6-digit Founder PIN (full Finance + Admissions access)
+ *      STAFF_PIN          = a DIFFERENT 6-digit Receptionist PIN (Admissions & Follow-Ups ONLY)
+ *      TELEGRAM_BOT_TOKEN = your @hugsandgiggles_bot token (copy from Social Media sheet)
+ *      TELEGRAM_CHAT_ID   = your Telegram chat ID (copy from Social Media sheet, or run findAndSaveTelegramChatId)
+ * 4. Run "rebuildAdmSummaryDashboard" once to upgrade your Summary_Dashboard tab.
+ * 5. Run "installDailyAdmissionsSummaryTrigger" once to turn on the 7:00 PM IST daily summary!
+ * 6. Deploy -> Manage deployments -> Edit (pencil) -> New version -> Deploy (keeps exact same Web App URL!).
  */
 
 const FIN_CONFIG = {
@@ -96,7 +99,7 @@ function setupAllSheets() {
   ensureTableSheet_(ss, FIN_CONFIG.CAPITAL_SHEET, CAPITAL_HEADERS, '#7C3AED');
   ensureSettingsSheet_(ss);
   ensureAccountingSummarySheet_(ss);
-  ensureAdmSummarySheet_(ss);
+  ensureAdmSummarySheet_(ss, true);
   ensureChecklistSheet_(ss);
   SpreadsheetApp.flush();
   return {
@@ -109,18 +112,19 @@ function doGet(e) {
   try {
     const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'health';
     if (action === 'list') {
-      assertPin_((e && e.parameter) ? e.parameter.pin : '');
-      return jsonOut_({ ok: true, leads: listAdmissions_() });
+      const role = assertStaffOrFounderPin_((e && e.parameter) ? e.parameter.pin : '');
+      return jsonOut_({ ok: true, role: role, leads: listAdmissions_() });
     }
     if (action === 'pull_all') {
-      assertPin_((e && e.parameter) ? e.parameter.pin : '');
+      assertFounderPin_((e && e.parameter) ? e.parameter.pin : '');
       return jsonOut_(pullAllPayload_());
     }
     return jsonOut_({
       ok: true,
       app: 'Hugs and Giggles Finance, Accounting, Fees & Admissions Suite',
       academicYear: '2027-28',
-      pinRequired: true
+      pinRequired: true,
+      roles: ['founder', 'staff']
     });
   } catch (err) {
     return jsonOut_({ ok: false, error: err.message || String(err) });
@@ -134,31 +138,72 @@ function doPost(e) {
     const action = body.action || 'health';
 
     if (action === 'submit_inquiry') {
-      return jsonOut_(saveInquiryRecord_(body, false));
+      return jsonOut_(saveInquiryRecord_(body, true));
     }
 
-    assertPin_(body.pin);
+    // Determine role once from PIN (FOUNDER_PIN = full access | STAFF_PIN = Admissions ONLY)
+    const role = assertStaffOrFounderPin_(body.pin);
 
-    if (action === 'verify_pin' || action === 'pull_all') {
-      return jsonOut_(pullAllPayload_());
+    // ---- Staff + Founder Endpoints (Admissions & Follow-Ups ONLY) ----
+    if (action === 'verify_pin') {
+      if (role === 'staff') {
+        return jsonOut_({
+          ok: true,
+          role: 'staff',
+          leads: listAdmissions_(),
+          serverTime: nowFormatted_()
+        });
+      }
+      return jsonOut_(Object.assign({ role: 'founder' }, pullAllPayload_()));
     }
     if (action === 'list') {
       return jsonOut_({
         ok: true,
+        role: role,
         leads: listAdmissions_(),
         serverTime: nowFormatted_()
       });
     }
-    if (action === 'setup') {
-      return jsonOut_(setupAllSheets());
-    }
     if (action === 'save_inquiry' || action === 'update_followup') {
-      return jsonOut_(saveInquiryRecord_(body.record || body, action === 'save_inquiry'));
+      const saved = saveInquiryRecord_(body.record || body, action === 'save_inquiry');
+      return jsonOut_(Object.assign({ ok: true, role: role }, saved));
     }
     if (action === 'sync_batch') {
-      const records = Array.isArray(body.records) ? body.records : [];
-      for (let i = 0; i < records.length; i++) saveInquiryRecord_(records[i], false);
-      return jsonOut_({ ok: true, syncedCount: records.length, leads: listAdmissions_() });
+      const lock = LockService.getScriptLock();
+      lock.waitLock(10000);
+      try {
+        const records = Array.isArray(body.records) ? body.records : [];
+        const newlyAdded = [];
+        for (let i = 0; i < records.length; i++) {
+          const res = saveInquiryRecord_(records[i], false);
+          if (res.isNew) newlyAdded.push(res);
+        }
+        if (newlyAdded.length === 1) {
+          sendInquiryTelegramAlert_(newlyAdded[0]);
+        } else if (newlyAdded.length > 1) {
+          const lines = newlyAdded.slice(0, 10).map(x =>
+            '• ' + x.inquiryNo + ' — ' + (x.childName || 'Unnamed') + ' (' + (x.programText || '-') + ')' + (x.phoneClean ? ' • ' + x.phoneClean : '')
+          );
+          sendTelegramMessage_(
+            '📡 Offline Sync: ' + newlyAdded.length + ' New Enquiries Received\n\n' +
+            lines.join('\n') +
+            (newlyAdded.length > 10 ? '\n...and ' + (newlyAdded.length - 10) + ' more.' : '')
+          );
+        }
+        return jsonOut_({ ok: true, role: role, syncedCount: records.length, leads: listAdmissions_() });
+      } finally {
+        lock.releaseLock();
+      }
+    }
+
+    // ---- Founder-Only Endpoints (Blocked on server for STAFF_PIN) ----
+    assertFounderPin_(body.pin);
+
+    if (action === 'pull_all') {
+      return jsonOut_(Object.assign({ role: 'founder' }, pullAllPayload_()));
+    }
+    if (action === 'setup') {
+      return jsonOut_(setupAllSheets());
     }
     if (action === 'save_student') {
       const res = upsertStudent_(body.record || body);
@@ -230,18 +275,41 @@ function doPost(e) {
   }
 }
 
-function getConfiguredPin_() {
+function getPinRole_(providedPin) {
+  const actual = String(providedPin || '').trim();
+  if (!actual) return null;
   const props = PropertiesService.getScriptProperties();
-  const pin = props.getProperty('FOUNDER_PIN') || props.getProperty('STAFF_PIN') || FIN_CONFIG.DEFAULT_PIN;
-  return String(pin).trim();
+  const founderPin = String(props.getProperty('FOUNDER_PIN') || FIN_CONFIG.DEFAULT_PIN).trim();
+  const staffPin = String(props.getProperty('STAFF_PIN') || '').trim();
+
+  if (founderPin && actual === founderPin) return 'founder';
+  // STAFF_PIN only works when explicitly set in Script Properties (no weak default!)
+  if (staffPin && actual === staffPin) return 'staff';
+  return null;
 }
 
-function assertPin_(providedPin) {
-  const expected = getConfiguredPin_();
-  const actual = String(providedPin || '').trim();
-  if (!actual || actual !== expected) {
-    throw new Error('INVALID_PIN: Incorrect PIN. Check STAFF_PIN / FOUNDER_PIN in Script Properties (default: 2027).');
+function assertStaffOrFounderPin_(providedPin) {
+  const role = getPinRole_(providedPin);
+  if (!role) {
+    throw new Error('INVALID_PIN: Incorrect PIN. Please try again.');
   }
+  return role;
+}
+
+function assertFounderPin_(providedPin) {
+  const role = getPinRole_(providedPin);
+  if (!role) {
+    throw new Error('INVALID_PIN: Incorrect PIN. Please try again.');
+  }
+  if (role !== 'founder') {
+    throw new Error('FORBIDDEN: This action requires Founder access.');
+  }
+  return role;
+}
+
+// Backwards-compatible alias
+function assertPin_(providedPin) {
+  return assertFounderPin_(providedPin);
 }
 
 function pullAllPayload_() {
@@ -303,12 +371,49 @@ function saveInquiryRecord_(rec, sendAlert) {
     rec.outcomeRemarks || '', nowStr, finalSyncKey
   ];
 
+  const isNew = rowIdx <= 1;
   upsertRow_(sheet, rowIdx, rowValues, 3);
-  if (sendAlert && rowIdx <= 1 && FIN_CONFIG.SEND_EMAIL_ALERTS) {
-    sendSafeEmail_('New Inquiry (' + inquiryNo + '): ' + (rec.childName || ''),
-      'Child: ' + (rec.childName || '') + '\nProgram: ' + programText + '\nPhone: ' + phoneClean);
+  const finalInquiryNo = isNew
+    ? String(sheet.getRange(sheet.getLastRow(), 1).getValue() || inquiryNo)
+    : inquiryNo;
+
+  const meta = {
+    inquiryNo: finalInquiryNo,
+    syncKey: finalSyncKey,
+    updatedAt: nowStr,
+    isNew: isNew,
+    childName: rec.childName || '',
+    programText: programText,
+    phoneClean: phoneClean,
+    waLink: waLink,
+    parentText: [rec.fatherName, rec.motherName].filter(Boolean).join(' / '),
+    leadSource: rec.leadSource || 'Walk-in',
+    preferredVisit: rec.preferredVisit || '',
+    earlyBirdDiscussed: rec.earlyBirdDiscussed || 'Not Yet',
+    status: status,
+    nextFollowUpDate: rec.nextFollowUpDate || '',
+    notes: rec.notes || ''
+  };
+
+  if (sendAlert && isNew) {
+    sendInquiryTelegramAlert_(meta);
+    if (FIN_CONFIG.SEND_EMAIL_ALERTS) {
+      sendSafeEmail_(
+        'New Inquiry (' + finalInquiryNo + '): ' + (rec.childName || ''),
+        'Inquiry No: ' + finalInquiryNo +
+        '\nChild: ' + (rec.childName || '') +
+        '\nProgram: ' + programText +
+        '\nParents: ' + (meta.parentText || '-') +
+        '\nPhone: ' + (phoneClean || '-') +
+        (waLink ? '\nWhatsApp: ' + waLink : '') +
+        '\nSource: ' + meta.leadSource +
+        (meta.preferredVisit ? '\nPreferred Visit: ' + meta.preferredVisit : '') +
+        '\nEarly-Bird Discussed: ' + meta.earlyBirdDiscussed +
+        (meta.notes ? '\nNotes: ' + meta.notes : '')
+      );
+    }
   }
-  return { inquiryNo: inquiryNo, syncKey: finalSyncKey, updatedAt: nowStr };
+  return { inquiryNo: finalInquiryNo, syncKey: finalSyncKey, updatedAt: nowStr, isNew: isNew };
 }
 
 function listAdmissions_() {
@@ -817,23 +922,271 @@ function ensureAccountingSummarySheet_(ss) {
   return sum;
 }
 
-function ensureAdmSummarySheet_(ss) {
+/**
+ * Run this ONCE from the Apps Script dropdown to upgrade your existing
+ * Summary_Dashboard tab to full Program-wise, Status-wise & Lead Source-wise counts!
+ */
+function rebuildAdmSummaryDashboard() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ensureAdmSummarySheet_(ss, true);
+  SpreadsheetApp.flush();
+  Logger.log('✅ Summary_Dashboard rebuilt with KPIs, Program-wise, Status-wise & Lead Source-wise counts!');
+  return { ok: true, message: 'Summary_Dashboard rebuilt!' };
+}
+
+function ensureAdmSummarySheet_(ss, forceRebuild) {
   let summary = ss.getSheetByName(FIN_CONFIG.ADM_SUMMARY_SHEET);
   if (!summary) summary = ss.insertSheet(FIN_CONFIG.ADM_SUMMARY_SHEET);
-  if (summary.getLastRow() === 0) {
+  if (summary.getLastRow() === 0 || forceRebuild) {
+    summary.clear();
     const d = FIN_CONFIG.ADMISSIONS_SHEET;
     const rows = [
-      ['Hugs and Giggles — Admissions 2027-28 Summary', ''],
+      // Header (Row 1)
+      ['Hugs and Giggles — Admissions 2027-28 Dashboard', 'Count / Value'],
+      // Section 1: Key KPIs (Rows 2-6)
       ['Total Parent Enquiries', `=COUNTA(${d}!A2:A)`],
       ['Early-Bird Rs.2,000 OFF Discussed', `=COUNTIF(${d}!R2:R, "Yes*")`],
-      ['Admission Confirmed', `=COUNTIF(${d}!U2:U, "Admission Confirmed")`]
+      ['Day Care Interest (Opted)', `=COUNTIF(${d}!H2:H, "*Day Care*")`],
+      ['Admissions Confirmed', `=COUNTIF(${d}!U2:U, "Admission Confirmed")`],
+      ['Conversion Rate (%)', `=IFERROR(B5/B2, 0)`],
+      ['', ''],
+      // Section 2: Program-wise Demand (Rows 8-13)
+      ['PROGRAM-WISE DEMAND', 'Enquiries'],
+      ['Playgroup (2-3 yrs)', `=COUNTIF(${d}!H2:H, "*Playgroup*")`],
+      ['Nursery (3-4 yrs)', `=COUNTIF(${d}!H2:H, "*Nursery*")`],
+      ['Junior KG (4-5 yrs)', `=COUNTIF(${d}!H2:H, "*Jr. KG*") + COUNTIF(${d}!H2:H, "*Junior KG*")`],
+      ['Senior KG (5-6 yrs)', `=COUNTIF(${d}!H2:H, "*Sr. KG*") + COUNTIF(${d}!H2:H, "*Senior KG*")`],
+      ['Day Care (2+ yrs)', `=COUNTIF(${d}!H2:H, "*Day Care*")`],
+      ['', ''],
+      // Section 3: Status-wise Funnel (Rows 15-21)
+      ['STATUS-WISE FUNNEL', 'Enquiries'],
+      ['New Inquiry', `=COUNTIF(${d}!U2:U, "New Inquiry")`],
+      ['Follow-Up Needed', `=COUNTIF(${d}!U2:U, "Follow-Up Needed")`],
+      ['Campus Visit Scheduled', `=COUNTIF(${d}!U2:U, "Campus Visit Scheduled")`],
+      ['Visited Campus', `=COUNTIF(${d}!U2:U, "Visited Campus")`],
+      ['Admission Confirmed', `=COUNTIF(${d}!U2:U, "Admission Confirmed")`],
+      ['Not Interested', `=COUNTIF(${d}!U2:U, "Not Interested")`],
+      ['', ''],
+      // Section 4: Lead Source-wise ROI (Rows 23-33)
+      ['LEAD SOURCE-WISE BREAKDOWN', 'Enquiries'],
+      ['Walk-in', `=COUNTIF(${d}!P2:P, "Walk-in*")`],
+      ['WhatsApp', `=COUNTIF(${d}!P2:P, "*WhatsApp*")`],
+      ['Instagram', `=COUNTIF(${d}!P2:P, "*Instagram*")`],
+      ['Facebook', `=COUNTIF(${d}!P2:P, "*Facebook*")`],
+      ['Banner / Standee', `=COUNTIF(${d}!P2:P, "*Banner*") + COUNTIF(${d}!P2:P, "*Standee*")`],
+      ['Pamphlet / Newspaper', `=COUNTIF(${d}!P2:P, "*Pamphlet*") + COUNTIF(${d}!P2:P, "*Newspaper*")`],
+      ['Referral', `=COUNTIF(${d}!P2:P, "*Referral*")`],
+      ['Google Maps', `=COUNTIF(${d}!P2:P, "*Google*")`],
+      ['Website', `=COUNTIF(${d}!P2:P, "*Website*")`],
+      ['Other / Unspecified', `=MAX(0, B2 - SUM(B24:B32))`]
     ];
     summary.getRange(1, 1, rows.length, 2).setValues(rows);
     summary.getRange(1, 1, 1, 2).setBackground('#0D2B6B').setFontColor('#FFFFFF').setFontWeight('bold');
-    summary.setColumnWidth(1, 300);
-    summary.setColumnWidth(2, 120);
+    summary.getRange(8, 1, 1, 2).setBackground('#F97316').setFontColor('#FFFFFF').setFontWeight('bold');
+    summary.getRange(15, 1, 1, 2).setBackground('#0EA5E9').setFontColor('#FFFFFF').setFontWeight('bold');
+    summary.getRange(23, 1, 1, 2).setBackground('#16A34A').setFontColor('#FFFFFF').setFontWeight('bold');
+    summary.getRange(5, 1, 1, 2).setBackground('#DCFCE7').setFontWeight('bold');
+    summary.getRange(6, 2).setNumberFormat('0.0%');
+    summary.setRowHeight(1, 30);
+    summary.setColumnWidth(1, 320);
+    summary.setColumnWidth(2, 130);
+    summary.setFrozenRows(1);
   }
   return summary;
+}
+
+/* ==================== TELEGRAM ALERTS & DAILY 7:00 PM IST SUMMARY ==================== */
+function sendTelegramMessage_(text) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const botToken = String(props.getProperty('TELEGRAM_BOT_TOKEN') || '').trim();
+    const chatId = String(props.getProperty('TELEGRAM_CHAT_ID') || '').trim();
+    if (!botToken || !chatId) return false;
+    const resp = UrlFetchApp.fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify({
+        chat_id: chatId,
+        text: text,
+        disable_web_page_preview: true
+      }),
+      muteHttpExceptions: true
+    });
+    Logger.log('Telegram status ' + resp.getResponseCode());
+    return resp.getResponseCode() === 200;
+  } catch (e) {
+    Logger.log('Telegram error: ' + e.message);
+    return false;
+  }
+}
+
+function sendInquiryTelegramAlert_(meta) {
+  const lines = [
+    '🔔 NEW ADMISSION ENQUIRY — H&G',
+    'No.: ' + (meta.inquiryNo || '-'),
+    'Child: ' + (meta.childName || '-'),
+    'Program: ' + (meta.programText || '-'),
+    'Parent: ' + (meta.parentText || '-'),
+    'Mobile: ' + (meta.phoneClean || '-'),
+    'Source: ' + (meta.leadSource || 'Walk-in'),
+    'Early-Bird: ' + (meta.earlyBirdDiscussed || 'Not Yet'),
+    'Status: ' + (meta.status || 'New Inquiry')
+  ];
+  if (meta.preferredVisit) lines.push('Visit Slot: ' + meta.preferredVisit);
+  if (meta.nextFollowUpDate) lines.push('Next Follow-Up: ' + meta.nextFollowUpDate);
+  if (meta.notes) lines.push('Notes: ' + meta.notes);
+  if (meta.waLink) lines.push('\n1-Tap WhatsApp: ' + meta.waLink);
+  return sendTelegramMessage_(lines.join('\n'));
+}
+
+/**
+ * Daily 7:00 PM IST Admissions Closing Summary (Telegram + Email).
+ * Run "installDailyAdmissionsSummaryTrigger" once to schedule automatically!
+ */
+function sendDailyAdmissionsSummary() {
+  const tz = 'Asia/Kolkata';
+  const now = new Date();
+  const today = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
+  const displayDate = Utilities.formatDate(now, tz, 'dd MMM yyyy (EEE)');
+  const tmr = new Date(now.getTime() + 86400000);
+  const tomorrow = Utilities.formatDate(tmr, tz, 'yyyy-MM-dd');
+
+  const leads = listAdmissions_();
+  const newToday = leads.filter(l => l.inquiryDate === today);
+  const fuToday = leads.filter(l =>
+    (l.fu1 && l.fu1.date === today) ||
+    (l.fu2 && l.fu2.date === today) ||
+    (l.fu3 && l.fu3.date === today)
+  );
+  const closedStatuses = ['Admission Confirmed', 'Not Interested'];
+  const dueNow = leads.filter(l =>
+    l.nextFollowUpDate && l.nextFollowUpDate <= today && closedStatuses.indexOf(l.status) === -1
+  );
+  const dueTomorrow = leads.filter(l =>
+    l.nextFollowUpDate === tomorrow && closedStatuses.indexOf(l.status) === -1
+  );
+  const visitsScheduled = leads.filter(l => l.status === 'Campus Visit Scheduled').length;
+  const visited = leads.filter(l => l.status === 'Visited Campus').length;
+  const confirmed = leads.filter(l => l.status === 'Admission Confirmed').length;
+
+  // Source counts for today (or overall top 3)
+  const srcMap = {};
+  leads.forEach(l => {
+    const k = l.leadSource || 'Other';
+    srcMap[k] = (srcMap[k] || 0) + 1;
+  });
+  const topSources = Object.keys(srcMap)
+    .sort((a, b) => srcMap[b] - srcMap[a])
+    .slice(0, 3)
+    .map(k => k + ': ' + srcMap[k])
+    .join(' | ');
+
+  // Program counts
+  const progMap = { Playgroup: 0, Nursery: 0, 'Jr. KG': 0, 'Sr. KG': 0, 'Day Care': 0 };
+  leads.forEach(l => {
+    const p = l.programOpted || '';
+    if (p.indexOf('Playgroup') !== -1) progMap.Playgroup++;
+    if (p.indexOf('Nursery') !== -1) progMap.Nursery++;
+    if (p.indexOf('Jr. KG') !== -1 || p.indexOf('Junior KG') !== -1) progMap['Jr. KG']++;
+    if (p.indexOf('Sr. KG') !== -1 || p.indexOf('Senior KG') !== -1) progMap['Sr. KG']++;
+    if (p.indexOf('Day Care') !== -1) progMap['Day Care']++;
+  });
+
+  const lines = [
+    '📊 H&G DAILY ADMISSIONS PULSE',
+    'Date: ' + displayDate,
+    '━━━━━━━━━━━━━━',
+    '🆕 New Enquiries Today: ' + newToday.length,
+    '📞 Follow-Ups Done Today: ' + fuToday.length,
+    '⏰ Follow-Ups Due / Overdue: ' + dueNow.length,
+    '📅 Follow-Ups Due Tomorrow: ' + dueTomorrow.length,
+    '━━━━━━━━━━━━━━',
+    '📋 Total Enquiries: ' + leads.length,
+    '🏫 Visit Scheduled: ' + visitsScheduled + ' | Visited: ' + visited,
+    '🎉 Admissions Confirmed: ' + confirmed,
+    '',
+    '🎒 Program Demand: PG ' + progMap.Playgroup + ' | Nur ' + progMap.Nursery + ' | Jr ' + progMap['Jr. KG'] + ' | Sr ' + progMap['Sr. KG'] + ' | DC ' + progMap['Day Care'],
+    '📍 Top Sources: ' + (topSources || '-')
+  ];
+
+  if (newToday.length > 0) {
+    lines.push('', '📝 Today\'s Enquiries:');
+    newToday.slice(0, 8).forEach(l => {
+      lines.push('• ' + l.inquiryNo + ': ' + l.childName + ' (' + l.programOpted + ', ' + l.leadSource + ')');
+    });
+    if (newToday.length > 8) lines.push('...and ' + (newToday.length - 8) + ' more.');
+  }
+
+  if (dueTomorrow.length > 0) {
+    lines.push('', '📞 Call Tomorrow:');
+    dueTomorrow.slice(0, 5).forEach(l => {
+      lines.push('• ' + l.childName + ' — ' + l.primaryPhone);
+    });
+  }
+
+  const msg = lines.join('\n');
+  sendTelegramMessage_(msg);
+  if (FIN_CONFIG.SEND_EMAIL_ALERTS) {
+    sendSafeEmail_('H&G Daily Admissions Pulse — ' + displayDate, msg);
+  }
+  Logger.log(msg);
+  return { ok: true, newToday: newToday.length, total: leads.length };
+}
+
+/**
+ * Run ONCE from Apps Script dropdown to install the daily 7:00 PM IST trigger!
+ */
+function installDailyAdmissionsSummaryTrigger() {
+  ScriptApp.getProjectTriggers().forEach(t => {
+    if (t.getHandlerFunction() === 'sendDailyAdmissionsSummary') {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+  ScriptApp.newTrigger('sendDailyAdmissionsSummary')
+    .timeBased()
+    .everyDays(1)
+    .atHour(19)
+    .nearMinute(0)
+    .inTimezone('Asia/Kolkata')
+    .create();
+  Logger.log('✅ Daily 7:00 PM IST Admissions Summary trigger installed!');
+  return { ok: true, message: 'Daily 7:00 PM IST trigger installed!' };
+}
+
+/**
+ * Optional Helper: Look up & save TELEGRAM_CHAT_ID after messaging your bot once.
+ */
+function findAndSaveTelegramChatId() {
+  const props = PropertiesService.getScriptProperties();
+  const botToken = String(props.getProperty('TELEGRAM_BOT_TOKEN') || '').trim();
+  if (!botToken) {
+    Logger.log('❌ First add TELEGRAM_BOT_TOKEN in Project Settings -> Script Properties.');
+    return;
+  }
+  const resp = UrlFetchApp.fetch('https://api.telegram.org/bot' + botToken + '/getUpdates', { muteHttpExceptions: true });
+  const data = JSON.parse(resp.getContentText() || '{}');
+  if (!data.ok || !Array.isArray(data.result) || data.result.length === 0) {
+    Logger.log('❌ Send "Hi" to your bot on Telegram first, then run again.');
+    return;
+  }
+  const last = data.result[data.result.length - 1];
+  const msg = last.message || last.edited_message || last.my_chat_member;
+  const chat = msg && msg.chat ? msg.chat : null;
+  if (!chat || !chat.id) {
+    Logger.log('❌ Could not read chat ID.');
+    return;
+  }
+  props.setProperty('TELEGRAM_CHAT_ID', String(chat.id));
+  Logger.log('✅ Saved TELEGRAM_CHAT_ID = ' + chat.id);
+  sendTelegramMessage_('🎉 Hugs and Giggles Admissions Alerts CONNECTED!\nYou will receive instant new-enquiry alerts + a daily 7:00 PM IST summary right here.');
+}
+
+/**
+ * Optional Helper: Click Run anytime to send a quick Telegram test ping!
+ */
+function testTelegramPing() {
+  const ok = sendTelegramMessage_('✅ Test Ping from Hugs and Giggles Finance & Admissions!\nInstant Enquiry Alerts + 7:00 PM Daily Summary are ready.');
+  Logger.log(ok ? '✅ Telegram test sent!' : '❌ Failed — verify TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID in Script Properties.');
 }
 
 function ensureChecklistSheet_(ss) {

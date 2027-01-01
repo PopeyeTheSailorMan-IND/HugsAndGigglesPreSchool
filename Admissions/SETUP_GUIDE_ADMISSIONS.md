@@ -1,43 +1,48 @@
-# Hugs and Giggles® — Staff Inquiry Desk & Google Sheet Setup Guide (5 Minutes)
+# Hugs and Giggles — Staff Inquiry Desk Setup Guide (Netlify + Master Google Sheet)
 
-Follow these steps under **`hugsandgigglesahmd@gmail.com`** to connect your **Staff Inquiry & Follow-Up Desk** ([H&G_Staff_Inquiry_Desk.html](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/H&G_Staff_Inquiry_Desk.html)) to Google Sheets and access it from **any PC or phone**!
-
----
-
-## Step 1: Create the Master Google Sheet (1 Minute)
-1. Sign in to Google Sheets (https://sheets.google.com) using **`hugsandgigglesahmd@gmail.com`**.
-2. Create a new blank spreadsheet named: **`H&G Admissions 2027-28`**.
-3. Click **Extensions → Apps Script**.
+Your **Staff Inquiry & Follow-Up Desk** connects directly to your live **`H&G Admissions & Finance 2027-28`** Master Google Sheet (`hugsandgigglesahmd@gmail.com`) — **₹0/month** — using a separate **6-digit `STAFF_PIN`** that keeps all Finance, Fees, Expenses, Salaries & Cash tabs **completely blocked on Google's server**.
 
 ---
 
-## Step 2: Paste the Script & Set Your Staff PIN (2 Minutes)
-1. Delete the default empty function and paste all code from [`Admissions_Google_Apps_Script.gs`](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/Admissions_Google_Apps_Script.gs). Click **Save** (`Ctrl + S`).
-2. Set your private **Staff PIN** (so only you/staff can unlock the dashboard from any PC):
-   - In Apps Script left sidebar → **Project Settings (gear ⚙️) → Script Properties → Add script property**:
-     - **Property:** `STAFF_PIN`
-     - **Value:** *(choose a 4–6 digit PIN, e.g. `4829` — if skipped, default is `2027`)*
-   - *(Optional — if using the parent AI assistant later, you can also add `GEMINI_API_KEY` here.)*
-3. Go back to **Editor (`< >`)**, select **`setupSheets`** in the top toolbar dropdown, and click **Run** (approve permissions once).
-   - Check your Google Sheet: **`Admissions_Data`**, **`Summary_Dashboard`**, and **`Launch_Checklist`** tabs are created automatically with all Inquiry + Follow-Up 1/2/3 columns!
+## Step 1: Update Your Live Master Google Sheet Script (3 Minutes)
+1. Open your live **`H&G Admissions & Finance 2027-28`** Google Sheet under **`hugsandgigglesahmd@gmail.com`**.
+2. Click **Extensions → Apps Script**.
+3. Replace the code with the full upgraded [`Finance_Google_Apps_Script.gs`](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Finance_ERP/Finance_Google_Apps_Script.gs) and click **Save (`Ctrl + S`)**.
+4. Open **Project Settings (⚙️ gear icon on left) → Script Properties** and add/verify:
+   - **`FOUNDER_PIN`** = your private **6-digit Founder PIN** *(full access in `H&G_Finance_Suite.html`)*
+   - **`STAFF_PIN`** = a **DIFFERENT 6-digit Receptionist PIN** *(Admissions & Follow-Ups ONLY!)*
+   - **`TELEGRAM_BOT_TOKEN`** = copy from your Social Media Google Sheet's Script Properties *(reuses `@hugsandgiggles_bot`)*
+   - **`TELEGRAM_CHAT_ID`** = copy from your Social Media Google Sheet's Script Properties *(or run `findAndSaveTelegramChatId`)*
+5. Go back to **Editor (`< >`)**, choose each function below in the top dropdown and click **Run** once:
+   - **`rebuildAdmSummaryDashboard`** → upgrades `Summary_Dashboard` with KPIs, Conversion %, Program-wise, Status-wise & Lead Source-wise counts.
+   - **`testTelegramPing`** → confirms your phone receives the Telegram alert.
+   - **`installDailyAdmissionsSummaryTrigger`** → turns on the automatic **daily 7:00 PM IST** summary (Telegram + Email).
+6. Click **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**.
+   - *(This keeps your **exact same Web App URL** — no need to copy-paste URLs again!)*
 
 ---
 
-## Step 3: Deploy as Web App (1 Minute)
-1. Click **Deploy → New deployment → Type: Web app**.
-2. Set **Execute as:** `Me (hugsandgigglesahmd@gmail.com)` and **Who has access:** `Anyone` *(your `STAFF_PIN` protects all data inside the script)*.
-3. Click **Deploy** and copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
+## Step 2: Host on a Separate Private Netlify Link (60 Seconds)
+> **Privacy Rule:** Keep this **100% separate** from your main school website (`public_site/`).
+
+1. Sign in to **Netlify** (same account as your school website).
+2. Go to **Sites → Add new site → Deploy manually**.
+3. Drag and drop the folder **`Admissions/Staff_Desk_Netlify/`** *(contains `index.html`, `logo_top_noR.png`, `robots.txt`, `_headers` — already pre-connected to your live Web App URL, with **zero PIN stored inside** and Google search indexing blocked via `noindex`)*.
+4. Optional: Rename the site under **Site configuration → Change site name** (e.g., `hg-reception-desk.netlify.app`).
+5. Bookmark that link on the **reception Laptop/PC** (and any staff device later). Share **only** that link + the **6-digit `STAFF_PIN`** — never share the Google Sheet itself or your `FOUNDER_PIN`!
 
 ---
 
-## Step 4: Connect & Host So It Works From Any PC or Phone (2 Minutes)
-1. Open [`H&G_Staff_Inquiry_Desk.html`](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/H&G_Staff_Inquiry_Desk.html) in Chrome/Edge.
-2. Click **⚙️ Connect**, paste your **Web App URL** + your **Staff PIN**, and click **Save, Verify PIN & Sync**.
-3. **To open from ANY PC or Phone (Bookmark Link):**
-   - **Pro Tip:** Tell Antigravity `"Lock my Admission Apps Script URL into H&G_Staff_Inquiry_Desk.html"` once you copy your Web App URL — I will embed the URL directly into the file (without your PIN!).
-   - Double-click **`Upload_to_GitHub.bat`** to sync to GitHub.
-   - In your GitHub repo (`PopeyeTheSailorMan-IND/HugsAndGigglesPreSchool`) → **Settings → Pages → Branch: `main` / `/ (root)` → Save**.
-   - Your private Staff Desk link will be live at:
-     `https://popeyethesailorman-ind.github.io/HugsAndGigglesPreSchool/Admissions/H%26G_Staff_Inquiry_Desk.html`
-   - Bookmark it on your **office PC, home laptop, and mobile phone**! Every device asks for your **Staff PIN** and syncs to the exact same **`H&G Admissions 2027-28`** Google Sheet.
-4. **Offline Safety on Office PC:** Even without internet, opening the local `H&G_Staff_Inquiry_Desk.html` file lets you enter enquiries, save locally, download **Excel/CSV**, and click **🔄 Sync** once back online.
+## Step 3: Daily Floor Routine (Physical Form + Digital Desk)
+1. **Walk-in Parent:** Fills the printed A5 Inquiry Form ([Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Forms/Hugs_and_Giggles_Parent_Inquiry_Form_A4_2Up.pdf)).
+2. **Same Moment (~60 sec):** Receptionist opens the bookmarked Staff Desk → types details → clicks **`Save Inquiry`** → writes the `Inquiry No.` (e.g. `HG-INQ-001`) on the top-right of the paper slip with a ✅ tick!
+   - **You get an instant Telegram alert** on your phone.
+   - The lead appears **live** inside your **`H&G_Finance_Suite.html` → `Admissions Pipeline`**.
+3. **1-Tap WhatsApp:** Receptionist clicks the row's **WhatsApp** button to send a warm thank-you message / location pin right away.
+4. **Offline Safety:** If school Wi-Fi drops, click **`Work Offline`** (or open [`H&G_Staff_Inquiry_Desk.html`](file:///c:/Users/Dell/Desktop/Hugs%20and%20Giggles%20Pre%20School/Admissions/H&G_Staff_Inquiry_Desk.html) locally). When Wi-Fi returns, click **`🔄 Sync`** — all pending slips upload in one batch and send **one** consolidated Telegram summary.
+5. **7:00 PM Closing Check:** Check your automatic **7:00 PM Telegram Daily Admissions Pulse** against today's paper slips!
+
+---
+
+## When a Receptionist Leaves (20-Second Lockout)
+Open Apps Script → **Project Settings → Script Properties → change `STAFF_PIN`** to a new 6-digit PIN → **Save**. Old access stops immediately; zero data is lost and your `FOUNDER_PIN` is unaffected.
